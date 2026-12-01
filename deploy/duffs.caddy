@@ -1,0 +1,5 @@
+duffs.apperly.dev {
+	root * /srv/duffs-on-the-bluffs/current
+	encode zstd gzip
+	file_server
+}
