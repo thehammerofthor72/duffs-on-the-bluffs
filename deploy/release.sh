@@ -32,7 +32,6 @@ trap finish EXIT
 
 test -s "$release/index.html"
 test -s "$release/styles.css"
-test -s "$release/packing.js"
 
 ln -s "$release" "$next"
 mv -Tf -- "$next" "$current"

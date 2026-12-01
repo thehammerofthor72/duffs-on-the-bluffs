@@ -28,7 +28,6 @@ jobs:
         run: |
           test -s site/index.html
           test -s site/styles.css
-          node --check site/packing.js
           bash -n deploy/release.sh
           python3 -m py_compile deploy/receive-release.py
 

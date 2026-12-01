@@ -7,7 +7,6 @@
   --pine: #12382b;
   --pine-2: #0d2b21;
   --forest: #214636;
-  --fairway: #2f5b45;
   --ink: #18302a;
   --muted: #5a6a61;
   --accent: #9a7434;
@@ -368,24 +367,6 @@ a:hover { text-decoration-color: var(--accent); }
 .trip-details { gap: 0; border-block-end: 1px solid var(--line); }
 .trip-details .charter-section { border: 0; }
 #lodging { border-block-end: 0; padding-block-end: clamp(2rem, 4.5vw, 3.25rem); }
-.packing-list { padding: .4rem 1.2rem; list-style: none; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
-.packing-list li + li { border-block-start: 1px solid var(--line); }
-.packing-list label { display: flex; align-items: center; gap: .85rem; min-height: 3rem; padding-block: .5rem; cursor: pointer; }
-.packing-list input {
-  appearance: none; -webkit-appearance: none;
-  flex: 0 0 1.35rem; inline-size: 1.35rem; block-size: 1.35rem; margin: 0;
-  border: 2px solid var(--fairway); border-radius: .4rem; background: #fff;
-  display: grid; place-content: center; cursor: pointer;
-  transition: background-color .15s;
-}
-.packing-list input::after {
-  content: ''; width: .38rem; height: .7rem; margin-block-start: -.15rem;
-  border-block-end: 2.5px solid #fff; border-inline-end: 2.5px solid #fff;
-  transform: rotate(45deg) scale(0); transition: transform .15s;
-}
-.packing-list input:checked { background: var(--pine); border-color: var(--pine); }
-.packing-list input:checked::after { transform: rotate(45deg) scale(1); }
-.packing-list label:has(input:checked) { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line-2); }
 
 #swag > p { color: var(--muted); }
 .heading-note { display: block; margin-block-start: .3rem; color: var(--accent); font-family: var(--sans); font-size: .9rem; font-weight: 700; letter-spacing: .02em; }

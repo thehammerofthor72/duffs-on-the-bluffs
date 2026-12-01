@@ -1,6 +1,6 @@
 # Duffs on the Bluffs
 
-A static website for the Duffs on the Bluffs Invitational. The HTML, CSS, JavaScript, and images are in [`site/`](site/).
+A static website for the Duffs on the Bluffs Invitational. The HTML, CSS, and images are in [`site/`](site/).
 
 ## Preview locally
 
