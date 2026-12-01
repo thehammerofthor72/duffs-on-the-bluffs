@@ -22,33 +22,36 @@
   </header>
 
   <main>
-    <section class="hero container" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <img class="duffs-logo" src="./images/duffs-logo-560.webp"
-             srcset="./images/duffs-logo-560.webp 560w, ./images/duffs-logo-1000.webp 1000w"
-             sizes="(min-width: 760px) 240px, 185px" width="560" height="318" alt="">
-        <p class="eyebrow">Sixth Annual</p>
-        <h1 id="page-title">Duffs on the Bluffs <span>Invitational</span></h1>
-        <p class="hero-date"><time datetime="2027-05-23">May 23</time>–<time datetime="2027-05-24">24, 2027</time></p>
-      </div>
-
+    <section class="hero" aria-labelledby="page-title">
       <figure class="hero-art">
         <img src="./images/putting-green-640.webp"
-             srcset="./images/putting-green-640.webp 640w, ./images/putting-green-1120.webp 1120w"
-             sizes="(min-width: 1200px) 550px, (min-width: 760px) 48vw, calc(100vw - 32px)"
+             srcset="./images/putting-green-640.webp 640w, ./images/putting-green-800.webp 800w, ./images/putting-green-1120.webp 1120w"
+             sizes="(min-width: 960px) 50vw, 100vw"
              width="1120" height="840" alt="Golfers on a putting green during a previous Duffs outing."
              fetchpriority="high">
       </figure>
+      <div class="hero-copy">
+        <img class="duffs-logo" src="./images/duffs-logo-440.webp"
+             srcset="./images/duffs-logo-440.webp 440w, ./images/duffs-logo-560.webp 560w, ./images/duffs-logo-1000.webp 1000w"
+             sizes="(min-width: 960px) 360px, 210px" width="560" height="318" alt="">
+        <div class="hero-title">
+          <p class="eyebrow">Sixth Annual</p>
+          <h1 id="page-title">Duffs on the Bluffs <span>Invitational</span></h1>
+          <p class="hero-date"><time datetime="2027-05-23">May 23</time>–<time datetime="2027-05-24">24, 2027</time></p>
+        </div>
+      </div>
+    </section>
 
-      <nav class="jump-nav" aria-label="Trip charter sections">
+    <nav class="jump-nav" aria-label="Trip charter sections">
+      <div class="jump-nav-inner">
         <a href="#itinerary">Trip Itinerary</a>
         <a href="#packing">Essentials to Pack</a>
         <a href="#exhibition">Exhibition Round</a>
         <a href="#main-event">The Main Event</a>
         <a href="#swag">SWAG</a>
         <a href="#lodging">Lodging</a>
-      </nav>
-    </section>
+      </div>
+    </nav>
 
     <section class="itinerary-band">
       <div class="container section-pad" id="itinerary">
@@ -87,16 +90,18 @@
             <p class="eyebrow"><time datetime="2027-05-23">Sunday, May 23, 2027</time></p>
             <h2>Exhibition Round</h2>
           </div>
-          <img class="course-logo red-wing-logo" src="./images/red-wing-golf-course-400.webp" width="400" height="222" alt="" loading="lazy">
         </div>
 
         <p class="intro">An opportunity to hone your game, or just squeeze more golf into the trip! This is a fun, challenging course.</p>
-        <div class="detail-grid">
+        <div class="detail-grid exhibition-grid">
           <article class="panel course-panel">
-            <h3>Red Wing Golf Course</h3>
+            <div class="panel-head">
+              <h3>Red Wing Golf Course</h3>
+            <img class="course-logo red-wing-logo" src="./images/red-wing-golf-course-400.webp" width="400" height="222" alt="" loading="lazy">
+            </div>
             <div class="facts">
               <p><strong>$34</strong> to ride 18 holes</p>
-              <p><strong>Forecast</strong> TBD</p>
+              <p class="fact-label"><strong>Forecast</strong> TBD</p>
             </div>
             <dl class="course-stats">
               <div><dt>Par</dt><dd>71</dd></div>
@@ -110,19 +115,16 @@
               <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Red%20Wing%20Golf%20Course%2C%20Red%20Wing%20MN">Directions</a></li>
               <li><a href="https://www.redwinggolfcourse.com/scorecard">Scorecard</a></li>
             </ul>
+            <div class="times-panel">
+              <h3>Tee times</h3>
+              <ul class="tee-times">
+                <li><time datetime="2027-05-23T14:03:00-05:00">2:03 PM</time></li>
+                <li><time datetime="2027-05-23T14:10:00-05:00">2:10 PM</time></li>
+                <li><time datetime="2027-05-23T14:17:00-05:00">2:17 PM</time></li>
+                <li><time datetime="2027-05-23T14:24:00-05:00">2:24 PM</time> <small>if needed</small></li>
+              </ul>
+            </div>
           </article>
-          <div class="panel times-panel">
-            <h3>Tee times</h3>
-            <ul class="tee-times">
-              <li><time datetime="2027-05-23T14:03:00-05:00">2:03 PM</time></li>
-              <li><time datetime="2027-05-23T14:10:00-05:00">2:10 PM</time></li>
-              <li><time datetime="2027-05-23T14:17:00-05:00">2:17 PM</time></li>
-              <li><time datetime="2027-05-23T14:24:00-05:00">2:24 PM</time> <small>if needed</small></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="detail-grid sunday-details">
           <article class="panel" id="banquet">
             <h3>The Duffs Banquet</h3>
             <dl class="banquet-facts">
@@ -132,7 +134,7 @@
             <p>We will either do a potluck-style meal or go to a restaurant, depending on where we stay and how many Duffs are staying the night.</p>
           </article>
           <div class="panel activities-panel">
-            <details>
+            <details open>
               <summary>Sunday Evening After-Dinner Festivities</summary>
               <ul class="activities">
                 <li>Libations and victuals</li>
@@ -161,15 +163,17 @@
             <p class="eyebrow"><time datetime="2027-05-24">Monday, May 24, 2027</time></p>
             <h2>The Main Event</h2>
           </div>
-          <img class="course-logo" src="./images/mississippi-national-175.webp" width="175" height="175" alt="" loading="lazy">
         </div>
 
         <article class="panel main-course">
-          <h3>Mississippi National Golf Links</h3>
+          <div class="panel-head">
+            <h3>Mississippi National Golf Links</h3>
+          <img class="course-logo mn-logo" src="./images/mississippi-national-175.webp" width="175" height="175" alt="" loading="lazy">
+          </div>
           <div class="facts">
             <p><strong>$10</strong> entry fee</p>
             <p><strong>$70</strong> greens fees (both courses including cart)</p>
-            <p><strong>Forecast</strong> TBD</p>
+            <p class="fact-label"><strong>Forecast</strong> TBD</p>
           </div>
           <ul class="link-list">
             <li><a href="https://www.golfredwing.com/">Course website</a></li>
@@ -272,7 +276,7 @@
         <div class="section-heading"><h2>What’s at Stake</h2></div>
         <div class="stakes-grid">
           <figure class="trophy-photo">
-            <img src="./images/lord-of-the-duffs-480.webp" width="480" height="635" alt="The traveling Lord of the Duffs Trophy and its booby prizes." loading="lazy">
+            <img src="./images/lord-of-the-duffs-crop-450.webp" width="450" height="416" alt="The traveling Lord of the Duffs Trophy and its booby prizes." loading="lazy">
           </figure>
           <div class="stakes-copy">
             <article>
