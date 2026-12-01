@@ -17,8 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
-      DUFFS_SITE_URL: https://duffs.apperly.dev
-      DUFFS_APP_ROOT: /srv/duffs-on-the-bluffs
       DUFFS_RELEASE_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
 
     steps:
@@ -32,6 +30,7 @@ jobs:
           test -s site/styles.css
           node --check site/packing.js
           bash -n deploy/release.sh
+          python3 -m py_compile deploy/receive-release.py
 
       - name: Upload, activate and verify release
         env:
@@ -53,12 +52,7 @@ jobs:
           ssh_args=(
             -i "$ssh_dir/id" -o BatchMode=yes -o IdentitiesOnly=yes
             -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts"
-            "duffs-deploy@$DUFFS_SSH_HOST"
+            "deploy@$DUFFS_SSH_HOST"
           )
-          release="$DUFFS_APP_ROOT/releases/$DUFFS_RELEASE_ID"
-
-          tar -C site -cf - . | ssh "${ssh_args[@]}" \
-            "umask 022 && mkdir -p '$release' && tar --no-same-permissions -xf - -C '$release'"
-
-          ssh "${ssh_args[@]}" \
-            "bash -s -- '$DUFFS_APP_ROOT' '$DUFFS_RELEASE_ID' '$DUFFS_SITE_URL'" < deploy/release.sh
+          (cd site && zip -qry "$ssh_dir/site.zip" .)
+          ssh "${ssh_args[@]}" "duffs-release $DUFFS_RELEASE_ID" < "$ssh_dir/site.zip"

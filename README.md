@@ -33,13 +33,19 @@ if the check fails.
 
 One-time server setup:
 
-1. Create the `duffs-deploy` account with a dedicated SSH key and no sudo access.
-   Create `/srv/duffs-on-the-bluffs/releases` and make
-   `/srv/duffs-on-the-bluffs` writable by that account and readable by Caddy.
+1. Create `/srv/duffs-on-the-bluffs` and its `releases` directory, owned by
+   `deploy:deploy` with mode `0755` so Caddy can read the site.
 2. Add the host block from [deploy/duffs.caddy](deploy/duffs.caddy) to the
    existing Caddy configuration. Verify DNS, validate the combined
    configuration, and reload Caddy.
-3. Set the repository Actions secrets `DUFFS_SSH_HOST` (the Apperly host),
+3. Install `deploy/receive-release.py` and `deploy/release.sh` in
+   `/home/deploy/.local/lib/duffs-deploy/` with mode `0700`. In `deploy`'s
+   `~/.ssh/authorized_keys`, prefix the dedicated Duffs public key with
+   `restrict,command="/usr/bin/python3 /home/deploy/.local/lib/duffs-deploy/receive-release.py"`
+   and a space. This key accepts a site archive and can activate only a Duffs
+   release. If these server scripts change, update the installed copies over
+   your normal SSH login.
+4. Set the repository Actions secrets `DUFFS_SSH_HOST` (the Apperly host),
    `DUFFS_SSH_KEY` (the dedicated deployment key), and
    `DUFFS_SSH_KNOWN_HOSTS` (the verified SSH host key line). Run **Deploy Duffs
    to Apperly** from the Actions tab for the initial release.
