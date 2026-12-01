@@ -367,6 +367,9 @@ a:hover { text-decoration-color: var(--accent); }
 .trip-details { gap: 0; border-block-end: 1px solid var(--line); }
 .trip-details .charter-section { border: 0; }
 #lodging { border-block-end: 0; padding-block-end: clamp(2rem, 4.5vw, 3.25rem); }
+.packing-list { padding: .4rem 1.2rem; list-style: none; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
+.packing-list > li { padding-block: .7rem; }
+.packing-list > li + li { border-block-start: 1px solid var(--line); }
 
 #swag > p { color: var(--muted); }
 .heading-note { display: block; margin-block-start: .3rem; color: var(--accent); font-family: var(--sans); font-size: .9rem; font-weight: 700; letter-spacing: .02em; }
