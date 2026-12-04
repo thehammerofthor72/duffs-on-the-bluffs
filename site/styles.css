@@ -85,26 +85,26 @@ a:hover { text-decoration-color: var(--accent); }
 /* phones: the page is one grid so the masthead's location can sit in the hero, under the date pill,
    without moving any text in the markup */
 @media (max-width: 959px) {
-  body { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .masthead, .masthead-inner, main { display: contents; }
-  .masthead-inner span:first-child {
+  body:not(.subpage) { display: grid; grid-template-columns: minmax(0, 1fr); }
+  body:not(.subpage) .masthead, body:not(.subpage) .masthead-inner, body:not(.subpage) main { display: contents; }
+  body:not(.subpage) .masthead-inner span:first-child {
     grid-row: 1;
     display: flex; align-items: center; justify-content: center; gap: .7rem;
     min-height: 2.5rem; background: var(--pine-2); color: rgb(255 253 248 / .8);
   }
-  .masthead-inner span:first-child::before, .masthead-inner span:first-child::after { content: ''; width: 1.6rem; height: 1px; background: rgb(242 211 147 / .5); }
-  .hero { grid-row: 2; grid-column: 1; }
-  .masthead-inner span:last-child {
+  body:not(.subpage) .masthead-inner span:first-child::before, body:not(.subpage) .masthead-inner span:first-child::after { content: ''; width: 1.6rem; height: 1px; background: rgb(242 211 147 / .5); }
+  body:not(.subpage) .hero { grid-row: 2; grid-column: 1; }
+  body:not(.subpage) .masthead-inner span:last-child {
     grid-row: 2; grid-column: 1; align-self: end; justify-self: start; z-index: 2;
     display: inline-flex; align-items: center; gap: .5rem; min-height: 1.5rem;
     margin: 0 var(--gutter) 1.4rem; padding-inline-start: .2rem;
     color: var(--gold); font-size: .72rem; letter-spacing: .12em;
   }
-  .masthead-inner span:last-child::before { content: ''; width: .45rem; height: .45rem; border-radius: 50%; background: var(--flag); box-shadow: 0 0 0 3px rgb(179 65 44 / .25); }
-  .jump-nav { grid-row: 3; }
-  .itinerary-band { grid-row: 4; }
-  main > .charter { grid-row: 5; }
-  .site-footer { grid-row: 6; }
+  body:not(.subpage) .masthead-inner span:last-child::before { content: ''; width: .45rem; height: .45rem; border-radius: 50%; background: var(--flag); box-shadow: 0 0 0 3px rgb(179 65 44 / .25); }
+  body:not(.subpage) .jump-nav { grid-row: 3; }
+  body:not(.subpage) .itinerary-band { grid-row: 4; }
+  body:not(.subpage) main > .charter { grid-row: 5; }
+  body:not(.subpage) .site-footer { grid-row: 6; }
 }
 
 /* ---------- Hero ---------- */
@@ -402,6 +402,117 @@ a:hover { text-decoration-color: var(--accent); }
 /* ---------- Footer ---------- */
 .site-footer { padding-block: 1.1rem; background: var(--pine-2); color: rgb(255 253 248 / .8); font-size: .85rem; }
 .site-footer a { display: flex; align-items: center; min-height: 2.75rem; color: var(--gold); font-weight: 700; text-decoration: none; }
+.footer-links { display: flex; align-items: center; gap: 1.25rem; }
+
+/* ---------- Subpages & Founders ---------- */
+.masthead-link { color: rgb(255 253 248 / .84); text-decoration: none; }
+.masthead-link:hover { color: var(--gold); }
+.jump-nav a.nav-page-link {
+  border-color: var(--pine);
+  background: var(--pine);
+  color: var(--gold);
+}
+.jump-nav a.nav-page-link:hover { background: var(--pine-2); color: var(--white); }
+@media (max-width: 959px) {
+  .jump-nav a.nav-page-link { grid-column: 1 / -1; min-height: 2.65rem; }
+}
+
+.subpage-hero {
+  background:
+    radial-gradient(110% 90% at 100% 0%, rgb(242 211 147 / .13), transparent 55%),
+    var(--pine);
+  color: var(--white);
+  padding-block: clamp(2.25rem, 6vw, 4rem);
+  border-block-end: 4px solid var(--gold-2);
+}
+.subpage-hero-inner {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem;
+}
+.subpage-logo-link { display: inline-block; text-decoration: none; }
+.subpage-logo {
+  width: clamp(6.75rem, 26vw, 9.5rem); height: auto;
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / .3));
+}
+.subpage-hero .eyebrow { color: var(--gold); }
+.subpage-hero h1 {
+  color: var(--white);
+  font-size: clamp(2.5rem, 9vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.subpage-hero h1 span {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.subpage-lede {
+  margin-block-start: .85rem;
+  max-width: 56ch;
+  color: rgb(255 253 248 / .84);
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+}
+
+.origin-panel {
+  display: grid; gap: 1.4rem;
+  border-inline-start: 4px solid var(--accent);
+}
+.origin-copy { max-width: 66ch; font-size: 1.04rem; }
+.origin-copy strong { color: var(--pine); }
+.origin-facts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px; margin: 0;
+  border: 1px solid var(--line-2); border-radius: .7rem; overflow: hidden;
+  background: var(--line-2);
+}
+.origin-facts > div { padding: .65rem .75rem; background: var(--paper); text-align: center; }
+.origin-facts dt { color: var(--muted); font-size: .62rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.origin-facts dd { margin-block-start: .15rem; color: var(--pine); font-family: var(--serif); font-size: 1.05rem; font-weight: 700; }
+
+.founders-section { border-block-end: 0; }
+.founders-grid { display: grid; gap: 1.25rem; }
+.founder-card {
+  display: flex; flex-direction: column;
+  padding: 0; overflow: hidden;
+  border-top: 3px solid var(--line-2);
+}
+.founder-card.founder-officer { border-top-color: var(--accent); }
+.founder-portrait {
+  position: relative;
+  aspect-ratio: 6 / 7;
+  overflow: hidden;
+  background: var(--pine-2);
+  border-block-end: 1px solid var(--line);
+}
+.founder-portrait img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+.founder-plaque {
+  display: flex; flex-direction: column; gap: .35rem;
+  padding: 1.15rem 1.25rem 1.3rem;
+  text-align: center;
+}
+.founder-plaque h3 { font-size: 1.4rem; }
+.founder-title {
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.founder-officer .founder-title { color: var(--accent); font-weight: 700; }
+
+@media (min-width: 620px) {
+  .origin-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .founders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 960px) {
+  .subpage-hero-inner { flex-direction: row; align-items: center; gap: 2.25rem; }
+  .subpage-logo { width: 11rem; }
+  .founders-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+}
 
 /* ---------- Larger screens ---------- */
 @media (min-width: 620px) {
