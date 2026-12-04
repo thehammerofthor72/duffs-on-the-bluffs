@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Live roster of confirmed attendees for the 2027 Duffs on the Bluffs Invitational in Red Wing, Minnesota.">
+  <meta name="theme-color" content="#12382b">
+  <title>2027 Attendees | Duffs on the Bluffs Invitational</title>
+  <link rel="icon" href="./images/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./images/icon.png">
+  <link rel="stylesheet" href="./styles.css?v=3">
+</head>
+<body id="top" class="subpage">
+  <a class="skip-link" href="#roster">Skip to roster</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="masthead-link" href="./index.html">&larr; 2027 Trip Charter</a>
+      <span>Red Wing, Minnesota</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-hero" aria-labelledby="page-title">
+      <div class="container subpage-hero-inner">
+        <a class="subpage-logo-link" href="./index.html" aria-label="Back to Duffs on the Bluffs homepage">
+          <img class="subpage-logo" src="./images/duffs-logo-440.webp"
+               srcset="./images/duffs-logo-440.webp 440w, ./images/duffs-logo-560.webp 560w"
+               sizes="(min-width: 960px) 180px, 130px" width="560" height="318" alt="Duffs on the Bluffs logo">
+        </a>
+        <div class="subpage-hero-copy">
+          <p class="eyebrow">Sixth Annual · May 23–24, 2027</p>
+          <h1 id="page-title">The 2027 <span>Field</span></h1>
+          <p class="subpage-lede">Live roster of confirmed Duffs for Red Wing, synced automatically from the 2027 registration form.</p>
+          <a class="cta-pill" href="https://docs.google.com/forms/d/e/1FAIpQLSfZ6BT4_XbVbyn0-pz_eDD_W52ZpNMwak3OuBniwpQMZjgc5w/viewform" target="_blank" rel="noopener">Register / Update RSVP &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="jump-nav subpage-nav" aria-label="Attendees page navigation">
+      <div class="jump-nav-inner">
+        <a href="./index.html">&larr; 2027 Trip Charter</a>
+        <a href="./founders.html">Founding Members</a>
+        <a class="nav-page-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfZ6BT4_XbVbyn0-pz_eDD_W52ZpNMwak3OuBniwpQMZjgc5w/viewform" target="_blank" rel="noopener">Register Form</a>
+      </div>
+    </nav>
+
+    <div class="container charter">
+      <section class="charter-section roster-section" id="roster">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Live Registration Roster</p>
+            <h2>Confirmed Attendees</h2>
+          </div>
+        </div>
+
+        <dl class="roster-stats" aria-label="Registration summary">
+          <div>
+            <dt>Confirmed Duffs</dt>
+            <dd id="stat-confirmed">&mdash;</dd>
+          </div>
+          <div>
+            <dt>Exhibition Round</dt>
+            <dd id="stat-exhibition">&mdash;</dd>
+            <dd class="roster-stat-sub">Played at Red Wing Golf Club</dd>
+          </div>
+          <div>
+            <dt>Unsanctioned Exhibition</dt>
+            <dd id="stat-unsanctioned">&mdash;</dd>
+            <dd class="roster-stat-sub">Played at The Jewel</dd>
+          </div>
+        </dl>
+
+        <div id="roster-app" class="roster-stack" aria-live="polite">
+          <article class="panel roster-panel">
+            <p class="roster-empty">Loading live roster&hellip;</p>
+          </article>
+        </div>
+
+        <p class="roster-footnote">Synced automatically from the 2027 registration form. New submissions typically appear within a few minutes.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Duffs on the Bluffs Invitational</span>
+      <div class="footer-links">
+        <a href="./index.html">2027 Trip Charter</a>
+        <a href="./founders.html">Founding Members</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./attendees.js" defer></script>
+</body>
+</html>
