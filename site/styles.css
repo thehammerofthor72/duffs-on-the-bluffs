@@ -533,6 +533,15 @@ a:hover { text-decoration-color: var(--accent); }
   line-height: 1.35;
 }
 .founder-officer .founder-title { color: var(--accent); font-weight: 700; }
+.founder-note {
+  margin-block-start: .35rem;
+  padding-block-start: .55rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.4;
+}
+.founder-note strong { color: var(--flag); letter-spacing: .02em; }
 
 /* ---------- Attendees / 2027 Field ---------- */
 .cta-pill {
