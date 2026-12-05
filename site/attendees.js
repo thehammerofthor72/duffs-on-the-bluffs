@@ -11,8 +11,40 @@
     /kurt\s+bonham/i
   ];
 
+  function normalizeName(name) {
+    return String(name || '')
+      .replace(/[\u2018\u2019]/g, "'")
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   function isFounder(name) {
     return FOUNDER_MATCHERS.some((rx) => rx.test(name));
+  }
+
+  // Build map of past participants from Squabbit history (plus any 2022–2023-only alumni if added)
+  const ALUM_YEARS = new Map();
+  if (window.DUFFS_HISTORY && Array.isArray(window.DUFFS_HISTORY.events)) {
+    window.DUFFS_HISTORY.events.forEach((ev) => {
+      (ev.players || []).forEach((p) => {
+        const key = normalizeName(p.name);
+        if (!key) return;
+        if (!ALUM_YEARS.has(key)) ALUM_YEARS.set(key, []);
+        ALUM_YEARS.get(key).push(ev.year);
+      });
+    });
+  }
+
+  function getAlumYears(name) {
+    const key = normalizeName(name);
+    if (ALUM_YEARS.has(key)) return [...ALUM_YEARS.get(key)].sort((a, b) => a - b);
+    // Match Justin "Jutty" Skyberg nickname variant across Form & Squabbit
+    if (/^(justin|jutty).*skyberg$/i.test(key)) {
+      const years = ALUM_YEARS.get('justin skyberg') || [];
+      return [...years].sort((a, b) => a - b);
+    }
+    return isFounder(name) ? [2022] : null;
   }
 
   // RFC-4180 compliant CSV parser (handles quoted commas and escaped quotes)
@@ -127,12 +159,20 @@
         const founderPill = isFounder(entry.name)
           ? '<a class="founder-tag" href="./founders.html">Founder</a>'
           : '';
+        const alumYears = getAlumYears(entry.name);
+        const alumTitle = alumYears && alumYears.length
+          ? `Played in ${alumYears.join(', ')}`
+          : 'Previous Duffs participant';
+        const alumPill = alumYears
+          ? `<a class="alum-tag" href="./history.html" title="${escapeHtml(alumTitle)}">Duffs Alum</a>`
+          : '';
         const exhibClass = `exhib-pill exhib-${entry.exhibition.key}`;
         return `
           <li class="roster-row">
             <div class="roster-person">
               <span class="roster-name">${escapeHtml(entry.name)}</span>
               ${founderPill}
+              ${alumPill}
             </div>
             <span class="${exhibClass}" title="${escapeHtml(entry.exhibition.detail)}">${escapeHtml(entry.exhibition.label)}</span>
           </li>

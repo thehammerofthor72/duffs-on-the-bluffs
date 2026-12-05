@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Official scorebooks, Lord of the Duffs winners, hole-by-hole scorecards, and all-time records from the Duffs on the Bluffs Invitational.">
+  <meta name="theme-color" content="#12382b">
+  <title>Tournament History | Duffs on the Bluffs Invitational</title>
+  <link rel="icon" href="./images/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./images/icon.png">
+  <link rel="stylesheet" href="./styles.css?v=4">
+</head>
+<body id="top" class="subpage">
+  <a class="skip-link" href="#champions">Skip to results</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="masthead-link" href="./index.html">&larr; 2027 Trip Charter</a>
+      <span>Red Wing, Minnesota</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-hero" aria-labelledby="page-title">
+      <div class="container subpage-hero-inner">
+        <a class="subpage-logo-link" href="./index.html" aria-label="Back to Duffs on the Bluffs homepage">
+          <img class="subpage-logo" src="./images/duffs-logo-440.webp"
+               srcset="./images/duffs-logo-440.webp 440w, ./images/duffs-logo-560.webp 560w"
+               sizes="(min-width: 960px) 180px, 130px" width="560" height="318" alt="Duffs on the Bluffs logo">
+        </a>
+        <div class="subpage-hero-copy">
+          <p class="eyebrow">Squabbit Archive · 2024–2026</p>
+          <h1 id="page-title">Tournament <span>History</span></h1>
+          <p class="subpage-lede">Official scorebooks, hole-by-hole cards, and all-time records from the 3rd, 4th, and 5th Annual Duffs on the Bluffs Invitationals.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="jump-nav subpage-nav" aria-label="Tournament history navigation">
+      <div class="jump-nav-inner">
+        <a href="./index.html">&larr; 2027 Trip Charter</a>
+        <a href="./attendees.html">2027 Attendees</a>
+        <a href="./founders.html">Founding Members</a>
+      </div>
+    </nav>
+
+    <div class="container charter">
+      <section class="charter-section" id="champions">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Roll of Honor</p>
+            <h2>Past Champions &amp; Lords of the Duffs</h2>
+          </div>
+        </div>
+        <div id="roll-of-honor" class="honor-grid"></div>
+      </section>
+
+      <section class="charter-section" id="scoreboards">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Year-by-Year Scorebooks</p>
+            <h2>Full Leaderboards</h2>
+          </div>
+        </div>
+        <div class="board-controls">
+          <div id="year-tabs" class="year-tabs" role="group" aria-label="Select tournament year"></div>
+          <div id="sort-toggle" class="sort-toggle" role="group" aria-label="Sort leaderboard order"></div>
+        </div>
+        <div id="scoreboard-app"></div>
+      </section>
+
+      <section class="charter-section" id="records">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Hall of Glory &amp; Infamy</p>
+            <h2>All-Time Records</h2>
+          </div>
+        </div>
+        <div id="records-grid" class="records-grid"></div>
+      </section>
+
+      <section class="charter-section career-section" id="career">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Multi-Year Standings</p>
+            <h2>Career Leaderboard</h2>
+          </div>
+        </div>
+        <div id="career-app"></div>
+        <p class="roster-footnote">Official digital scoring began with the 3rd Annual Invitational (2024) via Squabbit. Scores from the 1st (2022) and 2nd (2023) Invitationals live on solely in legend.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Duffs on the Bluffs Invitational</span>
+      <div class="footer-links">
+        <a href="./index.html">2027 Trip Charter</a>
+        <a href="./attendees.html">2027 Attendees</a>
+        <a href="./founders.html">Founding Members</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data/history-data.js"></script>
+  <script src="./history.js"></script>
+</body>
+</html>
