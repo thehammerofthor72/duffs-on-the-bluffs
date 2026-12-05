@@ -14,10 +14,22 @@
   const isFounder = (name) => FOUNDER_MATCHERS.some((rx) => rx.test(name));
 
   const YEAR_LOGOS = {
+    2023: { src: './images/duffs-2-logo.jpg', alt: '2nd Annual Duffs on the Bluffs 2023 logo' },
     2024: { src: './images/duffs-3-logo.png', alt: '3rd Annual Duffs on the Bluffs 2024 logo' },
     2025: { src: './images/duffs-4-logo.png', alt: '4th Annual Duffs on the Bluffs 2025 logo' },
     2026: { src: './images/duffs-5-logo.png', alt: '5th Annual Duffs on the Bluffs 2026 Cinco De Fore logo' }
   };
+
+  // Pre-Squabbit events where full scorecards weren't digitally archived
+  const LEGACY_EVENTS = [
+    {
+      year: 2023,
+      edition: '2nd Annual',
+      date: 'May 2023',
+      lordOfTheDuffs: "Josh O'Connor",
+      note: 'Tracked on paper prior to Squabbit; exact score lost to history.'
+    }
+  ];
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, (ch) => ({
@@ -49,7 +61,7 @@
     const el = document.getElementById('roll-of-honor');
     if (!el) return;
 
-    el.innerHTML = data.events.map((ev) => {
+    const squabbitCards = data.events.map((ev) => {
       const { low, high } = getEventHonors(ev);
       const isActive = ev.year === activeYear;
       const logo = YEAR_LOGOS[ev.year];
@@ -79,7 +91,34 @@
           <button type="button" class="honor-jump" data-select-year="${ev.year}">View ${ev.year} scoreboard &darr;</button>
         </article>
       `;
-    }).join('');
+    });
+
+    const legacyCards = LEGACY_EVENTS.map((ev) => {
+      const logo = YEAR_LOGOS[ev.year];
+      return `
+        <article class="panel honor-card honor-legacy" data-year="${ev.year}">
+          ${logo ? `<div class="honor-crest"><img src="${logo.src}" alt="${escapeHtml(logo.alt)}" loading="lazy"></div>` : ''}
+          <header class="honor-head">
+            <p class="eyebrow">${escapeHtml(ev.edition)} · ${escapeHtml(ev.date)}</p>
+            <h3>${ev.year}</h3>
+          </header>
+          <div class="honor-prizes">
+            <div class="honor-row honor-lord">
+              <span class="honor-label">Lord of the Duffs</span>
+              <span class="honor-name">${escapeHtml(ev.lordOfTheDuffs)}</span>
+              <span class="honor-score"><small>Score lost to history</small></span>
+            </div>
+            <div class="honor-row honor-low">
+              <span class="honor-label">Pre-Squabbit Era</span>
+              <p class="honor-legacy-note">${escapeHtml(ev.note)}</p>
+            </div>
+          </div>
+          <span class="honor-archive-pill">Paper scorecards · Pre-Squabbit</span>
+        </article>
+      `;
+    });
+
+    el.innerHTML = [...squabbitCards, ...legacyCards].join('');
 
     el.querySelectorAll('[data-select-year]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -405,6 +444,13 @@
         checkRound(p.r1, 'Lowlands', ev.courses.r1.pars);
         checkRound(p.r2, 'Highlands', ev.courses.r2.pars);
       });
+    });
+
+    // Credit pre-Squabbit Lord of the Duffs titles on the Career Leaderboard
+    LEGACY_EVENTS.forEach((ev) => {
+      if (ev.lordOfTheDuffs && careerMap.has(ev.lordOfTheDuffs)) {
+        careerMap.get(ev.lordOfTheDuffs).lordTitles++;
+      }
     });
 
     if (recEl) {

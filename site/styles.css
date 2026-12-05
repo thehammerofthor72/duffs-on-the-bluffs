@@ -689,6 +689,14 @@ a:hover { text-decoration-color: var(--accent); }
   font: 750 .8rem/1.2 var(--sans); cursor: pointer;
 }
 .honor-jump:hover, .honor-card.is-active .honor-jump { border-color: var(--pine); background: var(--pine); color: var(--gold); }
+.honor-legacy-note { margin: .1rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.35; }
+.honor-archive-pill {
+  margin-block-start: auto;
+  padding: .55rem .85rem;
+  border: 1px dashed var(--line-2); border-radius: .6rem;
+  background: var(--paper); color: var(--muted);
+  font-size: .76rem; font-weight: 700; text-align: center;
+}
 
 .board-controls {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -831,9 +839,14 @@ a:hover { text-decoration-color: var(--accent); }
 @media (max-width: 799px) {
   .lb-hide-md { display: none; }
 }
+@media (min-width: 620px) {
+  .honor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (min-width: 720px) {
-  .honor-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sc-nines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1040px) {
+  .honor-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (min-width: 620px) {
