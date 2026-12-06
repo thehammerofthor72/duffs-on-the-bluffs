@@ -1,6 +1,8 @@
 (() => {
   const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXcYZODAzOATS36jlPWGQGB6TVGTPRQTlWqbLIBe9VNq-qEX_K4JY-dv0LUft3fRfrY2uaRSVDinNN/pub?gid=1446350301&single=true&output=csv';
   const PAYMENTS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXcYZODAzOATS36jlPWGQGB6TVGTPRQTlWqbLIBe9VNq-qEX_K4JY-dv0LUft3fRfrY2uaRSVDinNN/pub?gid=551871353&single=true&output=csv';
+  // Deployed Google Apps Script Web App URL for live Potluck Sheet sync
+  const POTLUCK_API_URL = 'https://script.google.com/macros/s/AKfycbz8m-JeZdFlUd8-zbSnWIMKsrWFTk_Meg1lrLaoK73jofJLDjRcaydjhi3ymwwFvOJ6/exec';
 
   // Match any of the six Founding Members for a subtle badge linking to the Founders page
   const FOUNDER_MATCHERS = [
@@ -434,27 +436,352 @@
     }
   }
 
+  // ---------- Banquet Potluck Signup ----------
+  const POTLUCK_CATEGORIES = [
+    'Main Dish',
+    'Side Dish',
+    'Appetizer / Snack',
+    'Drinks / Libations',
+    'Dessert',
+    'Plates & Supplies'
+  ];
+
+  // Current overnight attendees from Form 1 (used in Local Test Mode before Apps Script is connected)
+  const DEMO_OVERNIGHT_NAMES = [
+    'Jeff Helget',
+    'Luke Buer',
+    "Josh O'Connor",
+    'Doug Moll',
+    'Jutty Skyberg',
+    'Luke Sullivan',
+    'Adam Feuring',
+    'Peter Griffin'
+  ];
+  const DEMO_STORAGE_KEY = 'duffs-potluck-demo-v1';
+
+  let potluckAttendees = [];
+
+  function loadDemoPotluck() {
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(DEMO_STORAGE_KEY) || '{}') || {};
+    } catch (_) {
+      saved = {};
+    }
+    return DEMO_OVERNIGHT_NAMES.map((name) => {
+      const item = saved[normalizeName(name)] || {};
+      return {
+        name,
+        category: item.category || '',
+        dish: item.dish || '',
+        notes: item.notes || '',
+        updated: item.updated || ''
+      };
+    });
+  }
+
+  function saveDemoPotluck(name, category, dish, notes) {
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(DEMO_STORAGE_KEY) || '{}') || {};
+    } catch (_) {
+      saved = {};
+    }
+    const key = normalizeName(name);
+    if (!dish) {
+      delete saved[key];
+    } else {
+      saved[key] = { category, dish, notes, updated: new Date().toISOString() };
+    }
+    localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(saved));
+    return loadDemoPotluck();
+  }
+
+  function syncPotluckFormForSelected(selectedName) {
+    const nameEl = document.getElementById('potluck-name');
+    const catEl = document.getElementById('potluck-category');
+    const dishEl = document.getElementById('potluck-dish');
+    const notesEl = document.getElementById('potluck-notes');
+    const clearBtn = document.getElementById('potluck-clear');
+    const submitBtn = document.getElementById('potluck-submit');
+    if (!nameEl || !catEl || !dishEl || !notesEl) return;
+
+    const match = potluckAttendees.find((a) => normalizeName(a.name) === normalizeName(selectedName));
+    if (match && match.dish) {
+      catEl.value = POTLUCK_CATEGORIES.includes(match.category) ? match.category : 'Main Dish';
+      dishEl.value = match.dish;
+      notesEl.value = match.notes || '';
+      if (clearBtn) clearBtn.hidden = false;
+      if (submitBtn) submitBtn.textContent = 'Update My Dish';
+    } else {
+      dishEl.value = '';
+      notesEl.value = '';
+      if (clearBtn) clearBtn.hidden = true;
+      if (submitBtn) submitBtn.textContent = 'Save My Dish';
+    }
+  }
+
+  function renderPotluck(list) {
+    potluckAttendees = list;
+    const root = document.getElementById('potluck-app');
+    const nameSelect = document.getElementById('potluck-name');
+    if (!root) return;
+
+    const claimed = list.filter((a) => a.dish);
+    const open = list.filter((a) => !a.dish);
+
+    const elTotal = document.getElementById('stat-potluck-total');
+    const elClaimed = document.getElementById('stat-potluck-claimed');
+    const elOpen = document.getElementById('stat-potluck-open');
+    if (elTotal) elTotal.textContent = String(list.length);
+    if (elClaimed) elClaimed.textContent = String(claimed.length);
+    if (elOpen) elOpen.textContent = String(open.length);
+
+    if (nameSelect) {
+      const prev = nameSelect.value;
+      nameSelect.innerHTML = '<option value="">Select your name&hellip;</option>' +
+        list.map((a) => {
+          const suffix = a.dish ? ` (${a.category || 'Claimed'})` : '';
+          return `<option value="${escapeHtml(a.name)}">${escapeHtml(a.name)}${escapeHtml(suffix)}</option>`;
+        }).join('');
+      if (prev && list.some((a) => a.name === prev)) {
+        nameSelect.value = prev;
+      }
+      syncPotluckFormForSelected(nameSelect.value);
+    }
+
+    let html = '';
+
+    // 1. Grouped Menu by Category
+    if (claimed.length) {
+      const groups = POTLUCK_CATEGORIES.map((cat) => ({
+        cat,
+        items: claimed.filter((a) => (a.category || 'Side Dish') === cat)
+      })).filter((g) => g.items.length);
+
+      const groupHtml = groups.map((g) => `
+        <div class="potluck-cat-group">
+          <h4 class="potluck-cat-heading">${escapeHtml(g.cat)} <small>(${g.items.length})</small></h4>
+          <ul class="potluck-menu-list" role="list">
+            ${g.items.map((a) => `
+              <li class="potluck-menu-item">
+                <div>
+                  <strong class="potluck-dish-name">${escapeHtml(a.dish)}</strong>
+                  ${a.notes ? `<p class="potluck-dish-notes">${escapeHtml(a.notes)}</p>` : ''}
+                </div>
+                <span class="potluck-dish-owner">${escapeHtml(a.name)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      html += `
+        <article class="panel roster-panel">
+          <div class="roster-panel-head">
+            <h3>On the Menu</h3>
+            <span class="roster-count">${claimed.length} ${claimed.length === 1 ? 'Dish' : 'Dishes'}</span>
+          </div>
+          <div class="potluck-menu-groups">${groupHtml}</div>
+        </article>
+      `;
+    }
+
+    // 2. Full Overnight Lodging Roster (tap any person to claim/edit)
+    const rosterItems = list.map((a) => {
+      const pill = a.dish
+        ? `<span class="exhib-pill exhib-yes">${escapeHtml(a.category || 'Claimed')}</span>`
+        : '<span class="exhib-pill exhib-no">Unclaimed</span>';
+      const sub = a.dish
+        ? `<div class="roster-tags"><span class="potluck-row-dish">${escapeHtml(a.dish)}</span></div>`
+        : '';
+      return `
+        <li class="roster-row potluck-roster-row" data-potluck-pick="${escapeHtml(a.name)}" tabindex="0" role="button">
+          <div class="roster-main">
+            <span class="roster-name">${escapeHtml(a.name)}</span>
+            ${sub}
+          </div>
+          ${pill}
+        </li>
+      `;
+    }).join('');
+
+    html += `
+      <article class="panel roster-panel">
+        <div class="roster-panel-head">
+          <h3>Overnight Lodging Roster</h3>
+          <span class="roster-count">${list.length} Overnight</span>
+        </div>
+        <ul class="roster-list" role="list">${rosterItems}</ul>
+      </article>
+    `;
+
+    root.innerHTML = html;
+
+    root.querySelectorAll('[data-potluck-pick]').forEach((row) => {
+      const pick = () => {
+        const chosen = row.dataset.potluckPick;
+        const select = document.getElementById('potluck-name');
+        const dishInput = document.getElementById('potluck-dish');
+        const card = document.getElementById('potluck-form-card');
+        if (select) {
+          select.value = chosen;
+          syncPotluckFormForSelected(chosen);
+        }
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (dishInput) dishInput.focus({ preventScroll: true });
+      };
+      row.addEventListener('click', pick);
+      row.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          pick();
+        }
+      });
+    });
+  }
+
+  async function initPotluck() {
+    const form = document.getElementById('potluck-form');
+    const nameSelect = document.getElementById('potluck-name');
+    const clearBtn = document.getElementById('potluck-clear');
+    const statusEl = document.getElementById('potluck-status');
+    const banner = document.getElementById('potluck-mode-banner');
+    if (!form) return;
+
+    const isDemo = !POTLUCK_API_URL;
+
+    if (isDemo && banner) {
+      banner.hidden = false;
+      banner.innerHTML = '<span><strong>Local Test Mode:</strong> Signups save in this browser until your Google Apps Script URL is connected.</span><button type="button" id="potluck-reset-demo" class="potluck-reset-btn">Reset Demo</button>';
+      const resetBtn = document.getElementById('potluck-reset-demo');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          localStorage.removeItem(DEMO_STORAGE_KEY);
+          renderPotluck(loadDemoPotluck());
+          if (statusEl) statusEl.textContent = 'Demo entries cleared.';
+        });
+      }
+    }
+
+    if (nameSelect) {
+      nameSelect.addEventListener('change', () => {
+        if (statusEl) statusEl.textContent = '';
+        syncPotluckFormForSelected(nameSelect.value);
+      });
+    }
+
+    async function submitPotluck(action) {
+      const name = document.getElementById('potluck-name').value.trim();
+      const category = document.getElementById('potluck-category').value;
+      const dish = document.getElementById('potluck-dish').value.trim();
+      const notes = document.getElementById('potluck-notes').value.trim();
+      const submitBtn = document.getElementById('potluck-submit');
+
+      if (!name) {
+        if (statusEl) statusEl.textContent = 'Please select your name first.';
+        return;
+      }
+      if (action === 'save' && !dish) {
+        if (statusEl) statusEl.textContent = 'Please enter what you are bringing.';
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (clearBtn) clearBtn.disabled = true;
+      if (statusEl) statusEl.textContent = action === 'clear' ? 'Clearing…' : 'Saving…';
+
+      try {
+        if (isDemo) {
+          const updated = saveDemoPotluck(name, category, action === 'clear' ? '' : dish, action === 'clear' ? '' : notes);
+          renderPotluck(updated);
+          if (statusEl) {
+            statusEl.textContent = action === 'clear'
+              ? `Cleared entry for ${name}.`
+              : `Saved! ${name} is bringing ${dish}.`;
+          }
+        } else {
+          const res = await fetch(POTLUCK_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action, name, category, dish, notes })
+          });
+          const payload = await res.json();
+          if (!payload.ok) throw new Error(payload.error || 'Save failed');
+          renderPotluck(payload.attendees || []);
+          if (statusEl) {
+            statusEl.textContent = action === 'clear'
+              ? `Cleared entry for ${name}.`
+              : `Saved! ${name} is bringing ${dish}.`;
+          }
+        }
+      } catch (err) {
+        console.warn('Potluck save failed:', err);
+        if (statusEl) statusEl.textContent = err.message || 'Could not save right now—please try again.';
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (clearBtn) clearBtn.disabled = false;
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitPotluck('save');
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => submitPotluck('clear'));
+    }
+
+    if (isDemo) {
+      renderPotluck(loadDemoPotluck());
+    } else {
+      try {
+        const res = await fetch(POTLUCK_API_URL);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        if (!payload.ok) throw new Error(payload.error || 'Invalid response');
+        renderPotluck(payload.attendees || []);
+      } catch (err) {
+        console.warn('Could not load potluck signup:', err);
+        const root = document.getElementById('potluck-app');
+        if (root) {
+          root.innerHTML = '<article class="panel roster-panel"><p class="roster-empty">Unable to load the potluck signup sheet right now. Try refreshing in a moment.</p></article>';
+        }
+      }
+    }
+  }
+
   function initViewTabs() {
     const tabs = Array.from(document.querySelectorAll('[data-view-tab]'));
-    const rosterPanel = document.getElementById('panel-roster');
-    const paymentsPanel = document.getElementById('panel-payments');
+    const panels = {
+      roster: document.getElementById('panel-roster'),
+      payments: document.getElementById('panel-payments'),
+      potluck: document.getElementById('panel-potluck')
+    };
+    const titles = {
+      roster: 'Confirmed Attendees',
+      payments: 'Payment Tracker',
+      potluck: 'Banquet Potluck'
+    };
     const heading = document.getElementById('attendees-heading');
-    if (!tabs.length || !rosterPanel || !paymentsPanel) return;
+    if (!tabs.length || !panels.roster) return;
 
     function selectView(view, updateHash) {
-      const isPayments = view === 'payments';
-      rosterPanel.hidden = isPayments;
-      paymentsPanel.hidden = !isPayments;
-      if (heading) heading.textContent = isPayments ? 'Payment Tracker' : 'Confirmed Attendees';
+      const activeView = panels[view] ? view : 'roster';
+      Object.entries(panels).forEach(([key, el]) => {
+        if (el) el.hidden = key !== activeView;
+      });
+      if (heading) heading.textContent = titles[activeView];
 
       tabs.forEach((btn) => {
-        const active = btn.dataset.viewTab === view;
+        const active = btn.dataset.viewTab === activeView;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-selected', String(active));
       });
 
       if (updateHash) {
-        const nextHash = isPayments ? '#payments' : '#roster';
+        const nextHash = `#${activeView}`;
         if (window.location.hash !== nextHash) {
           history.replaceState(null, '', nextHash);
         }
@@ -465,16 +792,21 @@
       btn.addEventListener('click', () => selectView(btn.dataset.viewTab, true));
     });
 
-    const initial = window.location.hash === '#payments' ? 'payments' : 'roster';
-    selectView(initial, false);
+    function viewFromHash() {
+      if (window.location.hash === '#payments') return 'payments';
+      if (window.location.hash === '#potluck') return 'potluck';
+      return 'roster';
+    }
+
+    selectView(viewFromHash(), false);
 
     window.addEventListener('hashchange', () => {
-      if (window.location.hash === '#payments') selectView('payments', false);
-      else if (window.location.hash === '#roster') selectView('roster', false);
+      selectView(viewFromHash(), false);
     });
   }
 
   initViewTabs();
   initRoster();
   initPayments();
+  initPotluck();
 })();

@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="./styles.css?v=11">
 </head>
 <body id="top" class="subpage">
   <a class="skip-link" href="#roster">Skip to roster</a>
@@ -65,6 +65,7 @@
         <div class="view-tabs" role="tablist" aria-label="Attendees views">
           <button type="button" class="year-tab is-active" role="tab" id="tab-roster" aria-selected="true" aria-controls="panel-roster" data-view-tab="roster">Confirmed Field</button>
           <button type="button" class="year-tab" role="tab" id="tab-payments" aria-selected="false" aria-controls="panel-payments" data-view-tab="payments">Payment Tracker</button>
+          <button type="button" class="year-tab" role="tab" id="tab-potluck" aria-selected="false" aria-controls="panel-potluck" data-view-tab="potluck">Banquet Potluck</button>
         </div>
 
         <div id="panel-roster" role="tabpanel" aria-labelledby="tab-roster">
@@ -139,6 +140,80 @@
 
           <p class="roster-footnote">Payments are updated manually by Jeff as received and sync here within a few minutes.</p>
         </div>
+
+        <div id="panel-potluck" role="tabpanel" aria-labelledby="tab-potluck" hidden>
+          <div id="potluck-mode-banner" class="potluck-banner" hidden></div>
+
+          <article class="panel potluck-form-card" id="potluck-form-card">
+            <div class="potluck-form-head">
+              <p class="eyebrow">Sunday Evening · The Duffs Banquet</p>
+              <h3>Claim Your Potluck Dish</h3>
+              <p>Staying the night in Red Wing? Pick your name from the overnight lodging list below and let everyone know what you&rsquo;re bringing so we don&rsquo;t end up with eight bags of tortilla chips.</p>
+            </div>
+
+            <form id="potluck-form" class="potluck-form" novalidate>
+              <div class="potluck-fields">
+                <label class="potluck-field">
+                  <span>Your Name</span>
+                  <select id="potluck-name" required>
+                    <option value="">Select your name&hellip;</option>
+                  </select>
+                </label>
+                <label class="potluck-field">
+                  <span>Category</span>
+                  <select id="potluck-category" required>
+                    <option value="Main Dish">Main Dish</option>
+                    <option value="Side Dish">Side Dish</option>
+                    <option value="Appetizer / Snack">Appetizer / Snack</option>
+                    <option value="Drinks / Libations">Drinks / Libations</option>
+                    <option value="Dessert">Dessert</option>
+                    <option value="Plates &amp; Supplies">Plates &amp; Supplies</option>
+                  </select>
+                </label>
+                <label class="potluck-field potluck-field-wide">
+                  <span>What are you bringing?</span>
+                  <input id="potluck-dish" type="text" maxlength="140" placeholder="e.g., Smoked pulled pork &amp; buns" required>
+                </label>
+                <label class="potluck-field potluck-field-wide">
+                  <span>Notes <small>(optional)</small></span>
+                  <input id="potluck-notes" type="text" maxlength="180" placeholder="e.g., Bringing a crockpot, gluten-free option, etc.">
+                </label>
+              </div>
+
+              <div class="potluck-actions">
+                <button type="submit" id="potluck-submit" class="potluck-save-btn">Save My Dish</button>
+                <button type="button" id="potluck-clear" class="potluck-clear-btn" hidden>Clear Entry</button>
+                <span id="potluck-status" class="potluck-status" aria-live="polite"></span>
+              </div>
+            </form>
+          </article>
+
+          <dl class="roster-stats" aria-label="Potluck summary">
+            <div>
+              <dt>Overnight Duffs</dt>
+              <dd id="stat-potluck-total">&mdash;</dd>
+              <dd class="roster-stat-sub">Staying Sunday night</dd>
+            </div>
+            <div>
+              <dt>Dishes Claimed</dt>
+              <dd id="stat-potluck-claimed">&mdash;</dd>
+              <dd class="roster-stat-sub">On the menu</dd>
+            </div>
+            <div>
+              <dt>Still Unclaimed</dt>
+              <dd id="stat-potluck-open">&mdash;</dd>
+              <dd class="roster-stat-sub">Tap a name to claim</dd>
+            </div>
+          </dl>
+
+          <div id="potluck-app" class="roster-stack" aria-live="polite">
+            <article class="panel roster-panel">
+              <p class="roster-empty">Loading potluck signup sheet&hellip;</p>
+            </article>
+          </div>
+
+          <p class="roster-footnote">Overnight attendees are populated automatically from the 2027 lodging survey. Tap any name above to add or update their dish.</p>
+        </div>
       </section>
     </div>
   </main>
@@ -156,7 +231,7 @@
   </footer>
 
   <script src="./data/history-data.js" defer></script>
-  <script src="./attendees.js?v=4" defer></script>
+  <script src="./attendees.js?v=5" defer></script>
   <script src="./pwa.js" defer></script>
 </body>
 </html>
