@@ -2947,6 +2947,17 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   justify-content: space-between;
   gap: .6rem;
 }
+.board-exhib-note {
+  margin: 0;
+  padding: .68rem .9rem;
+  border-radius: .72rem;
+  border: 1px solid var(--gold-2);
+  background: rgb(242 211 147 / .18);
+  color: var(--ink);
+  font-size: .84rem;
+  line-height: 1.4;
+}
+.board-exhib-note strong { color: var(--pine); }
 .lost-pill {
   display: inline-flex;
   align-items: center;
@@ -3436,6 +3447,8 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .sheet-hole-btn:hover { border-color: var(--gold); background: #1b342a; }
   .sheet-hole-btn.is-active { background: var(--gold); color: var(--pine-2); }
   .wire-item.is-glory { background: rgb(242 211 147 / .12); }
+  .board-exhib-note { background: rgb(242 211 147 / .12); border-color: rgb(230 189 106 / .42); color: var(--ink); }
+  .board-exhib-note strong { color: var(--gold); }
   .tee-time-pill { background: var(--gold); color: var(--pine-2); }
   .tee-slot.is-filled { background: #162c23; border-color: var(--line-2); }
   .tee-claim-btn { border-color: var(--line-2); color: var(--muted); }

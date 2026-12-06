@@ -15,7 +15,7 @@
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="./styles.css?v=36">
+  <link rel="stylesheet" href="./styles.css?v=37">
 </head>
 <body id="top" class="subpage play-page">
   <a class="skip-link" href="#play-app">Skip to live golf app</a>
@@ -222,7 +222,7 @@
           <div class="board-main">
             <dl class="roster-stats live-kpi-stats" aria-label="Live tournament summary">
               <div>
-                <dt>Lord of the Duffs</dt>
+                <dt id="kpi-lord-label">Lord of the Duffs</dt>
                 <dd id="kpi-lord">&mdash;</dd>
                 <dd class="roster-stat-sub" id="kpi-lord-sub">Highest score leads</dd>
               </div>
@@ -244,10 +244,14 @@
                 <button type="button" class="sort-btn" data-board-scope="exhibition" aria-pressed="false">Exhibition Round</button>
               </div>
               <div class="sort-toggle" id="live-sort-toggle" role="group" aria-label="Sort live leaderboard">
-                <button type="button" class="sort-btn is-active" data-live-sort="lord" aria-pressed="true">Lord of the Duffs (High &rarr; Low)</button>
+                <button type="button" class="sort-btn is-active" id="btn-sort-lord" data-live-sort="lord" aria-pressed="true">Lord of the Duffs (High &rarr; Low)</button>
                 <button type="button" class="sort-btn" data-live-sort="low" aria-pressed="false">Low Gross (Low &rarr; High)</button>
               </div>
             </div>
+
+            <p class="board-exhib-note" id="board-exhib-note" hidden>
+              <strong>Exhibition Round Only:</strong> Sunday scores at Red Wing Golf Course are tracked on this separate leaderboard and do not count toward overall Main Event scoring or Lord of the Duffs.
+            </p>
 
             <article class="panel lb-panel">
               <div class="lb-table-wrap" id="live-leaderboard-wrap"></div>
@@ -306,9 +310,9 @@
   <script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js" crossorigin=""></script>
   <script src="./data/mn-courses-gps.js?v=2"></script>
   <script src="./data/mn-course-layout.js?v=3"></script>
-  <script src="./play.js?v=5" defer></script>
+  <script src="./play.js?v=6" defer></script>
   <script src="./pwa.js?v=2" defer></script>
-  <script src="./search.js?v=11" defer></script>
+  <script src="./search.js?v=12" defer></script>
   <script src="./tour.js?v=3" defer></script>
 </body>
 </html>

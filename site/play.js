@@ -195,7 +195,7 @@
     if (showBanner) showToast(icon, text, kind);
   }
 
-  function evaluateHoleHighlights(courseShort, holeNum, par, playerName, entry) {
+  function evaluateHoleHighlights(courseId, courseShort, holeNum, par, playerName, entry) {
     if (!entry || typeof entry.strokes !== 'number') return;
     const diff = entry.strokes - par;
     if (entry.strokes === 1) {
@@ -205,7 +205,10 @@
     } else if (diff === -1) {
       pushWireEvent('🐦', `${playerName} carded a Birdie (${entry.strokes}) on ${courseShort} #${holeNum}!`, 'good');
     } else if (entry.strokes >= 10) {
-      pushWireEvent('💥', `${playerName} posted a glorious ${entry.strokes} on ${courseShort} #${holeNum} — Lord of the Duffs pace!`, 'glory');
+      const msg = courseId === 'redwing'
+        ? `${playerName} posted a wild ${entry.strokes} on ${courseShort} #${holeNum} (Exhibition Round)!`
+        : `${playerName} posted a glorious ${entry.strokes} on ${courseShort} #${holeNum} — Lord of the Duffs pace!`;
+      pushWireEvent('💥', msg, 'glory');
     } else if (entry.strokes >= 8 && diff >= 3) {
       pushWireEvent('⛄', `${playerName} built a snowman (${entry.strokes}) on ${courseShort} #${holeNum}.`, 'warn');
     }
@@ -1115,7 +1118,7 @@
       setPlayerHole(state.course, p, hole.number, entry);
       if (isNewOrChanged) {
         anyChanged = true;
-        evaluateHoleHighlights(course.short, hole.number, hole.par, p, entry);
+        evaluateHoleHighlights(course.id, course.short, hole.number, hole.par, p, entry);
       }
     });
 
@@ -1232,11 +1235,18 @@
     const scored = rows.filter((r) => r.totalPlayed > 0);
     const totalLost = rows.reduce((s, r) => s + r.lost, 0);
 
+    const kpiLordLabel = document.getElementById('kpi-lord-label');
     const kpiLord = document.getElementById('kpi-lord');
     const kpiLordSub = document.getElementById('kpi-lord-sub');
     const kpiLow = document.getElementById('kpi-low');
     const kpiLowSub = document.getElementById('kpi-low-sub');
     const kpiLost = document.getElementById('kpi-lost');
+    const sortLordBtn = document.getElementById('btn-sort-lord');
+    const exhibNote = document.getElementById('board-exhib-note');
+
+    if (kpiLordLabel) kpiLordLabel.textContent = isExhib ? 'Exhibition High' : 'Lord of the Duffs';
+    if (sortLordBtn) sortLordBtn.textContent = isExhib ? 'Highest Gross (High → Low)' : 'Lord of the Duffs (High → Low)';
+    if (exhibNote) exhibNote.hidden = !isExhib;
 
     if (scored.length) {
       const byHigh = [...scored].sort((a, b) => b.gross - a.gross);

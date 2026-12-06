@@ -8,7 +8,7 @@
     { label: 'Schedule', query: 'schedule' },
     { label: 'Tee Times', query: 'tee times' },
     { label: 'Packing List', query: 'packing' },
-    { label: 'Squabbit', query: 'squabbit' },
+    { label: 'Live Scoring', query: 'live scoring' },
     { label: 'Past Winners', query: 'lord of the duffs' },
     { label: 'Photos', query: 'photos' }
   ];
@@ -140,8 +140,8 @@
       category: 'Schedule',
       pageLabel: 'Charter',
       href: './index.html#main-event',
-      summary: 'Tee times are TBD (booked in early spring). Once live, you can select your tee time directly in the Squabbit app.',
-      keywords: 'tee time times start morning afternoon when do we tee off groupings pairings foursomes squabbit',
+      summary: 'Tee times are TBD (booked in early spring). Once live, you can select your tee time directly in the Duffs app.',
+      keywords: 'tee time times start morning afternoon when do we tee off groupings pairings foursomes live scoring squabbit',
       actions: []
     },
     {
@@ -234,15 +234,13 @@
     },
     {
       id: 'squabbit',
-      title: 'Squabbit App & Live Leaderboard',
+      title: '2027 Live Scoring, Golf GPS & Leaderboard',
       category: 'Scoring',
       pageLabel: 'Charter',
       href: './index.html#squabbit',
-      summary: 'Live scorecards, leaderboard, and tee-time selection run through the free Squabbit app (iOS & Android).',
-      keywords: 'squabbit app live scoring leaderboard scorecard ios android iphone phone download select tee time',
-      actions: [
-        { label: 'Squabbit Site', href: 'https://squabbitgolf.com/', external: true }
-      ]
+      summary: 'Built-in in-app live scoring, 54-hole golf GPS, live leaderboards, and tee-time selection will launch right here prior to the 2027 event (replacing Squabbit).',
+      keywords: 'squabbit app live scoring leaderboard scorecard gps yardage ios android iphone phone select tee time',
+      actions: []
     },
     {
       id: 'scoring-rules',
@@ -730,7 +728,7 @@
         resultsEl.innerHTML = `
           <div class="search-empty">
             <p>No exact match for <strong>“${escapeHtml(query)}”</strong>.</p>
-            <p>Try searching for a course (Mississippi National, Red Wing), lodging, fees, packing list, Squabbit, photos, or a Duff’s name.</p>
+            <p>Try searching for a course (Mississippi National, Red Wing), lodging, fees, packing list, live scoring, photos, or a Duff’s name.</p>
           </div>
         `;
         return;
