@@ -930,15 +930,22 @@ a:hover { text-decoration-color: var(--accent); }
   object-fit: contain;
   filter: drop-shadow(0 3px 8px rgb(18 56 43 / .12));
 }
-.honor-head h3 { font-size: clamp(1.7rem, 3.2vw, 2.1rem); }
-.honor-sub {
-  display: block; margin-block-start: .2rem;
-  color: var(--accent); font-family: var(--sans);
-  font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+.honor-head h3 {
+  display: flex; align-items: center; justify-content: space-between; gap: .45rem;
+  font-size: clamp(1.7rem, 3.2vw, 2.1rem);
 }
-.honor-prizes { display: grid; gap: .6rem; }
+.honor-sub {
+  display: inline-flex; align-items: center;
+  padding: .16rem .5rem; border-radius: 999px;
+  border: 1px solid rgb(154 116 52 / .42);
+  background: rgb(242 211 147 / .22);
+  color: var(--accent); font-family: var(--sans);
+  font-size: .64rem; font-weight: 800; letter-spacing: .06em; line-height: 1.2;
+  text-transform: uppercase; white-space: nowrap;
+}
+.honor-prizes { flex: 1; display: grid; grid-template-rows: 1fr auto; gap: .6rem; }
 .honor-row {
-  display: grid; gap: .15rem;
+  display: grid; gap: .15rem; align-content: start;
   padding: .75rem .9rem;
   border-radius: .7rem;
   border: 1px solid var(--line);
@@ -1267,6 +1274,7 @@ a:hover { text-decoration-color: var(--accent); }
 }
 @media (min-width: 1040px) {
   .honor-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .honor-low { min-height: 6.4rem; }
 }
 
 @media (min-width: 620px) {
@@ -1960,6 +1968,11 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   }
   .honor-lord .honor-label,
   .honor-booby strong { color: var(--gold); }
+  .honor-sub {
+    background: rgb(242 211 147 / .12);
+    border-color: rgb(230 189 106 / .45);
+    color: var(--gold);
+  }
   .honor-booby { color: rgb(255 253 248 / .82); border-block-start-color: rgb(242 211 147 / .28); }
   .honor-score { color: var(--ink); }
 

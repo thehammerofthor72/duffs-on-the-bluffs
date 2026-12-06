@@ -185,7 +185,7 @@
           ${logo ? `<div class="honor-crest"><img src="${logo.src}" alt="${escapeHtml(logo.alt)}" loading="lazy"></div>` : ''}
           <header class="honor-head">
             <p class="eyebrow">${escapeHtml(ev.edition)} · ${escapeHtml(ev.date)}</p>
-            <h3>${ev.year}${ev.subtitle && ev.year === 2026 ? ` <span class="honor-sub">${escapeHtml(ev.subtitle)}</span>` : ''}</h3>
+            <h3><span>${ev.year}</span>${ev.subtitle && ev.year === 2026 ? `<span class="honor-sub">${escapeHtml(ev.subtitle)}</span>` : ''}</h3>
           </header>
           <div class="honor-prizes">
             ${high ? `
