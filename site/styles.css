@@ -132,7 +132,7 @@ a:hover { text-decoration-color: var(--accent); }
 }
 
 .duffs-logo {
-  width: clamp(8rem, 36vw, 9.5rem); height: auto; margin-inline-start: -.3rem;
+  width: clamp(10.4rem, 47vw, 12.5rem); height: auto; margin-inline-start: -.35rem;
   filter: drop-shadow(0 4px 10px rgb(0 0 0 / .3));
 }
 
@@ -626,7 +626,7 @@ a:hover { text-decoration-color: var(--accent); }
 }
 .subpage-logo-link { display: inline-block; text-decoration: none; }
 .subpage-logo {
-  width: clamp(6.75rem, 26vw, 9.5rem); height: auto;
+  width: clamp(8.75rem, 34vw, 12.35rem); height: auto;
   filter: drop-shadow(0 4px 10px rgb(0 0 0 / .3));
 }
 .subpage-hero .eyebrow { color: var(--gold); }
@@ -1278,7 +1278,7 @@ a:hover { text-decoration-color: var(--accent); }
 
 @media (min-width: 960px) {
   .subpage-hero-inner { flex-direction: row; align-items: center; gap: 2.25rem; }
-  .subpage-logo { width: 11rem; }
+  .subpage-logo { width: 14.3rem; }
   .founders-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 }
 
@@ -1308,7 +1308,7 @@ a:hover { text-decoration-color: var(--accent); }
     padding: 3.25rem clamp(2rem, 4vw, 3.5rem) 3.5rem max(var(--gutter), (100vw - 72rem) / 2);
     justify-content: center; gap: 2rem;
   }
-  .duffs-logo { width: 22.5rem; margin-inline-start: -.4rem; }
+  .duffs-logo { width: min(100%, 29.25rem); margin-inline-start: -.4rem; }
   .hero h1 { font-size: clamp(4.6rem, 6.5vw, 6.6rem); }
   .hero-date-row { margin-block-start: 1.4rem; }
   .hero-date { padding: .6rem 1.25rem; font-size: 1.2rem; }

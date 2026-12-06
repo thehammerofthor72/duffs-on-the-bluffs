@@ -78,7 +78,7 @@
       category: 'Course',
       pageLabel: 'Attendees',
       href: './attendees.html#roster',
-      summary: 'Alternative unsanctioned Sunday exhibition round option in Lake City, MN tracked on the 2027 Attendees roster.',
+      summary: 'Alternative unsanctioned Sunday exhibition round option in Lake City, MN tracked on The Field page.',
       keywords: 'jewel golf club unsanctioned exhibition lake city sunday alternate course location directions map who is playing',
       actions: [
         { label: 'Directions', href: 'https://www.google.com/maps/search/?api=1&query=The%20Jewel%20Golf%20Club%2C%20Lake%20City%20MN', external: true }
@@ -134,9 +134,9 @@
     },
     {
       id: 'rsvp-attendees',
-      title: '2027 Confirmed Field & RSVP',
-      category: 'Attendees',
-      pageLabel: 'Attendees',
+      title: 'The Field (2027 Roster & RSVP)',
+      category: 'The Field',
+      pageLabel: 'The Field',
       href: './attendees.html#roster',
       featured: true,
       summary: 'Live roster of confirmed Duffs, Exhibition Round counts, and Unable to Attend list synced from the 2027 form.',

@@ -5,36 +5,36 @@
 
   const SLIDES = [
     {
-      eyebrow: 'Welcome to the 6th Annual',
-      title: 'Your Red Wing Trip Hub',
-      intro: 'Everything you need for May 23–24, 2027 in Red Wing, MN is organized into four quick pages:',
+      eyebrow: '6th Annual Invitational',
+      title: 'Welcome to Duffs on the Bluffs',
+      intro: 'Your home base for the 2027 Invitational (May 23–24 in Red Wing) — organized into four quick pages:',
       bodyHtml: `
         <div class="tour-grid">
           <div class="tour-mini-card">
             <span class="tour-mini-badge">01</span>
             <div>
-              <strong>Trip Charter</strong>
+              <strong>The Charter</strong>
               <p>Itinerary, course info &amp; directions, live weather, packing list, SWAG, and lodging.</p>
             </div>
           </div>
           <div class="tour-mini-card">
             <span class="tour-mini-badge">02</span>
             <div>
-              <strong>2027 Attendees</strong>
-              <p>Live RSVP field roster plus the Payment Tracker with one-tap PayPal &amp; Cash App.</p>
+              <strong>The Field</strong>
+              <p>Live 2027 RSVP roster plus the Payment Tracker with one-tap PayPal &amp; Cash App.</p>
             </div>
           </div>
           <div class="tour-mini-card">
             <span class="tour-mini-badge">03</span>
             <div>
-              <strong>Tournament History</strong>
+              <strong>The History</strong>
               <p>Past Lords of the Duffs, booby prizes, hole-by-hole Squabbit scorecards &amp; photo albums.</p>
             </div>
           </div>
           <div class="tour-mini-card">
             <span class="tour-mini-badge">04</span>
             <div>
-              <strong>Founding Members</strong>
+              <strong>The Founders</strong>
               <p>The May 23, 2022 origin story from Red Wing Brewery and the Hall of Founders.</p>
             </div>
           </div>
