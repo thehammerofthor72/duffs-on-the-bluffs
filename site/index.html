@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=9">
 </head>
 <body id="top">
   <a class="skip-link" href="#itinerary">Skip to itinerary</a>
@@ -46,19 +46,27 @@
       </div>
     </section>
 
-    <nav class="jump-nav" aria-label="Trip charter sections">
-      <div class="jump-nav-inner">
-        <a href="#itinerary">Trip Itinerary</a>
-        <a href="#packing">Essentials to Pack</a>
-        <a href="#exhibition">Exhibition Round</a>
-        <a href="#main-event">The Main Event</a>
-        <a href="#swag">SWAG</a>
-        <a href="#lodging">Lodging</a>
-        <a class="nav-page-link" href="./attendees.html">2027 Attendees</a>
-        <a class="nav-page-link" href="./history.html">Tournament History</a>
-        <a class="nav-page-link" href="./founders.html">Founding Members</a>
-      </div>
-    </nav>
+    <div class="nav-stack">
+      <nav class="site-nav" aria-label="Main site navigation">
+        <div class="site-nav-inner">
+          <a href="./index.html" aria-current="page">Charter</a>
+          <a href="./attendees.html">2027 Attendees</a>
+          <a href="./history.html">Tournament History</a>
+          <a href="./founders.html">Founding Members</a>
+        </div>
+      </nav>
+      <nav class="jump-nav" aria-label="Trip charter sections">
+        <div class="jump-nav-inner">
+          <a href="#itinerary">Trip Itinerary</a>
+          <a href="#exhibition">Exhibition Round</a>
+          <a href="#main-event">The Main Event</a>
+          <a href="#stakes">What’s at Stake</a>
+          <a href="#packing">Essentials to Pack</a>
+          <a href="#swag">SWAG</a>
+          <a href="#lodging">Lodging</a>
+        </div>
+      </nav>
+    </div>
 
     <section class="itinerary-band">
       <div class="container section-pad" id="itinerary">
