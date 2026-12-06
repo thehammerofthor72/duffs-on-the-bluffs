@@ -1,0 +1,52 @@
+{
+  "id": "/",
+  "name": "Duffs on the Bluffs Invitational",
+  "short_name": "Duffs 2027",
+  "description": "Trip charter, live 2027 roster, tournament history, and founding members for the Duffs on the Bluffs Invitational in Red Wing, Minnesota.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#12382b",
+  "theme_color": "#12382b",
+  "icons": [
+    {
+      "src": "./images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "2027 Attendees",
+      "short_name": "Attendees",
+      "url": "./attendees.html",
+      "icons": [{ "src": "./images/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Tournament History",
+      "short_name": "History",
+      "url": "./history.html",
+      "icons": [{ "src": "./images/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Founding Members",
+      "short_name": "Founders",
+      "url": "./founders.html",
+      "icons": [{ "src": "./images/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
