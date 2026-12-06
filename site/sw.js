@@ -1,4 +1,4 @@
-const CACHE_NAME = 'duffs-pwa-v13';
+const CACHE_NAME = 'duffs-pwa-v18';
 
 const APP_SHELL = [
   './',
@@ -6,11 +6,11 @@ const APP_SHELL = [
   './attendees.html',
   './history.html',
   './founders.html',
-  './styles.css?v=18',
-  './search.js?v=3',
+  './styles.css?v=23',
+  './search.js?v=4',
   './tour.js?v=2',
   './weather.js',
-  './charter.js',
+  './charter.js?v=2',
   './duffs-2027.ics',
   './attendees.js?v=5',
   './history.js?v=5',

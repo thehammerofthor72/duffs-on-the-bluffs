@@ -123,6 +123,32 @@
     updateProgress();
   }
 
+  // ---------- 3. Lightweight Inline YouTube Course Tour Embeds ----------
+  function initCourseTourEmbeds() {
+    const canEmbed = window.location.protocol === 'https:' || window.location.protocol === 'http:';
+    if (!canEmbed) return; // On local file:// preview, let click open YouTube directly to avoid Error 153
+
+    document.querySelectorAll('.yt-embed[data-yt-id]').forEach((box) => {
+      const facade = box.querySelector('.yt-facade');
+      const id = box.dataset.ytId;
+      const title = box.dataset.ytTitle || 'Course Tour video';
+      if (!facade || !id) return;
+
+      facade.addEventListener('click', (e) => {
+        e.preventDefault();
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+        iframe.title = title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        box.innerHTML = '';
+        box.appendChild(iframe);
+      });
+    });
+  }
+
   initCountdown();
   initPackingChecklist();
+  initCourseTourEmbeds();
 })();

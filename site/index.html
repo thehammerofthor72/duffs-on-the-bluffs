@@ -21,7 +21,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=18">
+  <link rel="stylesheet" href="./styles.css?v=23">
 </head>
 <body id="top">
   <a class="skip-link" href="#itinerary">Skip to itinerary</a>
@@ -75,7 +75,7 @@
       <nav class="jump-nav" aria-label="Trip charter sections">
         <div class="jump-nav-inner">
           <a href="#itinerary">Trip Itinerary</a>
-          <a href="#exhibition">Exhibition Round</a>
+          <a href="#pre-game">The Pre-Game</a>
           <a href="#main-event">The Main Event</a>
           <a href="#stakes">What’s at Stake</a>
           <a href="#packing">Essentials to Pack</a>
@@ -122,51 +122,74 @@
     </section>
 
     <div class="container charter">
-      <section class="charter-section" id="exhibition">
+      <section class="charter-section" id="pre-game">
         <div class="section-heading">
           <div>
             <p class="eyebrow"><time datetime="2027-05-23">Sunday, May 23, 2027</time></p>
-            <h2>Exhibition Round</h2>
+            <h2>The Pre-Game</h2>
           </div>
         </div>
 
-        <p class="intro">An opportunity to hone your game, or just squeeze more golf into the trip! This is a fun, challenging course.</p>
-        <div class="detail-grid exhibition-grid">
-          <article class="panel course-panel">
-            <div class="panel-head">
-              <h3>Red Wing Golf Course</h3>
-            <img class="course-logo red-wing-logo" src="./images/red-wing-golf-course-400.webp" width="400" height="222" alt="" loading="lazy">
+        <div class="main-event-flow pre-game-flow">
+          <article class="panel round-panel exhibition-combined" id="exhibition">
+            <div class="exhibition-main">
+              <p class="eyebrow">Afternoon · Red Wing Golf Course</p>
+              <h3>Exhibition Round</h3>
+              <p class="round-intro">An opportunity to hone your game, or just squeeze more golf into the trip! This is a fun, challenging course.</p>
+              <dl class="course-stats">
+                <div><dt>Par</dt><dd>71</dd></div>
+                <div><dt>Tees</dt><dd>White</dd></div>
+                <div><dt>Length</dt><dd>5,848 yd</dd></div>
+                <div><dt>Rating</dt><dd>71.7</dd></div>
+                <div><dt>Slope</dt><dd>132</dd></div>
+              </dl>
+              <div class="facts">
+                <p><strong>$34</strong> 18-hole Greens Fee (including cart!)</p>
+                <div class="fact-label weather-slot" data-weather-date="2027-05-23" data-weather-typical="Typical late May: ~71° / 50°F"><strong>Forecast</strong> <span class="weather-compact">Typical late May: ~71° / 50°F · Live forecast opens May 8</span></div>
+              </div>
+              <ul class="link-list">
+                <li><a href="https://www.redwinggolfcourse.com/">Website</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Red%20Wing%20Golf%20Course%2C%20Red%20Wing%20MN">Directions</a></li>
+                <li><a href="https://www.redwinggolfcourse.com/scorecard">Scorecard</a></li>
+              </ul>
+              <div class="round-tee-times">
+                <h4>Tee times</h4>
+                <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+              </div>
             </div>
-            <div class="facts">
-              <p><strong>$34</strong> to ride 18 holes</p>
-              <div class="fact-label weather-slot" data-weather-date="2027-05-23" data-weather-typical="Typical late May: ~71° / 50°F"><strong>Forecast</strong> <span class="weather-compact">Typical late May: ~71° / 50°F · Live forecast opens May 8</span></div>
-            </div>
-            <dl class="course-stats">
-              <div><dt>Par</dt><dd>71</dd></div>
-              <div><dt>Tees</dt><dd>White</dd></div>
-              <div><dt>Length</dt><dd>5,848 yd</dd></div>
-              <div><dt>Rating</dt><dd>71.7</dd></div>
-              <div><dt>Slope</dt><dd>132</dd></div>
-            </dl>
-            <ul class="link-list">
-              <li><a href="https://www.redwinggolfcourse.com/">Website</a></li>
-              <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Red%20Wing%20Golf%20Course%2C%20Red%20Wing%20MN">Directions</a></li>
-              <li><a href="https://www.redwinggolfcourse.com/scorecard">Scorecard</a></li>
-            </ul>
-            <div class="times-panel">
-              <h3>Tee times</h3>
-              <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+            <div class="exhibition-side">
+              <a class="course-logo-link" href="https://www.redwinggolfcourse.com/" target="_blank" rel="noopener" aria-label="Visit Red Wing Golf Course website">
+                <img class="course-logo red-wing-logo" src="./images/red-wing-golf-course-400.webp" width="400" height="222" alt="Red Wing Golf Course" loading="lazy">
+              </a>
+              <div class="exhibition-video">
+                <div class="round-video-head">
+                  <h4>Course Tour</h4>
+                  <a href="https://www.youtube.com/watch?v=N9If3J0Dwm8" target="_blank" rel="noopener">YouTube &nearr;</a>
+                </div>
+                <div class="yt-embed" data-yt-id="N9If3J0Dwm8" data-yt-title="Red Wing Golf Course Tour">
+                  <a class="yt-facade" href="https://www.youtube.com/watch?v=N9If3J0Dwm8" target="_blank" rel="noopener" aria-label="Play Red Wing Golf Course Tour video">
+                    <img src="https://i.ytimg.com/vi/N9If3J0Dwm8/hqdefault.jpg" width="480" height="360" alt="Red Wing Golf Course tour video thumbnail" loading="lazy">
+                    <span class="yt-play" aria-hidden="true">
+                      <svg viewBox="0 0 68 48"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
             </div>
           </article>
-          <article class="panel" id="banquet">
+
+          <section class="meal" id="banquet">
+            <p class="eyebrow">Evening</p>
             <h3>The Duffs Banquet</h3>
             <dl class="banquet-facts">
               <div><dt>When</dt><dd>Sunday evening following the Exhibition Rounds</dd></div>
               <div><dt>Venue</dt><dd>Depends on lodging</dd></div>
             </dl>
             <p>We will either do a potluck-style meal or go to a restaurant, depending on where we stay and how many Duffs are staying the night.</p>
-          </article>
-          <article class="panel activities-panel">
+          </section>
+
+          <section class="meal activities-panel" id="festivities">
+            <p class="eyebrow">After Dinner</p>
             <h3>Sunday Evening After-Dinner Festivities</h3>
             <ul class="activities">
               <li>Libations and victuals</li>
@@ -184,7 +207,7 @@
               <li>Razzmatazz</li>
               <li>General tomfoolery</li>
             </ul>
-          </article>
+          </section>
         </div>
       </section>
 
@@ -199,7 +222,9 @@
         <article class="panel main-course">
           <div class="panel-head">
             <h3>Mississippi National Golf Links</h3>
-          <img class="course-logo mn-logo" src="./images/mississippi-national-175.webp" width="175" height="175" alt="" loading="lazy">
+            <a class="course-logo-link" href="https://www.golfredwing.com/" target="_blank" rel="noopener" aria-label="Visit Mississippi National Golf Links website">
+              <img class="course-logo mn-logo" src="./images/mississippi-national-175.webp" width="175" height="175" alt="Mississippi National Golf Links" loading="lazy">
+            </a>
           </div>
           <div class="facts">
             <p><strong>$10</strong> entry fee</p>
@@ -235,18 +260,31 @@
                 <div><dt>Slope</dt><dd>130</dd></div>
               </dl>
               <ul class="link-list">
-                <li><a href="https://youtu.be/19GAvJvCjAQ">Course Tour</a></li>
                 <li><a href="https://course.bluegolf.com/bluegolf/course/course/mississippinatlglink/holemap.htm">Hole map</a></li>
               </ul>
+              <div class="round-tee-times">
+                <h4>Tee times</h4>
+                <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+              </div>
             </div>
-            <div class="round-tee-times">
-              <h4>Tee times</h4>
-              <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+            <div class="round-video">
+              <div class="round-video-head">
+                <h4>Course Tour</h4>
+                <a href="https://youtu.be/19GAvJvCjAQ" target="_blank" rel="noopener">YouTube &nearr;</a>
+              </div>
+              <div class="yt-embed" data-yt-id="19GAvJvCjAQ" data-yt-title="The Lowlands Course Tour">
+                <a class="yt-facade" href="https://youtu.be/19GAvJvCjAQ" target="_blank" rel="noopener" aria-label="Play The Lowlands Course Tour video">
+                  <img src="https://i.ytimg.com/vi/19GAvJvCjAQ/hqdefault.jpg" width="480" height="360" alt="The Lowlands course tour video thumbnail" loading="lazy">
+                  <span class="yt-play" aria-hidden="true">
+                    <svg viewBox="0 0 68 48"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </span>
+                </a>
+              </div>
             </div>
           </article>
 
           <section class="meal" id="lunch">
-            <h3>Clubhouse lunch</h3>
+            <h3>Clubhouse Lunch</h3>
             <p>Between rounds, we will break for quick clubhouse lunch. There will be a lunch special again this year!</p>
           </section>
 
@@ -262,13 +300,26 @@
                 <div><dt>Slope</dt><dd>126</dd></div>
               </dl>
               <ul class="link-list">
-                <li><a href="https://youtu.be/-VO8SmEn73g">Course Tour</a></li>
                 <li><a href="https://course.bluegolf.com/bluegolf/course/course/mississippinatlglhighland/holemap.htm">Hole map</a></li>
               </ul>
+              <div class="round-tee-times">
+                <h4>Tee times</h4>
+                <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+              </div>
             </div>
-            <div class="round-tee-times">
-              <h4>Tee times</h4>
-              <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+            <div class="round-video">
+              <div class="round-video-head">
+                <h4>Course Tour</h4>
+                <a href="https://youtu.be/-VO8SmEn73g" target="_blank" rel="noopener">YouTube &nearr;</a>
+              </div>
+              <div class="yt-embed" data-yt-id="-VO8SmEn73g" data-yt-title="The Highlands Course Tour">
+                <a class="yt-facade" href="https://youtu.be/-VO8SmEn73g" target="_blank" rel="noopener" aria-label="Play The Highlands Course Tour video">
+                  <img src="https://i.ytimg.com/vi/-VO8SmEn73g/hqdefault.jpg" width="480" height="360" alt="The Highlands course tour video thumbnail" loading="lazy">
+                  <span class="yt-play" aria-hidden="true">
+                    <svg viewBox="0 0 68 48"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </span>
+                </a>
+              </div>
             </div>
           </article>
 
@@ -373,9 +424,9 @@
     </div>
   </footer>
   <script src="./weather.js" defer></script>
-  <script src="./charter.js" defer></script>
+  <script src="./charter.js?v=2" defer></script>
   <script src="./pwa.js?v=2" defer></script>
-  <script src="./search.js?v=3" defer></script>
+  <script src="./search.js?v=4" defer></script>
   <script src="./tour.js?v=2" defer></script>
 </body>
 </html>

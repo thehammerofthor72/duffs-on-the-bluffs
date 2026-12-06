@@ -42,7 +42,8 @@
       actions: [
         { label: 'Directions', href: 'https://www.google.com/maps/search/?api=1&query=Red%20Wing%20Golf%20Course%2C%20Red%20Wing%20MN', external: true },
         { label: 'Website', href: 'https://www.redwinggolfcourse.com/', external: true },
-        { label: 'Scorecard', href: 'https://www.redwinggolfcourse.com/scorecard', external: true }
+        { label: 'Scorecard', href: 'https://www.redwinggolfcourse.com/scorecard', external: true },
+        { label: 'Course Tour', href: 'https://www.youtube.com/watch?v=N9If3J0Dwm8', external: true }
       ]
     },
     {
