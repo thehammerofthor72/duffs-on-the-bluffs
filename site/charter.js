@@ -148,7 +148,120 @@
     });
   }
 
+  // ---------- 4. Live Red Wing Exhibition Round Participants ----------
+  function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let field = '';
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          field += ch;
+        }
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ',') {
+        row.push(field.trim());
+        field = '';
+      } else if (ch === '\r') {
+        if (text[i + 1] === '\n') i++;
+        row.push(field.trim());
+        rows.push(row);
+        row = [];
+        field = '';
+      } else if (ch === '\n') {
+        row.push(field.trim());
+        rows.push(row);
+        row = [];
+        field = '';
+      } else {
+        field += ch;
+      }
+    }
+
+    if (field.length || row.length) {
+      row.push(field.trim());
+      rows.push(row);
+    }
+
+    return rows.filter((r) => r.some((cell) => cell !== ''));
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[ch]));
+  }
+
+  async function initExhibitionRoster() {
+    const body = document.getElementById('exhibition-roster-body');
+    const countEl = document.getElementById('exhibition-roster-count');
+    if (!body) return;
+
+    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXcYZODAzOATS36jlPWGQGB6TVGTPRQTlWqbLIBe9VNq-qEX_K4JY-dv0LUft3fRfrY2uaRSVDinNN/pub?gid=1446350301&single=true&output=csv';
+
+    try {
+      const res = await fetch(CSV_URL);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const rows = parseCSV(text).slice(1).filter((r) => r[0]);
+
+      // Deduplicate by normalized name, keeping each person's latest submission (same as The Field)
+      const latest = new Map();
+      rows.forEach((r) => {
+        const key = r[0].toLowerCase().replace(/\s+/g, ' ').trim();
+        if (!key) return;
+        latest.set(key, {
+          name: r[0],
+          attending: /^yes\b/i.test((r[1] || '').trim()),
+          redWing: /^yes\b/i.test((r[2] || '').trim())
+        });
+      });
+
+      const participants = Array.from(latest.values())
+        .filter((p) => p.attending && p.redWing)
+        .map((p) => p.name);
+
+      if (countEl) {
+        countEl.textContent = `${participants.length} ${participants.length === 1 ? 'Duff' : 'Duffs'}`;
+        countEl.hidden = false;
+      }
+
+      if (!participants.length) {
+        body.innerHTML = '<p class="exhibition-roster-msg">No confirmed Red Wing Golf Course signups yet &mdash; RSVP on <a href="./attendees.html">The Field</a>.</p>';
+        return;
+      }
+
+      body.innerHTML = `
+        <ul class="exhibition-roster-list" role="list">
+          ${participants.map((name) => `<li>${escapeHtml(name)}</li>`).join('')}
+        </ul>
+      `;
+    } catch (err) {
+      console.warn('Could not load Red Wing exhibition participants:', err);
+      const isFile = window.location.protocol === 'file:';
+      body.innerHTML = isFile
+        ? '<p class="exhibition-roster-msg">Live participant list syncs automatically on <strong>duffs.apperly.dev</strong> (browser blocks Google Sheets on local file preview) &mdash; see <a href="./attendees.html">The Field</a>.</p>'
+        : '<p class="exhibition-roster-msg">Unable to load the live list right now &mdash; check <a href="./attendees.html">The Field</a>.</p>';
+    }
+  }
+
   initCountdown();
   initPackingChecklist();
   initCourseTourEmbeds();
+  initExhibitionRoster();
 })();

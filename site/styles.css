@@ -403,7 +403,7 @@ a:hover { text-decoration-color: var(--accent); }
   background: var(--paper-2);
 }
 .times-panel h3 + .tee-times, .times-panel h3 + .tee-times-tbd { margin-block-start: .6rem; }
-.times-panel h3, .round-tee-times h4, .round-video-head h4 { font-family: var(--sans); font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.times-panel h3, .round-tee-times h4, .round-video-head h4, .exhibition-roster-head h4 { font-family: var(--sans); font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .tee-times-tbd {
   display: flex; flex-wrap: wrap; align-items: center; gap: .55rem;
   margin: 0; color: var(--muted); font-size: .88rem; font-weight: 600;
@@ -444,6 +444,38 @@ a:hover { text-decoration-color: var(--accent); }
 }
 .exhibition-side .red-wing-logo { width: 11rem; }
 .exhibition-video { width: 100%; padding-block-start: 1rem; border-block-start: 1px solid var(--line); }
+.exhibition-roster {
+  grid-column: 1 / -1;
+  padding-block-start: 1.05rem;
+  border-block-start: 1px solid var(--line);
+}
+.exhibition-roster-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem .85rem;
+  margin-block-end: .65rem;
+}
+.exhibition-roster-title { display: inline-flex; align-items: center; gap: .5rem; }
+.exhibition-roster-count {
+  padding: .14rem .52rem; border-radius: 999px;
+  background: var(--pine); color: var(--gold);
+  font-size: .68rem; font-weight: 800; letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+}
+.exhibition-roster-link {
+  color: var(--pine); font-size: .78rem; font-weight: 750; text-decoration: none; white-space: nowrap;
+}
+.exhibition-roster-link:hover { color: var(--accent); text-decoration: underline; }
+.exhibition-roster-list {
+  display: flex; flex-wrap: wrap; gap: .42rem;
+  margin: 0; padding: 0; list-style: none;
+}
+.exhibition-roster-list li {
+  padding: .28rem .74rem;
+  border: 1px solid var(--line-2); border-radius: 999px;
+  background: var(--paper); color: var(--pine);
+  font-size: .84rem; font-weight: 700; line-height: 1.25;
+}
+.exhibition-roster-msg { color: var(--muted); font-size: .84rem; }
+.exhibition-roster-msg a { color: var(--pine); font-weight: 700; }
 .round-tee-times {
   margin-block-start: 1rem; padding-block-start: .95rem;
   border-block-start: 1px solid var(--line);
@@ -1919,6 +1951,8 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .weather-icon,
   .weather-link,
   .round-video-head a,
+  .exhibition-roster-link,
+  .exhibition-roster-msg a,
   .founder-history-link:hover,
   .milestone-links a,
   #squabbit a,
@@ -1995,6 +2029,7 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
     background: #1b342a;
   }
   .link-list a,
+  .exhibition-roster-list li,
   .year-tab,
   .sort-btn,
   .honor-jump,
