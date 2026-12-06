@@ -42,11 +42,12 @@
       activeTab: 'gps',
       course: 'lowlands',
       hole: 1,
+      boardScope: 'main',
       liveSort: 'lord',
       teeRound: 'exhibition',
       players: [...DEFAULT_PLAYERS],
       // scores[course][playerName][holeIndex 0..17] = { strokes, putts, lost }
-      scores: { lowlands: {}, highlands: {} },
+      scores: { redwing: {}, lowlands: {}, highlands: {} },
       wire: [
         {
           id: 'welcome-wire',
@@ -66,6 +67,7 @@
         ...fallback,
         ...parsed,
         scores: {
+          redwing: (parsed.scores && parsed.scores.redwing) || {},
           lowlands: (parsed.scores && parsed.scores.lowlands) || {},
           highlands: (parsed.scores && parsed.scores.highlands) || {}
         },
@@ -465,7 +467,9 @@
         const lat = pos.coords.latitude;
         const lng = pos.coords.longitude;
         const accYds = Math.round((pos.coords.accuracy || 0) * 1.0936);
-        const courseDist = distYards(lat, lng, GPS_DATA.clubhouse[0], GPS_DATA.clubhouse[1]);
+        const activeCourse = getActiveCourse();
+        const ch = (activeCourse && activeCourse.clubhouse) || GPS_DATA.clubhouse;
+        const courseDist = distYards(lat, lng, ch[0], ch[1]);
         const label = courseDist > 4000
           ? `Live GPS (±${accYds} yd · ${(courseDist / 1760).toFixed(1)} mi away)`
           : `Live GPS · ±${accYds} yd`;
@@ -894,7 +898,10 @@
     if (quickHeading) quickHeading.textContent = `${course.short} · Hole ${hole.number} (Par ${hole.par})`;
 
     const bgLink = document.getElementById('gps-bluegolf-link');
-    if (bgLink) bgLink.href = course.bluegolf;
+    if (bgLink) {
+      bgLink.href = course.bluegolf;
+      bgLink.textContent = course.id === 'redwing' ? 'RWGC Scorecard ↗' : 'BlueGolf Map ↗';
+    }
 
     const quickSummary = document.getElementById('gps-quick-summary');
     if (quickSummary) {
@@ -913,7 +920,8 @@
     const pinNotice = document.getElementById('gps-pin-notice');
     if (pinNotice) {
       const greenDepth = distYards(hole.front[0], hole.front[1], hole.back[0], hole.back[1]);
-      pinNotice.textContent = `Green depth: ~${greenDepth} yd · White tees: ${hole.yards} yd (OSM green geometry)`;
+      const srcNote = course.id === 'redwing' ? 'RWGC layout' : 'OSM green geometry';
+      pinNotice.textContent = `Green depth: ~${greenDepth} yd · White tees: ${hole.yards} yd (${srcNote})`;
     }
   }
 
@@ -1113,12 +1121,14 @@
     if (advance) {
       if (state.hole < 18) {
         state.hole++;
+      } else if (state.course === 'redwing') {
+        showToast('⛳', 'Red Wing Exhibition Round complete! Check the Exhibition Leaderboard.', 'good');
       } else if (state.course === 'lowlands') {
         state.course = 'highlands';
         state.hole = 1;
         showToast('⛳', 'Lowlands complete! Switched to Round 2 · The Highlands.', 'good');
       } else {
-        showToast('🏆', 'All 36 holes scored! Check the Live Leaderboard.', 'good');
+        showToast('🏆', 'All 36 Main Event holes scored! Check the Live Leaderboard.', 'good');
       }
       saveState();
       loadHoleDraft();
@@ -1142,14 +1152,16 @@
 
   // ---------- Live Leaderboard & Bluffs Wire ----------
   function computeLeaderboard() {
+    const isExhib = state.boardScope === 'exhibition';
+    const scopeCourses = isExhib ? ['redwing'] : ['lowlands', 'highlands'];
     const allNames = new Set(state.players);
-    ['lowlands', 'highlands'].forEach((cid) => {
+    scopeCourses.forEach((cid) => {
       Object.keys(state.scores[cid] || {}).forEach((n) => allNames.add(n));
     });
 
     const rows = Array.from(allNames).map((name) => {
       const calcRound = (cid) => {
-        const holes = COURSES[cid].holes;
+        const holes = (COURSES[cid] && COURSES[cid].holes) || [];
         let gross = 0, parPlayed = 0, played = 0, putts = 0, lost = 0;
         const cards = [];
         holes.forEach((h) => {
@@ -1167,6 +1179,20 @@
         });
         return { gross, parPlayed, played, putts, lost, cards };
       };
+
+      if (isExhib) {
+        const ex = calcRound('redwing');
+        return {
+          name,
+          r1: ex,
+          r2: { gross: 0, parPlayed: 0, played: 0, putts: 0, lost: 0, cards: [] },
+          totalPlayed: ex.played,
+          gross: ex.gross,
+          toPar: ex.gross - ex.parPlayed,
+          putts: ex.putts,
+          lost: ex.lost
+        };
+      }
 
       const r1 = calcRound('lowlands');
       const r2 = calcRound('highlands');
@@ -1189,6 +1215,7 @@
   }
 
   function renderLeaderboard() {
+    const isExhib = state.boardScope === 'exhibition';
     const rows = computeLeaderboard();
     const scored = rows.filter((r) => r.totalPlayed > 0);
     const totalLost = rows.reduce((s, r) => s + r.lost, 0);
@@ -1208,11 +1235,17 @@
       if (kpiLowSub) kpiLowSub.textContent = `${byLow[0].name} (${fmtToPar(byLow[0].toPar)})`;
     } else {
       if (kpiLord) kpiLord.textContent = '—';
-      if (kpiLordSub) kpiLordSub.textContent = 'Enter holes on Scorecard';
+      if (kpiLordSub) kpiLordSub.textContent = isExhib ? 'Score Sun · Red Wing GC' : 'Enter holes on Scorecard';
       if (kpiLow) kpiLow.textContent = '—';
       if (kpiLowSub) kpiLowSub.textContent = 'No scores posted yet';
     }
     if (kpiLost) kpiLost.textContent = String(totalLost);
+
+    document.querySelectorAll('[data-board-scope]').forEach((btn) => {
+      const active = btn.dataset.boardScope === (state.boardScope || 'main');
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
 
     document.querySelectorAll('[data-live-sort]').forEach((btn) => {
       const active = btn.dataset.liveSort === state.liveSort;
@@ -1223,23 +1256,27 @@
     const wrap = document.getElementById('live-leaderboard-wrap');
     if (!wrap) return;
 
+    const maxHoles = isExhib ? 18 : 36;
     const trs = rows.map((r, idx) => {
       const isLeader = idx === 0 && r.totalPlayed > 0 && state.liveSort === 'lord';
       const r1Text = r.r1.played ? `${r.r1.gross}` : '—';
       const r2Text = r.r2.played ? `${r.r2.gross}` : '—';
       const totText = r.totalPlayed ? `${r.gross}` : '—';
       const toParText = r.totalPlayed ? fmtToPar(r.toPar) : '—';
-      const thruText = r.totalPlayed === 36 ? 'F' : (r.totalPlayed ? String(r.totalPlayed) : '—');
+      const thruText = r.totalPlayed === maxHoles ? 'F' : (r.totalPlayed ? String(r.totalPlayed) : '—');
+      const roundCols = isExhib
+        ? ''
+        : `<td class="lb-num lb-hide-sm">${r1Text}</td><td class="lb-num lb-hide-sm">${r2Text}</td>`;
+      const leaderTag = isExhib ? 'Exhib High' : 'Lord Pace';
       return `
         <tr class="lb-row${isLeader ? ' is-lord' : ''}">
           <td class="lb-pos">${r.totalPlayed ? idx + 1 : '—'}</td>
           <td class="lb-player">
             <span class="lb-name">${escapeHtml(r.name)}</span>
-            ${isLeader ? '<span class="lord-pill">Lord Pace</span>' : ''}
+            ${isLeader ? `<span class="lord-pill">${leaderTag}</span>` : ''}
           </td>
           <td class="lb-num">${thruText}</td>
-          <td class="lb-num lb-hide-sm">${r1Text}</td>
-          <td class="lb-num lb-hide-sm">${r2Text}</td>
+          ${roundCols}
           <td class="lb-num lb-total">${totText}</td>
           <td class="lb-num">${toParText}</td>
           <td class="lb-num lb-hide-md">${r.putts || '—'}</td>
@@ -1248,6 +1285,10 @@
       `;
     }).join('');
 
+    const roundHeaders = isExhib
+      ? ''
+      : '<th class="lb-num lb-hide-sm">R1</th><th class="lb-num lb-hide-sm">R2</th>';
+
     wrap.innerHTML = `
       <table class="lb-table">
         <thead>
@@ -1255,8 +1296,7 @@
             <th class="lb-pos">#</th>
             <th>Player</th>
             <th class="lb-num">Thru</th>
-            <th class="lb-num lb-hide-sm">R1</th>
-            <th class="lb-num lb-hide-sm">R2</th>
+            ${roundHeaders}
             <th class="lb-num">Tot</th>
             <th class="lb-num">Par</th>
             <th class="lb-num lb-hide-md">Putts</th>
@@ -1552,7 +1592,7 @@
 
     document.getElementById('btn-reset-demo')?.addEventListener('click', () => {
       if (!window.confirm('Clear all local demo scores and reset the Bluffs Wire?')) return;
-      state.scores = { lowlands: {}, highlands: {} };
+      state.scores = { redwing: {}, lowlands: {}, highlands: {} };
       state.wire = [{ id: 'reset', kind: 'info', icon: '⛳', text: 'Demo round reset — ready for Hole 1!', time: 'Now' }];
       state.hole = 1;
       saveState();
@@ -1561,7 +1601,15 @@
       drawActiveHoleOnMap();
     });
 
-    // Live leaderboard sort & Test Alert
+    // Live leaderboard scope, sort & Test Alert
+    document.querySelectorAll('[data-board-scope]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.boardScope = btn.dataset.boardScope;
+        saveState();
+        renderLeaderboard();
+      });
+    });
+
     document.querySelectorAll('[data-live-sort]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.liveSort = btn.dataset.liveSort;

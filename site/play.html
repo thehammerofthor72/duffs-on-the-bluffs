@@ -39,11 +39,11 @@
         </a>
         <div class="subpage-hero-copy">
           <div class="play-hero-eyebrow">
-            <p class="eyebrow">Mississippi National · 36-Hole Companion</p>
+            <p class="eyebrow">Red Wing GC &amp; Mississippi National · 54-Hole Companion</p>
             <span class="play-demo-badge">Phase 1 Preview · Local Storage</span>
           </div>
           <h1 id="page-title">Play &amp; <span>Live GPS</span></h1>
-          <p class="subpage-lede">Interactive satellite GPS for The Lowlands &amp; The Highlands, hole-by-hole scoring with putts &amp; lost balls, live leaderboard wire, and foursome tee-time signups.</p>
+          <p class="subpage-lede">Interactive Scorecard &amp; Satellite GPS for Red Wing GC (Exhibition), The Lowlands &amp; The Highlands, hole-by-hole scoring with putts &amp; lost balls, live leaderboard wire, and foursome tee-time signups.</p>
         </div>
       </div>
     </section>
@@ -90,6 +90,7 @@
       <section class="panel play-course-bar" id="play-course-bar" aria-label="Course and hole selection">
         <div class="play-course-top">
           <div class="play-course-toggle" role="group" aria-label="Select course">
+            <button type="button" class="sort-btn" data-course="redwing" aria-pressed="false">Sun · Red Wing GC</button>
             <button type="button" class="sort-btn is-active" data-course="lowlands" aria-pressed="true">R1 · The Lowlands</button>
             <button type="button" class="sort-btn" data-course="highlands" aria-pressed="false">R2 · The Highlands</button>
           </div>
@@ -238,6 +239,10 @@
             </dl>
 
             <div class="board-controls">
+              <div class="sort-toggle" id="live-scope-toggle" role="group" aria-label="Select leaderboard event">
+                <button type="button" class="sort-btn is-active" data-board-scope="main" aria-pressed="true">Main Event (36H)</button>
+                <button type="button" class="sort-btn" data-board-scope="exhibition" aria-pressed="false">Exhibition (Sun · RWGC)</button>
+              </div>
               <div class="sort-toggle" id="live-sort-toggle" role="group" aria-label="Sort live leaderboard">
                 <button type="button" class="sort-btn is-active" data-live-sort="lord" aria-pressed="true">Lord of the Duffs (High &rarr; Low)</button>
                 <button type="button" class="sort-btn" data-live-sort="low" aria-pressed="false">Low Gross (Low &rarr; High)</button>
@@ -299,9 +304,9 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js" crossorigin=""></script>
-  <script src="./data/mn-courses-gps.js?v=1"></script>
-  <script src="./data/mn-course-layout.js?v=1"></script>
-  <script src="./play.js?v=3" defer></script>
+  <script src="./data/mn-courses-gps.js?v=2"></script>
+  <script src="./data/mn-course-layout.js?v=2"></script>
+  <script src="./play.js?v=4" defer></script>
   <script src="./pwa.js?v=2" defer></script>
   <script src="./search.js?v=11" defer></script>
   <script src="./tour.js?v=3" defer></script>

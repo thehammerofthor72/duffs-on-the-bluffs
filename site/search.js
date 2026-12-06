@@ -22,8 +22,8 @@
       pageLabel: 'Live Play',
       href: './play.html',
       featured: true,
-      summary: 'Interactive 36-hole Mississippi National GPS (Scorecard & Satellite views), hole-by-hole scoring with putts & lost balls, Bluffs Wire alerts, and tee-time signups.',
-      keywords: 'live play gps yardage rangefinder scorecard score putts lost balls leaderboard bluffs wire alerts tee times lowlands highlands',
+      summary: 'Interactive 54-hole GPS for Red Wing GC (Exhibition), The Lowlands & The Highlands (Scorecard & Satellite views), hole-by-hole scoring with putts & lost balls, Bluffs Wire alerts, and tee-time signups.',
+      keywords: 'live play gps yardage rangefinder scorecard score putts lost balls leaderboard bluffs wire alerts tee times red wing gc rwgc exhibition lowlands highlands',
       actions: []
     },
     {
