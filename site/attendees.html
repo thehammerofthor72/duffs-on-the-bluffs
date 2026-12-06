@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./styles.css?v=10">
 </head>
 <body id="top" class="subpage">
   <a class="skip-link" href="#roster">Skip to roster</a>
@@ -57,35 +57,88 @@
       <section class="charter-section roster-section" id="roster">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Live Registration Roster</p>
-            <h2>Confirmed Attendees</h2>
+            <p class="eyebrow">Live 2027 Tracker</p>
+            <h2 id="attendees-heading">Confirmed Attendees</h2>
           </div>
         </div>
 
-        <dl class="roster-stats" aria-label="Registration summary">
-          <div>
-            <dt>Confirmed Duffs</dt>
-            <dd id="stat-confirmed">&mdash;</dd>
-          </div>
-          <div>
-            <dt>Exhibition Round</dt>
-            <dd id="stat-exhibition">&mdash;</dd>
-            <dd class="roster-stat-sub">Played at Red Wing Golf Club</dd>
-          </div>
-          <div>
-            <dt>Unsanctioned Exhibition</dt>
-            <dd id="stat-unsanctioned">&mdash;</dd>
-            <dd class="roster-stat-sub">Played at The Jewel</dd>
-          </div>
-        </dl>
+        <div class="view-tabs" role="tablist" aria-label="Attendees views">
+          <button type="button" class="year-tab is-active" role="tab" id="tab-roster" aria-selected="true" aria-controls="panel-roster" data-view-tab="roster">Confirmed Field</button>
+          <button type="button" class="year-tab" role="tab" id="tab-payments" aria-selected="false" aria-controls="panel-payments" data-view-tab="payments">Payment Tracker</button>
+        </div>
 
-        <div id="roster-app" class="roster-stack" aria-live="polite">
-          <article class="panel roster-panel">
-            <p class="roster-empty">Loading live roster&hellip;</p>
+        <div id="panel-roster" role="tabpanel" aria-labelledby="tab-roster">
+          <dl class="roster-stats" aria-label="Registration summary">
+            <div>
+              <dt>Confirmed Duffs</dt>
+              <dd id="stat-confirmed">&mdash;</dd>
+            </div>
+            <div>
+              <dt>Exhibition Round</dt>
+              <dd id="stat-exhibition">&mdash;</dd>
+              <dd class="roster-stat-sub">Played at Red Wing Golf Club</dd>
+            </div>
+            <div>
+              <dt>Unsanctioned Exhibition</dt>
+              <dd id="stat-unsanctioned">&mdash;</dd>
+              <dd class="roster-stat-sub">Played at The Jewel</dd>
+            </div>
+          </dl>
+
+          <div id="roster-app" class="roster-stack" aria-live="polite">
+            <article class="panel roster-panel">
+              <p class="roster-empty">Loading live roster&hellip;</p>
+            </article>
+          </div>
+
+          <p class="roster-footnote">Synced automatically from the 2027 registration form. New submissions typically appear within a few minutes.</p>
+        </div>
+
+        <div id="panel-payments" role="tabpanel" aria-labelledby="tab-payments" hidden>
+          <article class="panel pay-card">
+            <div class="pay-card-copy">
+              <p class="eyebrow">Send Payment to Jeff Helget</p>
+              <h3>PayPal &amp; Cash App</h3>
+              <p>Entry fee is <strong>$10</strong> (covers included SWAG). Lodging and optional extra SWAG will populate automatically once finalized&mdash;please include your name in the payment note.</p>
+            </div>
+            <div class="pay-actions">
+              <a class="pay-btn pay-btn-paypal" href="https://paypal.me/jeffhelget" target="_blank" rel="noopener">
+                <span class="pay-btn-label">Pay with PayPal</span>
+                <small>paypal.me/jeffhelget</small>
+              </a>
+              <a class="pay-btn pay-btn-cashapp" href="https://cash.app/$JeffHelget" target="_blank" rel="noopener">
+                <span class="pay-btn-label">Pay with Cash App</span>
+                <small>$JeffHelget</small>
+              </a>
+            </div>
           </article>
-        </div>
 
-        <p class="roster-footnote">Synced automatically from the 2027 registration form. New submissions typically appear within a few minutes.</p>
+          <dl class="roster-stats" aria-label="Payment summary">
+            <div>
+              <dt>Paid Up</dt>
+              <dd id="stat-paid-up">&mdash;</dd>
+              <dd class="roster-stat-sub">No current balance</dd>
+            </div>
+            <div>
+              <dt>Balance Due</dt>
+              <dd id="stat-balance-due">&mdash;</dd>
+              <dd class="roster-stat-sub">Duffs with open balance</dd>
+            </div>
+            <div>
+              <dt>Entry Fees Paid</dt>
+              <dd id="stat-entry-paid">&mdash;</dd>
+              <dd class="roster-stat-sub">$10 event entry</dd>
+            </div>
+          </dl>
+
+          <div id="payments-app" class="roster-stack" aria-live="polite">
+            <article class="panel roster-panel">
+              <p class="roster-empty">Loading payment tracker&hellip;</p>
+            </article>
+          </div>
+
+          <p class="roster-footnote">Payments are updated manually by Jeff as received and sync here within a few minutes.</p>
+        </div>
       </section>
     </div>
   </main>
@@ -103,7 +156,7 @@
   </footer>
 
   <script src="./data/history-data.js" defer></script>
-  <script src="./attendees.js?v=3" defer></script>
+  <script src="./attendees.js?v=4" defer></script>
   <script src="./pwa.js" defer></script>
 </body>
 </html>

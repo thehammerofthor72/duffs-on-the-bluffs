@@ -1,5 +1,6 @@
 (() => {
   const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXcYZODAzOATS36jlPWGQGB6TVGTPRQTlWqbLIBe9VNq-qEX_K4JY-dv0LUft3fRfrY2uaRSVDinNN/pub?gid=1446350301&single=true&output=csv';
+  const PAYMENTS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXcYZODAzOATS36jlPWGQGB6TVGTPRQTlWqbLIBe9VNq-qEX_K4JY-dv0LUft3fRfrY2uaRSVDinNN/pub?gid=551871353&single=true&output=csv';
 
   // Match any of the six Founding Members for a subtle badge linking to the Founders page
   const FOUNDER_MATCHERS = [
@@ -270,5 +271,210 @@
     }
   }
 
+  // ---------- Payment Tracker ----------
+  function parseMoney(raw) {
+    const str = String(raw || '').trim();
+    if (!str || /^(-|n\/?a)$/i.test(str)) return { kind: 'none', amount: 0 };
+    if (/^tbd$/i.test(str)) return { kind: 'tbd', amount: 0 };
+    const cleaned = str.replace(/[$,\s]/g, '');
+    const num = Number(cleaned);
+    if (!Number.isNaN(num)) {
+      return num > 0 ? { kind: 'amount', amount: num } : { kind: 'none', amount: 0 };
+    }
+    return { kind: 'text', label: str, amount: 0 };
+  }
+
+  function isTruthyPaid(raw) {
+    return /^(true|yes|paid|x|1)$/i.test(String(raw || '').trim());
+  }
+
+  function fmtDollars(n) {
+    return Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`;
+  }
+
+  function buildItemPill(label, owedRaw, paidRaw, alwaysShow) {
+    const owed = parseMoney(owedRaw);
+    const paid = isTruthyPaid(paidRaw);
+
+    if (paid) {
+      return `<span class="pay-item-pill pay-item-paid">${escapeHtml(label)}: Paid</span>`;
+    }
+    if (owed.kind === 'amount') {
+      return `<span class="pay-item-pill pay-item-due">${escapeHtml(label)}: ${fmtDollars(owed.amount)}</span>`;
+    }
+    if (owed.kind === 'tbd') {
+      return `<span class="pay-item-pill pay-item-tbd">${escapeHtml(label)}: TBD</span>`;
+    }
+    if (owed.kind === 'text') {
+      return `<span class="pay-item-pill pay-item-tbd">${escapeHtml(label)}: ${escapeHtml(owed.label)}</span>`;
+    }
+    if (alwaysShow) {
+      return `<span class="pay-item-pill pay-item-none">${escapeHtml(label)}: &mdash;</span>`;
+    }
+    return '';
+  }
+
+  function renderPayments(rows) {
+    const root = document.getElementById('payments-app');
+    if (!root) return;
+
+    const latestByName = new Map();
+    rows.forEach((r) => {
+      const key = normalizeName(r[0]);
+      if (!key) return;
+      latestByName.set(key, {
+        name: r[0],
+        entryOwed: r[1],
+        entryPaid: r[2],
+        lodgingOwed: r[3],
+        lodgingPaid: r[4],
+        swagOwed: r[5],
+        swagPaid: r[6],
+        balanceRaw: r[7]
+      });
+    });
+
+    const entries = Array.from(latestByName.values());
+    let paidUpCount = 0;
+    let dueCount = 0;
+    let entryPaidCount = 0;
+
+    const itemsHtml = entries.map((e) => {
+      const entryOwed = parseMoney(e.entryOwed);
+      const lodgingOwed = parseMoney(e.lodgingOwed);
+      const swagOwed = parseMoney(e.swagOwed);
+      const entryPaid = isTruthyPaid(e.entryPaid);
+      const lodgingPaid = isTruthyPaid(e.lodgingPaid);
+      const swagPaid = isTruthyPaid(e.swagPaid);
+
+      if (entryPaid) entryPaidCount++;
+
+      // Compute balance cleanly (preferring Balance Due column if numeric, else summing unpaid items)
+      const parsedBal = parseMoney(e.balanceRaw);
+      const balance = parsedBal.kind === 'amount'
+        ? parsedBal.amount
+        : (entryPaid ? 0 : entryOwed.amount) + (lodgingPaid ? 0 : lodgingOwed.amount) + (swagPaid ? 0 : swagOwed.amount);
+
+      const hasTbd = (!entryPaid && entryOwed.kind === 'tbd')
+        || (!lodgingPaid && lodgingOwed.kind === 'tbd')
+        || (!swagPaid && swagOwed.kind === 'tbd');
+
+      if (balance > 0) dueCount++;
+      else paidUpCount++;
+
+      let statusPill = '';
+      if (balance > 0) {
+        statusPill = `<span class="exhib-pill pay-status-due">${fmtDollars(balance)} Due</span>`;
+      } else if (hasTbd) {
+        statusPill = '<span class="exhib-pill pay-status-current">Current · TBD</span>';
+      } else {
+        statusPill = '<span class="exhib-pill pay-status-paid">All Paid &#10003;</span>';
+      }
+
+      const detailPills = [
+        buildItemPill('Entry', e.entryOwed, e.entryPaid, true),
+        buildItemPill('Lodging', e.lodgingOwed, e.lodgingPaid, false),
+        buildItemPill('SWAG', e.swagOwed, e.swagPaid, false)
+      ].filter(Boolean).join('');
+
+      return `
+        <li class="roster-row">
+          <div class="roster-main">
+            <span class="roster-name">${escapeHtml(e.name)}</span>
+            ${detailPills ? `<div class="roster-tags">${detailPills}</div>` : ''}
+          </div>
+          ${statusPill}
+        </li>
+      `;
+    }).join('');
+
+    const elPaidUp = document.getElementById('stat-paid-up');
+    const elDue = document.getElementById('stat-balance-due');
+    const elEntry = document.getElementById('stat-entry-paid');
+    if (elPaidUp) elPaidUp.textContent = String(paidUpCount);
+    if (elDue) elDue.textContent = String(dueCount);
+    if (elEntry) elEntry.textContent = `${entryPaidCount} / ${entries.length}`;
+
+    if (entries.length) {
+      root.innerHTML = `
+        <article class="panel roster-panel">
+          <div class="roster-panel-head">
+            <h3>Payment Status</h3>
+            <span class="roster-count">${paidUpCount} of ${entries.length} Current</span>
+          </div>
+          <ul class="roster-list" role="list">${itemsHtml}</ul>
+        </article>
+      `;
+    } else {
+      root.innerHTML = `
+        <article class="panel roster-panel">
+          <p class="roster-empty">No payment entries yet.</p>
+        </article>
+      `;
+    }
+  }
+
+  async function initPayments() {
+    const root = document.getElementById('payments-app');
+    if (!root) return;
+
+    try {
+      const res = await fetch(PAYMENTS_CSV_URL);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const rows = parseCSV(text).slice(1).filter((r) => r[0]);
+      renderPayments(rows);
+    } catch (err) {
+      console.warn('Could not load payment tracker:', err);
+      root.innerHTML = `
+        <article class="panel roster-panel">
+          <p class="roster-empty">Unable to load the live payment tracker right now. Try refreshing in a moment, or use the PayPal / Cash App buttons above.</p>
+        </article>
+      `;
+    }
+  }
+
+  function initViewTabs() {
+    const tabs = Array.from(document.querySelectorAll('[data-view-tab]'));
+    const rosterPanel = document.getElementById('panel-roster');
+    const paymentsPanel = document.getElementById('panel-payments');
+    const heading = document.getElementById('attendees-heading');
+    if (!tabs.length || !rosterPanel || !paymentsPanel) return;
+
+    function selectView(view, updateHash) {
+      const isPayments = view === 'payments';
+      rosterPanel.hidden = isPayments;
+      paymentsPanel.hidden = !isPayments;
+      if (heading) heading.textContent = isPayments ? 'Payment Tracker' : 'Confirmed Attendees';
+
+      tabs.forEach((btn) => {
+        const active = btn.dataset.viewTab === view;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+
+      if (updateHash) {
+        const nextHash = isPayments ? '#payments' : '#roster';
+        if (window.location.hash !== nextHash) {
+          history.replaceState(null, '', nextHash);
+        }
+      }
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => selectView(btn.dataset.viewTab, true));
+    });
+
+    const initial = window.location.hash === '#payments' ? 'payments' : 'roster';
+    selectView(initial, false);
+
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#payments') selectView('payments', false);
+      else if (window.location.hash === '#roster') selectView('roster', false);
+    });
+  }
+
+  initViewTabs();
   initRoster();
+  initPayments();
 })();
