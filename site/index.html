@@ -21,7 +21,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=32">
+  <link rel="stylesheet" href="./styles.css?v=33">
 </head>
 <body id="top">
   <a class="skip-link" href="#itinerary">Skip to itinerary</a>
@@ -358,7 +358,7 @@
         <div class="section-heading"><h2>What’s at Stake</h2></div>
         <div class="stakes-grid">
           <figure class="trophy-photo">
-            <img src="./images/lord-of-the-duffs-crop-450.webp" width="450" height="416" alt="The traveling Lord of the Duffs Trophy and its booby prizes." loading="lazy">
+            <img src="./images/lord-of-the-duffs-trophy.jpg" width="760" height="760" alt="The traveling Lord of the Duffs Trophy: a vintage iron buried in rough grass behind a golf ball atop a live-edge birch slice." loading="lazy">
           </figure>
           <div class="stakes-copy">
             <article>
@@ -381,14 +381,35 @@
             <div id="packing-meta" class="packing-meta"></div>
           </div>
           <ul class="packing-list" id="packing-list" role="list">
-            <li>Golf clubs, balls, tees, glove, shoes</li>
+            <li class="packing-group">
+              <div class="packing-group-head">
+                <span class="packing-group-title">Golf Stuff:</span>
+                <span class="packing-group-count" data-group-count></span>
+              </div>
+              <ul class="packing-sublist" role="list">
+                <li>Golf clubs</li>
+                <li>Golf balls</li>
+                <li>Tees</li>
+                <li>Glove</li>
+                <li>Golf shoes</li>
+                <li>Rangefinder</li>
+                <li>Ball marker</li>
+                <li>Divot tool</li>
+              </ul>
+            </li>
             <li>Golf apparel (the more eclectic the better!)</li>
+            <li>Casual evening/cabin clothes &amp; extra socks</li>
             <li>Rain gear</li>
-            <li>Hat/sunglasses/sunscreen</li>
+            <li>Hat, sunglasses &amp; sunscreen</li>
+            <li>Bug spray</li>
             <li>Swimsuit (for pool/hot tub)</li>
+            <li>Toiletries (plus Advil/ibuprofen)</li>
+            <li>Cell phone charger (plus portable power bank for Squabbit)</li>
+            <li>Cash / card (greens fees, lunch &amp; breakfast)</li>
+            <li>Small cooler</li>
             <li>Water (hydration is important)</li>
             <li>Edibles &amp; snacks</li>
-            <li>Cold beers/seltzers</li>
+            <li>Cold beers / seltzers</li>
             <li>Cigars</li>
           </ul>
         </section>
@@ -554,9 +575,9 @@
     </div>
   </footer>
   <script src="./weather.js" defer></script>
-  <script src="./charter.js?v=3" defer></script>
+  <script src="./charter.js?v=4" defer></script>
   <script src="./pwa.js?v=2" defer></script>
-  <script src="./search.js?v=9" defer></script>
+  <script src="./search.js?v=10" defer></script>
   <script src="./tour.js?v=3" defer></script>
 </body>
 </html>

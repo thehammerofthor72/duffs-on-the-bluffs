@@ -38,7 +38,8 @@
     if (!list) return;
 
     const STORAGE_KEY = 'duffs-packing-2027-v1';
-    const items = Array.from(list.querySelectorAll('li'));
+    const items = Array.from(list.querySelectorAll('li:not(.packing-group)'));
+    const groups = Array.from(list.querySelectorAll('li.packing-group'));
     if (!items.length) return;
 
     let checkedSet = new Set();
@@ -49,6 +50,10 @@
       checkedSet = new Set();
     }
 
+    // Keep only keys that match current checklist items so count stays accurate
+    const validLabels = new Set(items.map((li) => li.textContent.trim()));
+    checkedSet = new Set(Array.from(checkedSet).filter((k) => validLabels.has(k)));
+
     function save() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(checkedSet)));
@@ -56,6 +61,16 @@
     }
 
     function updateProgress() {
+      groups.forEach((grp) => {
+        const subItems = Array.from(grp.querySelectorAll('.packing-sublist > li'));
+        const subDone = subItems.filter((li) => li.classList.contains('is-checked')).length;
+        const badge = grp.querySelector('[data-group-count]');
+        if (badge) {
+          badge.textContent = `${subDone}/${subItems.length}`;
+          badge.classList.toggle('is-done', subDone === subItems.length && subItems.length > 0);
+        }
+      });
+
       if (!meta) return;
       const done = checkedSet.size;
       const total = items.length;

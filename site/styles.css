@@ -589,7 +589,26 @@ a:hover { text-decoration-color: var(--accent); }
 .packing-list { padding: .4rem 1.2rem; list-style: none; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); }
 .packing-list > li { padding-block: .7rem; }
 .packing-list > li + li { border-block-start: 1px solid var(--line); }
-.packing-list.is-interactive > li { padding-block: 0; }
+.packing-list.is-interactive > li:not(.packing-group) { padding-block: 0; }
+.packing-group { padding-block: .75rem .85rem !important; }
+.packing-group-head {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  margin-block-end: .45rem;
+}
+.packing-group-title {
+  color: var(--pine); font-family: var(--serif); font-size: 1.06rem; font-weight: 700;
+}
+.packing-group-count {
+  padding: .12rem .5rem; border-radius: 999px;
+  background: var(--paper-2); color: var(--muted);
+  font-size: .7rem; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.packing-group-count.is-done { background: var(--pine); color: var(--gold); }
+.packing-sublist {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .15rem .75rem;
+  margin: 0; padding: .2rem 0 0 .25rem; list-style: none;
+}
+.packing-sublist .pack-check { min-height: 2.3rem; padding-block: .3rem; gap: .55rem; font-size: .92rem; }
 .pack-check {
   display: flex; align-items: center; gap: .75rem;
   min-height: 2.85rem; padding-block: .55rem;
@@ -599,7 +618,7 @@ a:hover { text-decoration-color: var(--accent); }
   flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin: 0;
   accent-color: var(--pine); cursor: pointer;
 }
-.packing-list > li.is-checked .pack-check span {
+.packing-list li.is-checked > .pack-check span {
   color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent);
 }
 
@@ -2099,6 +2118,7 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .sc-par,
   .record-stat,
   .album-meta strong,
+  .packing-group-title,
   .swag-copy strong {
     color: var(--white);
   }

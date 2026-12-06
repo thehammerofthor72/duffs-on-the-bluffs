@@ -205,10 +205,10 @@
       id: 'packing',
       title: 'Essentials to Pack (Interactive Checklist)',
       category: 'Checklist',
-      pageLabel: 'Charter',
+      pageLabel: 'The Charter',
       href: './index.html#packing',
-      summary: 'Clubs, balls, tees, glove, shoes, eclectic apparel, rain gear, hat/sunscreen, swimsuit, water, snacks, beers/seltzers, cigars.',
-      keywords: 'pack packing list bring checklist clubs balls tees shoes clothes apparel rain gear hat sunglasses sunscreen swimsuit pool hot tub water snacks edibles beer seltzer cigars',
+      summary: 'Golf Stuff sub-checklist (clubs, balls, tees, glove, shoes, rangefinder, ball marker, divot tool) plus charger, toiletries, bug spray, cooler, clothes, rain gear & snacks.',
+      keywords: 'pack packing list bring checklist golf stuff clubs balls tees glove shoes rangefinder ball marker divot tool clothes apparel socks rain gear hat sunglasses sunscreen bug spray swimsuit pool hot tub toiletries advil ibuprofen phone charger power bank battery cash card cooler water snacks edibles beer seltzer cigars',
       actions: []
     },
     {
