@@ -1,4 +1,4 @@
-const CACHE_NAME = 'duffs-pwa-v43';
+const CACHE_NAME = 'duffs-pwa-v44';
 
 const APP_SHELL = [
   './',
@@ -16,7 +16,7 @@ const APP_SHELL = [
   './attendees.js?v=5',
   './history.js?v=7',
   './data/history-data.js',
-  './data/firebase-config.js?v=1',
+  './data/firebase-config.js?v=2',
   './data/mn-courses-gps.js?v=7',
   './data/mn-course-layout.js?v=7',
   './live-sync.js?v=1',
