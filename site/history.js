@@ -12,6 +12,7 @@
   ];
 
   const isFounder = (name) => FOUNDER_MATCHERS.some((rx) => rx.test(name));
+  const getFounderLabel = (name) => (/jeff\s+helget/i.test(name) ? 'Founder and Chairman' : 'Founder');
 
   const YEAR_LOGOS = {
     2023: { src: './images/duffs-2-logo.jpg', alt: '2nd Annual Duffs on the Bluffs 2023 logo' },
@@ -402,7 +403,7 @@
       if (isLord) badges.push('<span class="hist-badge hist-badge-lord">Lord of the Duffs</span>');
       if (isLow) badges.push('<span class="hist-badge hist-badge-low">Low Gross</span>');
       if (!p.complete) badges.push(`<span class="hist-badge hist-badge-partial">${p.holesPlayed} holes</span>`);
-      if (isFounder(p.name)) badges.push('<a class="founder-tag" href="./founders.html">Founder</a>');
+      if (isFounder(p.name)) badges.push(`<a class="founder-tag" href="./founders.html">${getFounderLabel(p.name)}</a>`);
 
       const r1Text = p.r1 ? `${p.r1.gross} <small>(${fmtToPar(p.r1.toPar)})</small>` : '&mdash;';
       const r2Text = p.r2
@@ -665,7 +666,7 @@
           badges.push(`<span class="hist-badge hist-badge-lord">Lord &times;${c.lordTitles}</span>`);
         }
         if (isFounder(c.name)) {
-          badges.push('<a class="founder-tag" href="./founders.html">Founder</a>');
+          badges.push(`<a class="founder-tag" href="./founders.html">${getFounderLabel(c.name)}</a>`);
         }
         return `
           <tr>

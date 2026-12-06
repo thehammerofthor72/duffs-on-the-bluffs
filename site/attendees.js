@@ -24,6 +24,10 @@
     return FOUNDER_MATCHERS.some((rx) => rx.test(name));
   }
 
+  function getFounderLabel(name) {
+    return /jeff\s+helget/i.test(name) ? 'Founder and Chairman' : 'Founder';
+  }
+
   // Build map of past participants from Squabbit history (plus any 2022–2023-only alumni if added)
   const ALUM_YEARS = new Map();
   if (window.DUFFS_HISTORY && Array.isArray(window.DUFFS_HISTORY.events)) {
@@ -158,7 +162,7 @@
     if (confirmed.length) {
       const items = confirmed.map((entry) => {
         const founderPill = isFounder(entry.name)
-          ? '<a class="founder-tag" href="./founders.html">Founder</a>'
+          ? `<a class="founder-tag" href="./founders.html">${getFounderLabel(entry.name)}</a>`
           : '';
         const alumYears = getAlumYears(entry.name);
         const alumTitle = alumYears && alumYears.length
