@@ -21,7 +21,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=26">
+  <link rel="stylesheet" href="./styles.css?v=27">
 </head>
 <body id="top" class="subpage">
   <a class="skip-link" href="#origin">Skip to origin story</a>
@@ -112,47 +112,53 @@
             <div class="founder-plaque">
               <h3>Jeff Helget</h3>
               <p class="founder-title">Founding Member and Chairman of the Committee of Duffs</p>
-            </div>
-          </article>
-
-          <article class="panel founder-card">
-            <figure class="founder-portrait">
-              <img src="./images/peter-griffin.jpg" width="720" height="822" alt="Ceremonial portrait of Peter Griffin, Founding Member." loading="lazy">
-            </figure>
-            <div class="founder-plaque">
-              <h3>Peter Griffin</h3>
-              <p class="founder-title">Founding Member</p>
-            </div>
-          </article>
-
-          <article class="panel founder-card">
-            <figure class="founder-portrait">
-              <img src="./images/doug-moll.jpg" width="720" height="894" alt="Ceremonial portrait of Doug Moll, Founding Member." loading="lazy">
-            </figure>
-            <div class="founder-plaque">
-              <h3>Doug Moll</h3>
-              <p class="founder-title">Founding Member</p>
-            </div>
-          </article>
-
-          <article class="panel founder-card">
-            <figure class="founder-portrait">
-              <img src="./images/justin-jutty-skyberg.jpg" width="720" height="894" alt="Ceremonial portrait of Justin &ldquo;Jutty&rdquo; Skyberg, Founding Member." loading="lazy">
-            </figure>
-            <div class="founder-plaque">
-              <h3>Justin &ldquo;Jutty&rdquo; Skyberg</h3>
-              <p class="founder-title">Founding Member</p>
+              <div class="founder-stats" data-founder-stats="Jeff Helget" hidden></div>
             </div>
           </article>
 
           <article class="panel founder-card founder-officer">
             <figure class="founder-portrait">
-              <img src="./images/peter-larson.jpg" width="720" height="894" alt="Ceremonial portrait of Peter Larson, Founding Member and author of the official Duffs motto." loading="lazy">
+              <img src="./images/peter-griffin.jpg" width="720" height="822" alt="Ceremonial portrait of Peter Griffin, Founding Member and Non-Cartoon." loading="lazy">
+            </figure>
+            <div class="founder-plaque">
+              <h3>Peter Griffin</h3>
+              <p class="founder-title">Founding Member and Non-Cartoon</p>
+              <div class="founder-stats" data-founder-stats="Peter Griffin" hidden></div>
+            </div>
+          </article>
+
+          <article class="panel founder-card founder-officer">
+            <figure class="founder-portrait">
+              <img src="./images/doug-moll.jpg" width="720" height="894" alt="Ceremonial portrait of Doug Moll, Founding Member and Czar of Exotic Libations." loading="lazy">
+            </figure>
+            <div class="founder-plaque">
+              <h3>Doug Moll</h3>
+              <p class="founder-title">Founding Member and Czar of Exotic Libations</p>
+              <div class="founder-stats" data-founder-stats="Doug Moll" hidden></div>
+            </div>
+          </article>
+
+          <article class="panel founder-card founder-officer">
+            <figure class="founder-portrait">
+              <img src="./images/justin-jutty-skyberg.jpg" width="720" height="894" alt="Ceremonial portrait of Justin &ldquo;Jutty&rdquo; Skyberg, Founding Member and Czar of Performance Altering Substances." loading="lazy">
+            </figure>
+            <div class="founder-plaque">
+              <h3>Justin &ldquo;Jutty&rdquo; Skyberg</h3>
+              <p class="founder-title">Founding Member and Czar of Performance Altering Substances</p>
+              <p class="founder-note">Missed 2025–2026 due to injury &mdash; expected to return in 2027.</p>
+              <div class="founder-stats" data-founder-stats="Justin Skyberg" hidden></div>
+            </div>
+          </article>
+
+          <article class="panel founder-card founder-officer">
+            <figure class="founder-portrait">
+              <img src="./images/peter-larson.jpg" width="720" height="894" alt="Ceremonial portrait of Peter Larson, Founding Member and Poet Laureate." loading="lazy">
             </figure>
             <div class="founder-plaque">
               <h3>Peter Larson</h3>
-              <p class="founder-title">Founding Member</p>
+              <p class="founder-title">Founding Member and Poet Laureate</p>
               <p class="founder-note">Coined the official Duffs motto: <strong>&ldquo;SWING BELOW THE BALLS!&rdquo;</strong></p>
+              <div class="founder-stats" data-founder-stats="Peter Larson" hidden></div>
             </div>
           </article>
 
@@ -163,6 +169,7 @@
             <div class="founder-plaque">
               <h3>Kurt Bonham</h3>
               <p class="founder-title">Founding Member and Czar of Booby Prizes</p>
+              <div class="founder-stats" data-founder-stats="Kurt Bonham" hidden></div>
             </div>
           </article>
         </div>
@@ -181,8 +188,10 @@
       </div>
     </div>
   </footer>
+  <script src="./data/history-data.js" defer></script>
+  <script src="./founders.js?v=1" defer></script>
   <script src="./pwa.js?v=2" defer></script>
-  <script src="./search.js?v=5" defer></script>
+  <script src="./search.js?v=6" defer></script>
   <script src="./tour.js?v=3" defer></script>
 </body>
 </html>

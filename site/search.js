@@ -253,6 +253,16 @@
       actions: []
     },
     {
+      id: 'evolution-timeline',
+      title: 'Evolution of the Invitational (2022–2027)',
+      category: 'History',
+      pageLabel: 'The History',
+      href: './history.html#evolution',
+      summary: 'Year-by-year milestones from the Original Six (2022) through Squabbit scoring, Wolves Game 7, 300+ scores, and 2027.',
+      keywords: 'timeline evolution milestones years 2022 2023 2024 2025 2026 2027 growth history story',
+      actions: []
+    },
+    {
       id: 'roll-of-honor',
       title: 'Past Lords of the Duffs & Booby Prizes (2023–2026)',
       category: 'History',
@@ -313,8 +323,8 @@
       category: 'Founders',
       pageLabel: 'Founders',
       href: './founders.html#founders',
-      summary: 'Jeff Helget (Chairman), Peter Griffin, Doug Moll, Justin “Jutty” Skyberg, Peter Larson (motto creator), & Kurt Bonham (Czar of Booby Prizes).',
-      keywords: 'founding members founders portraits hall of founders jeff helget chairman peter griffin doug moll justin jutty skyberg peter larson swing below the balls kurt bonham czar booby prizes',
+      summary: 'Jeff Helget (Chairman), Peter Griffin (Non-Cartoon), Doug Moll (Czar of Exotic Libations), Justin “Jutty” Skyberg (Czar of Performance Altering Substances), Peter Larson (Poet Laureate), & Kurt Bonham (Czar of Booby Prizes).',
+      keywords: 'founding members founders portraits hall of founders jeff helget chairman peter griffin non-cartoon doug moll czar exotic libations justin jutty skyberg performance altering substances peter larson poet laureate swing below the balls kurt bonham czar booby prizes',
       actions: []
     },
     {
@@ -341,11 +351,11 @@
 
   const FOUNDER_PROFILES = {
     'jeff helget': 'Founder & Chairman of the Committee of Duffs',
-    'peter griffin': 'Founding Member',
-    'doug moll': 'Founding Member',
-    'justin skyberg': 'Founding Member ("Jutty")',
-    'peter larson': 'Founding Member · Coined "SWING BELOW THE BALLS!"',
-    'kurt bonham': 'Founding Member · Czar of Booby Prizes'
+    'peter griffin': 'Founding Member and Non-Cartoon',
+    'doug moll': 'Founding Member and Czar of Exotic Libations',
+    'justin skyberg': 'Founding Member and Czar of Performance Altering Substances',
+    'peter larson': 'Founding Member and Poet Laureate · Coined "SWING BELOW THE BALLS!"',
+    'kurt bonham': 'Founding Member and Czar of Booby Prizes'
   };
 
   const LORD_YEARS = {

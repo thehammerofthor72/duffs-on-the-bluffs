@@ -719,8 +719,9 @@ a:hover { text-decoration-color: var(--accent); }
   object-position: 50% 22%;
 }
 .founder-plaque {
+  flex: 1;
   display: flex; flex-direction: column; gap: .35rem;
-  padding: 1.15rem 1.25rem 1.3rem;
+  padding: 1.15rem 1.25rem 1.25rem;
   text-align: center;
 }
 .founder-plaque h3 { font-size: 1.4rem; }
@@ -740,6 +741,76 @@ a:hover { text-decoration-color: var(--accent); }
   line-height: 1.4;
 }
 .founder-note strong { color: var(--flag); letter-spacing: .02em; }
+
+.founder-stats {
+  margin-block-start: auto;
+  padding-block-start: .85rem;
+}
+.founder-stat-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: .6rem;
+  background: var(--line);
+}
+.founder-stat-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.founder-stat-grid > div {
+  padding: .42rem .3rem; background: var(--paper); text-align: center;
+}
+.founder-stat-grid dt {
+  color: var(--muted); font-size: .56rem; font-weight: 800;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.founder-stat-grid dd {
+  margin-block-start: .08rem;
+  color: var(--pine); font-family: var(--serif); font-size: 1rem; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.founder-history-link {
+  display: inline-block; margin-block-start: .5rem;
+  color: var(--muted); font-size: .74rem; font-weight: 750;
+  text-decoration: none;
+}
+.founder-history-link:hover { color: var(--pine); text-decoration: underline; }
+
+/* Evolution of the Invitational milestones */
+.milestones-grid {
+  display: grid; gap: 1rem;
+  padding: 0; margin: 0; list-style: none;
+}
+.milestone-card {
+  display: flex; flex-direction: column; gap: .5rem;
+  padding: 1.15rem 1.25rem;
+  border-top: 3px solid var(--line-2);
+}
+.milestone-top {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+}
+.milestone-year {
+  display: inline-flex; align-items: center;
+  padding: .16rem .62rem; border-radius: 999px;
+  background: var(--pine); color: var(--gold);
+  font-family: var(--serif); font-size: .95rem; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.milestone-edition {
+  color: var(--accent); font-size: .68rem; font-weight: 800;
+  letter-spacing: .09em; text-transform: uppercase; text-align: right;
+}
+.milestone-card h3 { font-size: 1.22rem; line-height: 1.15; }
+.milestone-card p { color: var(--muted); font-size: .88rem; line-height: 1.48; }
+.milestone-upcoming {
+  border-top-color: var(--gold-2);
+  background: linear-gradient(180deg, rgb(242 211 147 / .18), var(--panel) 55%);
+}
+.milestone-links {
+  display: flex; flex-wrap: wrap; gap: .45rem .9rem;
+  margin-block-start: auto; padding-block-start: .35rem;
+}
+.milestone-links a {
+  color: var(--pine); font-size: .8rem; font-weight: 800;
+  text-decoration: none;
+}
+.milestone-links a:hover { color: var(--accent); text-decoration: underline; }
 
 /* ---------- Attendees / 2027 Field ---------- */
 .cta-pill {
@@ -1278,7 +1349,7 @@ a:hover { text-decoration-color: var(--accent); }
 }
 
 @media (min-width: 620px) {
-  .founders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .founders-grid, .milestones-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 820px) {
@@ -1291,6 +1362,7 @@ a:hover { text-decoration-color: var(--accent); }
   .subpage-hero-inner { flex-direction: row; align-items: center; gap: 2.25rem; }
   .subpage-logo { width: 14.3rem; }
   .founders-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .milestones-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
 }
 
 /* ---------- Larger screens ---------- */
@@ -1828,6 +1900,7 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .weather-condition,
   .origin-copy strong,
   .origin-facts dd,
+  .founder-stat-grid dd,
   .roster-stats dd,
   .roster-name,
   .pay-card-copy strong,
@@ -1846,6 +1919,8 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .weather-icon,
   .weather-link,
   .round-video-head a,
+  .founder-history-link:hover,
+  .milestone-links a,
   #squabbit a,
   .photo-filter-album,
   .roster-count {
@@ -1965,6 +2040,10 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .honor-lord {
     background: linear-gradient(180deg, rgb(242 211 147 / .18), rgb(242 211 147 / .06));
     border-color: rgb(230 189 106 / .48);
+  }
+  .milestone-upcoming {
+    border-top-color: var(--gold);
+    background: linear-gradient(180deg, rgb(242 211 147 / .14), var(--panel) 55%);
   }
   .honor-lord .honor-label,
   .honor-booby strong { color: var(--gold); }
