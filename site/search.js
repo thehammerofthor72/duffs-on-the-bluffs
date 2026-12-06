@@ -16,6 +16,17 @@
   // Curated site-wide index covering every page, course, fee, meal, trophy, album, and FAQ.
   const STATIC_ITEMS = [
     {
+      id: 'live-play',
+      title: 'Live Play · Golf GPS, Scorecard & Leaderboard',
+      category: 'Live Play',
+      pageLabel: 'Live Play',
+      href: './play.html',
+      featured: true,
+      summary: 'Interactive 36-hole Mississippi National GPS (Scorecard & Satellite views), hole-by-hole scoring with putts & lost balls, Bluffs Wire alerts, and tee-time signups.',
+      keywords: 'live play gps yardage rangefinder scorecard score putts lost balls leaderboard bluffs wire alerts tee times lowlands highlands',
+      actions: []
+    },
+    {
       id: 'mississippi-national',
       title: 'Mississippi National Golf Links (Main Event)',
       category: 'Course',
@@ -647,6 +658,23 @@
     `;
     document.body.appendChild(fab);
 
+    // Persistent Golf FAB to launch Live Scoring & GPS from any page (hidden inside play.html itself)
+    if (!document.body.classList.contains('play-page')) {
+      const playFab = document.createElement('a');
+      playFab.className = 'play-fab';
+      playFab.href = './play.html';
+      playFab.setAttribute('aria-label', 'Open Live Scoring & Golf GPS');
+      playFab.innerHTML = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7.5 3.5v15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M7.5 4.2l10.2 3.3-10.2 3.6z" fill="currentColor"/>
+          <ellipse cx="11.5" cy="19.2" rx="7.5" ry="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        </svg>
+        <span>Live Play</span>
+      `;
+      document.body.appendChild(playFab);
+    }
+
     const input = dialog.querySelector('#site-search-input');
     const clearBtn = dialog.querySelector('#site-search-clear');
     const closeBtn = dialog.querySelector('#site-search-close');
@@ -845,6 +873,7 @@
         // Show FAB when nav is scrolled past above the viewport
         const scrolledPast = !entry.isIntersecting && entry.boundingClientRect.bottom < 0;
         fab.classList.toggle('is-visible', scrolledPast);
+        document.body.classList.toggle('has-search-fab', scrolledPast);
       }, { threshold: 0 });
       obs.observe(siteNav);
     }

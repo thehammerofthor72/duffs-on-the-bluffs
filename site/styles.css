@@ -1701,6 +1701,56 @@ body.search-open { overflow: hidden; }
 body.search-open .search-fab { opacity: 0; pointer-events: none; }
 .search-fab:hover { background: var(--pine); color: var(--white); }
 
+/* Persistent Golf Live Play FAB */
+.play-fab {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
+  right: max(1rem, env(safe-area-inset-right));
+  margin-inline: auto;
+  width: fit-content;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .46rem;
+  min-height: 2.95rem;
+  padding: .55rem 1.15rem;
+  border: 1.5px solid var(--pine);
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--pine-2);
+  font: 800 .86rem/1 var(--sans);
+  letter-spacing: .01em;
+  text-decoration: none;
+  box-shadow: 0 10px 26px -8px rgb(8 24 18 / .55), 0 2px 6px rgb(8 24 18 / .25);
+  transition: right .24s ease, opacity .2s ease, transform .2s ease, background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.play-fab svg { width: 1.12rem; height: 1.12rem; flex: 0 0 auto; }
+.play-fab:hover {
+  background: var(--pine-2);
+  border-color: var(--gold-2);
+  color: var(--gold);
+  transform: translateY(-1px);
+}
+body.has-search-fab .play-fab {
+  right: calc(7.4rem + max(1rem, env(safe-area-inset-right)));
+}
+body.search-open .play-fab,
+body.tour-open .play-fab {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (min-width: 960px) {
+  .play-fab,
+  body.has-search-fab .play-fab {
+    left: auto;
+    right: max(1.35rem, env(safe-area-inset-right));
+    bottom: max(1.35rem, env(safe-area-inset-bottom));
+    margin-inline: 0;
+  }
+}
+
 .search-dialog {
   width: min(calc(100vw - 1.25rem), 39rem);
   max-width: none;
@@ -2330,6 +2380,33 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   border-color: var(--pine);
   color: var(--gold);
 }
+.gps-style-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: .14rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+}
+.gps-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.82rem;
+  padding: .2rem .66rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 800 .74rem/1 var(--sans);
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.gps-seg-btn:hover { color: var(--pine); }
+.gps-seg-btn.is-active {
+  background: var(--pine);
+  color: var(--gold);
+}
 .gps-status-pill {
   display: inline-flex;
   align-items: center;
@@ -2390,6 +2467,25 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   width: 100%;
   height: clamp(22rem, 56vh, 34rem);
   z-index: 1;
+}
+.golf-gps-map.is-scorecard {
+  background-color: #29593c;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(255 255 255 / .032) 0 18px,
+    transparent 18px 36px
+  );
+}
+.gps-arc-pill {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgb(12 36 28 / .84);
+  border: 1px solid rgb(242 211 147 / .72);
+  color: var(--gold);
+  font: 800 10px/1 var(--sans);
+  letter-spacing: .02em;
+  box-shadow: 0 2px 5px rgb(0 0 0 / .35);
 }
 .gps-yardage-hud {
   position: absolute;
@@ -3315,6 +3411,11 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .gps-btn:hover { border-color: var(--gold); color: var(--gold); }
   .gps-btn.is-primary { color: var(--gold); border-color: rgb(230 189 106 / .45); }
   .gps-btn.is-active { background: var(--gold); border-color: var(--gold); color: var(--pine-2); }
+  .gps-style-seg { background: #162c23; border-color: var(--line-2); }
+  .gps-seg-btn { color: var(--muted); }
+  .gps-seg-btn:hover { color: var(--white); }
+  .gps-seg-btn.is-active { background: var(--gold); color: var(--pine-2); }
+  .play-fab { border-color: var(--gold-2); }
   .gps-status-pill { background: rgb(242 211 147 / .12); border-color: rgb(230 189 106 / .4); color: var(--gold); }
   .gps-quick-row,
   .hole-player-card,

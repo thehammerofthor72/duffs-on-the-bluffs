@@ -213,8 +213,10 @@
     }
   }
 
-  // ---------- GPS & Interactive Satellite Map ----------
+  // ---------- GPS & Interactive Scorecard / Satellite Map ----------
   let map = null;
+  let satelliteLayer = null;
+  let scorecardLayer = null;
   let holeLayers = null;
   let playerMarker = null;
   let accuracyCircle = null;
@@ -223,6 +225,7 @@
 
   let gpsMode = 'sim-tee'; // 'live' | 'sim-tee' | 'sim-fairway' | 'sim-custom'
   let teeUpMode = true;    // Auto-orient map so tee is at bottom and green is at top
+  let mapStyle = 'scorecard'; // 'scorecard' | 'satellite'
   let watchId = null;
   let wakeLock = null;
   let currentPos = null; // { lat, lng, acc }
@@ -363,7 +366,7 @@
       ).addTo(sightLines);
     } else {
       if (hintEl) {
-        hintEl.textContent = 'Tap anywhere on the satellite map to measure layup distance & yards left to the green. Drag the blue dot in Sim mode to test from any spot.';
+        hintEl.textContent = 'Tap anywhere on the hole to measure layup distance & yards left to the green. Drag the blue dot in Sim mode to test from any spot.';
       }
       if (clearBtn) clearBtn.hidden = true;
     }
@@ -479,6 +482,235 @@
     );
   }
 
+  function buildScorecardVectorLayer() {
+    const layout = window.DUFFS_COURSE_LAYOUT;
+    const grp = window.L.layerGroup();
+    if (!layout) return grp;
+
+    (layout.woods || []).forEach((pts) => {
+      window.L.polygon(pts, {
+        color: '#11291b',
+        weight: 1.5,
+        fillColor: '#193b27',
+        fillOpacity: 0.9,
+        interactive: false
+      }).addTo(grp);
+    });
+
+    (layout.water || []).forEach((pts) => {
+      window.L.polygon(pts, {
+        color: '#7cc7f2',
+        weight: 2,
+        fillColor: '#2a7db5',
+        fillOpacity: 0.94,
+        interactive: false
+      }).addTo(grp);
+    });
+
+    (layout.streams || []).forEach((pts) => {
+      window.L.polyline(pts, {
+        color: '#469fd4',
+        weight: 2.5,
+        opacity: 0.85,
+        interactive: false
+      }).addTo(grp);
+    });
+
+    (layout.paths || []).forEach((pts) => {
+      window.L.polyline(pts, {
+        color: '#d9ceb7',
+        weight: 2,
+        opacity: 0.65,
+        interactive: false
+      }).addTo(grp);
+    });
+
+    (layout.fairways || []).forEach((pts) => {
+      window.L.polygon(pts, {
+        color: '#88cf78',
+        weight: 1.4,
+        fillColor: '#5da952',
+        fillOpacity: 0.96,
+        interactive: false
+      }).addTo(grp);
+    });
+
+    (layout.tees || []).forEach((pts) => {
+      window.L.polygon(pts, {
+        color: '#a9df9e',
+        weight: 1.2,
+        fillColor: '#4a9444',
+        fillOpacity: 0.96,
+        interactive: false
+      }).addTo(grp);
+    });
+
+    (layout.bunkers || []).forEach((pts) => {
+      window.L.polygon(pts, {
+        color: '#c7b382',
+        weight: 1.6,
+        fillColor: '#f3e6c5',
+        fillOpacity: 0.98,
+        interactive: false
+      }).addTo(grp);
+    });
+
+    (layout.greens || []).forEach((pts) => {
+      window.L.polygon(pts, {
+        color: '#d7f3ca',
+        weight: 1.4,
+        fillColor: '#7ed168',
+        fillOpacity: 0.94,
+        interactive: false
+      }).addTo(grp);
+    });
+
+    return grp;
+  }
+
+  function holeNeedsFallbackFairway(hole) {
+    if (!hole || hole.par <= 3 || !hole.fairway) return false;
+    const layout = window.DUFFS_COURSE_LAYOUT;
+    if (!layout || !layout.fairways) return true;
+    const fLat = hole.fairway[0];
+    const fLng = hole.fairway[1];
+    let bestYds = Infinity;
+    for (let i = 0; i < layout.fairways.length; i++) {
+      const poly = layout.fairways[i];
+      for (let j = 0; j < poly.length; j++) {
+        const d = distYards(fLat, fLng, poly[j][0], poly[j][1]);
+        if (d < bestYds) bestYds = d;
+        if (bestYds < 40) return false;
+      }
+    }
+    return bestYds >= 40;
+  }
+
+  function buildFallbackFairwayPolygon(hole) {
+    const pts = (hole.route && hole.route.length >= 2) ? hole.route : [hole.tee, hole.center];
+    const avgLatRad = hole.center[0] * (Math.PI / 180);
+    const mPerLat = 111132;
+    const mPerLng = 111320 * Math.cos(avgLatRad);
+    const toXY = (ll) => ({ x: (ll[1] - hole.tee[1]) * mPerLng, y: (ll[0] - hole.tee[0]) * mPerLat });
+    const toLL = (x, y) => [hole.tee[0] + y / mPerLat, hole.tee[1] + x / mPerLng];
+
+    // Subsample route into evenly spaced points, trimming 40m off tee & 16m off green
+    const xy = pts.map(toXY);
+    const cum = [0];
+    for (let i = 1; i < xy.length; i++) {
+      cum.push(cum[i - 1] + Math.hypot(xy[i].x - xy[i - 1].x, xy[i].y - xy[i - 1].y));
+    }
+    const total = cum[cum.length - 1];
+    if (total < 90) return null;
+
+    const sampleAt = (dist) => {
+      for (let i = 1; i < cum.length; i++) {
+        if (dist <= cum[i]) {
+          const seg = Math.max(cum[i] - cum[i - 1], 0.001);
+          const t = (dist - cum[i - 1]) / seg;
+          return {
+            x: xy[i - 1].x + (xy[i].x - xy[i - 1].x) * t,
+            y: xy[i - 1].y + (xy[i].y - xy[i - 1].y) * t
+          };
+        }
+      }
+      return xy[xy.length - 1];
+    };
+
+    const startD = Math.min(48, total * 0.16);
+    const endD = Math.max(startD + 40, total - 18);
+    const steps = 14;
+    const spine = [];
+    for (let s = 0; s <= steps; s++) {
+      spine.push(sampleAt(startD + ((endD - startD) * s) / steps));
+    }
+
+    const left = [];
+    const right = [];
+    for (let i = 0; i < spine.length; i++) {
+      const prev = spine[Math.max(0, i - 1)];
+      const next = spine[Math.min(spine.length - 1, i + 1)];
+      const dx = next.x - prev.x;
+      const dy = next.y - prev.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len;
+      const ny = dx / len;
+      const frac = i / (spine.length - 1);
+      // Taper gently at the tee & green ends (14m -> 19m -> 13m half-width)
+      const halfW = 11 + 8 * Math.sin(Math.PI * Math.pow(frac, 0.85));
+      left.push(toLL(spine[i].x + nx * halfW, spine[i].y + ny * halfW));
+      right.unshift(toLL(spine[i].x - nx * halfW, spine[i].y - ny * halfW));
+    }
+    return left.concat(right);
+  }
+
+  function addYardageArcs(hole) {
+    if (!hole || !hole.center || !hole.tee || hole.par <= 3) return;
+    const center = hole.center;
+    const avgLatRad = center[0] * (Math.PI / 180);
+    const mPerLat = 111132;
+    const mPerLng = 111320 * Math.cos(avgLatRad);
+
+    // Direction from green back toward fairway/tee
+    const refPt = (hole.route && hole.route.length >= 2)
+      ? hole.route[hole.route.length - 2]
+      : hole.tee;
+    const dx = (refPt[1] - center[1]) * mPerLng;
+    const dy = (refPt[0] - center[0]) * mPerLat;
+    const baseAngle = Math.atan2(dy, dx);
+    const holeDist = distYards(hole.tee[0], hole.tee[1], center[0], center[1]);
+
+    const rings = [100, 150, 200].filter((y) => y < holeDist - 35);
+    rings.forEach((yds) => {
+      const rMeters = yds / 1.0936133;
+      const arcPts = [];
+      const spread = 0.62; // ~35 deg each side
+      for (let i = -10; i <= 10; i++) {
+        const a = baseAngle + (i / 10) * spread;
+        const lat = center[0] + (Math.sin(a) * rMeters) / mPerLat;
+        const lng = center[1] + (Math.cos(a) * rMeters) / mPerLng;
+        arcPts.push([lat, lng]);
+      }
+      window.L.polyline(arcPts, {
+        color: '#f2d393',
+        weight: 1.5,
+        opacity: mapStyle === 'scorecard' ? 0.72 : 0.6,
+        dashArray: '4 5',
+        interactive: false
+      }).addTo(holeLayers);
+
+      const midPt = arcPts[10];
+      const lblIcon = window.L.divIcon({
+        className: 'gps-arc-pill',
+        iconSize: [30, 16],
+        iconAnchor: [15, 8],
+        html: String(yds)
+      });
+      window.L.marker(midPt, { icon: lblIcon, interactive: false, zIndexOffset: 150 }).addTo(holeLayers);
+    });
+  }
+
+  function applyMapStyle() {
+    const container = document.getElementById('golf-gps-map');
+    const isScorecard = mapStyle === 'scorecard';
+    if (container) container.classList.toggle('is-scorecard', isScorecard);
+
+    document.querySelectorAll('[data-map-style]').forEach((btn) => {
+      const active = btn.dataset.mapStyle === mapStyle;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    if (!map) return;
+    if (isScorecard) {
+      if (satelliteLayer && map.hasLayer(satelliteLayer)) map.removeLayer(satelliteLayer);
+      if (scorecardLayer && !map.hasLayer(scorecardLayer)) scorecardLayer.addTo(map);
+    } else {
+      if (scorecardLayer && map.hasLayer(scorecardLayer)) map.removeLayer(scorecardLayer);
+      if (satelliteLayer && !map.hasLayer(satelliteLayer)) satelliteLayer.addTo(map);
+    }
+  }
+
   function initMapIfNeeded() {
     const container = document.getElementById('golf-gps-map');
     if (!container || map || !window.L) return;
@@ -497,13 +729,18 @@
     });
 
     // High-resolution satellite imagery (Esri World Imagery)
-    window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    satelliteLayer = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19,
-      attribution: 'Imagery &copy; Esri &middot; Geometry &copy; OpenStreetMap'
-    }).addTo(map);
+      attribution: 'Imagery &copy; Esri &middot; Layout &copy; OpenStreetMap'
+    });
+
+    // Stylized scorecard vector course layout (works offline too!)
+    scorecardLayer = buildScorecardVectorLayer();
 
     holeLayers = window.L.layerGroup().addTo(map);
     sightLines = window.L.layerGroup().addTo(map);
+
+    applyMapStyle();
 
     map.on('click', (e) => {
       targetPos = { lat: e.latlng.lat, lng: e.latlng.lng };
@@ -543,23 +780,42 @@
     if (!map || !window.L || !holeLayers) return;
     holeLayers.clearLayers();
 
+    // Synthesize a smooth sculpted fairway ribbon if this Par 4/5 lacks an OSM fairway polygon
+    if (mapStyle === 'scorecard' && holeNeedsFallbackFairway(hole)) {
+      const fbPoly = buildFallbackFairwayPolygon(hole);
+      if (fbPoly) {
+        window.L.polygon(fbPoly, {
+          color: '#88cf78',
+          weight: 1.4,
+          fillColor: '#5da952',
+          fillOpacity: 0.94,
+          interactive: false
+        }).addTo(holeLayers);
+      }
+    }
+
+    // 100 / 150 / 200-yard green distance arcs
+    addYardageArcs(hole);
+
     // Hole routing centerline
     if (hole.route && hole.route.length >= 2) {
       window.L.polyline(hole.route, {
         color: '#ffffff',
         weight: 2,
-        opacity: 0.45,
-        dashArray: '5 7'
+        opacity: mapStyle === 'scorecard' ? 0.58 : 0.45,
+        dashArray: '5 7',
+        interactive: false
       }).addTo(holeLayers);
     }
 
-    // Exact putting green polygon from OpenStreetMap
+    // Exact putting green polygon from OpenStreetMap (highlighted for active hole)
     if (hole.green && hole.green.length >= 3) {
       window.L.polygon(hole.green, {
         color: '#f2d393',
-        weight: 2,
-        fillColor: '#4ade80',
-        fillOpacity: 0.24
+        weight: 2.5,
+        fillColor: mapStyle === 'scorecard' ? '#8de072' : '#4ade80',
+        fillOpacity: mapStyle === 'scorecard' ? 0.95 : 0.28,
+        interactive: false
       }).addTo(holeLayers);
     }
 
@@ -1151,6 +1407,14 @@
     document.getElementById('btn-live-gps')?.addEventListener('click', activateLiveGps);
     document.getElementById('btn-sim-tee')?.addEventListener('click', () => activateSimPosition('tee'));
     document.getElementById('btn-sim-fairway')?.addEventListener('click', () => activateSimPosition('fairway'));
+    document.querySelectorAll('[data-map-style]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (mapStyle === btn.dataset.mapStyle) return;
+        mapStyle = btn.dataset.mapStyle;
+        applyMapStyle();
+        drawActiveHoleOnMap();
+      });
+    });
     document.getElementById('btn-orient-mode')?.addEventListener('click', () => {
       teeUpMode = !teeUpMode;
       const hole = getActiveHole();
