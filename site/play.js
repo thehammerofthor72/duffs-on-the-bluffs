@@ -486,12 +486,17 @@
     );
   }
 
+  function isValidRing(pts, minLen) {
+    return Array.isArray(pts) && pts.length >= minLen && Array.isArray(pts[0]) && typeof pts[0][0] === 'number';
+  }
+
   function buildScorecardVectorLayer() {
     const layout = window.DUFFS_COURSE_LAYOUT;
     const grp = window.L.layerGroup();
     if (!layout) return grp;
 
     (layout.woods || []).forEach((pts) => {
+      if (!isValidRing(pts, 3)) return;
       window.L.polygon(pts, {
         color: '#11291b',
         weight: 1.5,
@@ -502,6 +507,7 @@
     });
 
     (layout.water || []).forEach((pts) => {
+      if (!isValidRing(pts, 3)) return;
       window.L.polygon(pts, {
         color: '#7cc7f2',
         weight: 2,
@@ -512,6 +518,7 @@
     });
 
     (layout.streams || []).forEach((pts) => {
+      if (!isValidRing(pts, 2)) return;
       window.L.polyline(pts, {
         color: '#469fd4',
         weight: 2.5,
@@ -521,6 +528,7 @@
     });
 
     (layout.paths || []).forEach((pts) => {
+      if (!isValidRing(pts, 2)) return;
       window.L.polyline(pts, {
         color: '#d9ceb7',
         weight: 2,
@@ -530,6 +538,7 @@
     });
 
     (layout.fairways || []).forEach((pts) => {
+      if (!isValidRing(pts, 3)) return;
       window.L.polygon(pts, {
         color: '#88cf78',
         weight: 1.4,
@@ -540,6 +549,7 @@
     });
 
     (layout.tees || []).forEach((pts) => {
+      if (!isValidRing(pts, 3)) return;
       window.L.polygon(pts, {
         color: '#a9df9e',
         weight: 1.2,
@@ -550,6 +560,7 @@
     });
 
     (layout.bunkers || []).forEach((pts) => {
+      if (!isValidRing(pts, 3)) return;
       window.L.polygon(pts, {
         color: '#c7b382',
         weight: 1.6,
@@ -560,6 +571,7 @@
     });
 
     (layout.greens || []).forEach((pts) => {
+      if (!isValidRing(pts, 3)) return;
       window.L.polygon(pts, {
         color: '#d7f3ca',
         weight: 1.4,
