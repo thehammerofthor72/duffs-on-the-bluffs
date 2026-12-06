@@ -836,13 +836,48 @@ a:hover { text-decoration-color: var(--accent); }
 }
 .milestone-links {
   display: flex; flex-wrap: wrap; gap: .45rem .9rem;
-  margin-block-start: auto; padding-block-start: .35rem;
+  padding-block-start: .55rem;
 }
 .milestone-links a {
   color: var(--pine); font-size: .8rem; font-weight: 800;
   text-decoration: none;
 }
 .milestone-links a:hover { color: var(--accent); text-decoration: underline; }
+.milestone-field {
+  margin-block-start: auto;
+  padding-block-start: .7rem;
+  border-block-start: 1px dashed var(--line-2);
+}
+.milestone-field-row {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+}
+.milestone-field-label {
+  color: var(--muted); font-size: .64rem; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.milestone-field-pill {
+  display: inline-flex; align-items: center;
+  padding: .18rem .62rem; border-radius: 999px;
+  background: var(--paper-2); border: 1px solid var(--line-2);
+  color: var(--pine); font-size: .76rem; font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.milestone-field-pill.is-record {
+  background: var(--pine); border-color: var(--pine); color: var(--gold);
+}
+.milestone-field-pill.is-live {
+  background: rgb(242 211 147 / .26); border-color: var(--gold-2); color: var(--pine);
+}
+.milestone-bar {
+  height: .34rem; margin-block-start: .5rem;
+  border-radius: 999px; overflow: hidden;
+  background: var(--paper-2);
+}
+.milestone-bar span {
+  display: block; height: 100%; width: var(--pct, 0%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pine), var(--accent));
+}
 
 /* ---------- Attendees / 2027 Field ---------- */
 .cta-pill {
@@ -2080,6 +2115,11 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
     border-top-color: var(--gold);
     background: linear-gradient(180deg, rgb(242 211 147 / .14), var(--panel) 55%);
   }
+  .milestone-field-pill { background: #1b342a; border-color: var(--line-2); color: var(--white); }
+  .milestone-field-pill.is-record { background: var(--gold); border-color: var(--gold); color: var(--pine-2); }
+  .milestone-field-pill.is-live { background: rgb(242 211 147 / .18); border-color: rgb(230 189 106 / .52); color: var(--gold); }
+  .milestone-bar { background: #10211a; }
+  .milestone-bar span { background: linear-gradient(90deg, #4b8a6b, var(--gold)); }
   .honor-lord .honor-label,
   .honor-booby strong { color: var(--gold); }
   .honor-sub {

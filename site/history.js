@@ -844,6 +844,68 @@
     });
   }
 
+  function hydrateEvolutionCounts() {
+    const counts = { 2022: 6, 2023: 12 };
+    data.events.forEach((ev) => {
+      if (Array.isArray(ev.players)) counts[ev.year] = ev.players.length;
+    });
+
+    const maxCount = Math.max(...Object.values(counts), 1);
+
+    Object.entries(counts).forEach(([year, count]) => {
+      const pill = document.querySelector(`[data-field-count="${year}"]`);
+      if (pill) pill.textContent = `${count} ${count === 1 ? 'Duff' : 'Duffs'}`;
+      const bar = document.querySelector(`[data-milestone-year="${year}"] .milestone-bar span`);
+      if (bar) bar.style.setProperty('--pct', `${Math.round((count / maxCount) * 100)}%`);
+    });
+
+    // Live 2027 confirmed count from the Public Roster CSV (gracefully keeps "RSVP Open" offline / on file://)
+    const pill2027 = document.querySelector('[data-field-count="2027"]');
+    if (!pill2027 || window.location.protocol === 'file:') return;
+
+    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXcYZODAzOATS36jlPWGQGB6TVGTPRQTlWqbLIBe9VNq-qEX_K4JY-dv0LUft3fRfrY2uaRSVDinNN/pub?gid=1446350301&single=true&output=csv';
+    fetch(CSV_URL)
+      .then((res) => (res.ok ? res.text() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((text) => {
+        const parseRow = (line) => {
+          const cols = [];
+          let field = '';
+          let inQ = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (inQ) {
+              if (ch === '"' && line[i + 1] === '"') { field += '"'; i++; }
+              else if (ch === '"') inQ = false;
+              else field += ch;
+            } else if (ch === '"') {
+              inQ = true;
+            } else if (ch === ',') {
+              cols.push(field.trim());
+              field = '';
+            } else {
+              field += ch;
+            }
+          }
+          cols.push(field.trim());
+          return cols;
+        };
+        const lines = text.split(/\r?\n/).slice(1).filter((l) => l.trim());
+        const latest = new Map();
+        lines.forEach((line) => {
+          const cols = parseRow(line);
+          const name = cols[0] || '';
+          const attending = cols[1] || '';
+          const key = name.toLowerCase().replace(/\s+/g, ' ');
+          if (key) latest.set(key, /^yes\b/i.test(attending));
+        });
+        const confirmed = Array.from(latest.values()).filter(Boolean).length;
+        if (confirmed > 0) {
+          pill2027.textContent = `${confirmed} Confirmed`;
+        }
+      })
+      .catch(() => {});
+  }
+
   function renderAll() {
     renderRollOfHonor(activeYear, (y) => {
       activeYear = y;
@@ -852,6 +914,7 @@
     renderScoreboard();
   }
 
+  hydrateEvolutionCounts();
   renderAll();
   renderRecordsAndCareer();
   renderPhotoArchive();
