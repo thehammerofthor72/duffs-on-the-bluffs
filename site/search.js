@@ -86,14 +86,18 @@
     },
     {
       id: 'lodging',
-      title: 'Overnight Lodging & Carpools',
+      title: 'Overnight Lodging Options & Carpools',
       category: 'Logistics',
-      pageLabel: 'Charter',
+      pageLabel: 'The Charter',
       href: './index.html#lodging',
       featured: true,
-      summary: 'Overnight lodging and carpools to/from Red Wing are currently TBD and will be posted once headcount is finalized.',
-      keywords: 'lodging hotel cabin airbnb vrbo stay sleep room bed overnight carpool transportation drive ride getting there red wing where staying',
-      actions: []
+      summary: 'Pending overnight headcount: River Pools Cabin (up to 16), Birchwood Acres on Lake Pepin (up to 20), or Country Inn & Suites Red Wing (20+ room block).',
+      keywords: 'lodging hotel cabin airbnb vrbo stay sleep room bed overnight carpool transportation drive ride river pools maiden rock indoor pool birchwood acres lake pepin stockholm country inn suites red wing room block where staying',
+      actions: [
+        { label: 'River Pools', href: 'https://rushriverresorts.com/riverpoolscabin/', external: true },
+        { label: 'Birchwood Acres', href: 'https://birchwoodacresonlakepepin.com/', external: true },
+        { label: 'Country Inn', href: 'https://www.choicehotels.com/minnesota/red-wing/country-inn-suites-hotels/mn274', external: true }
+      ]
     },
     {
       id: 'payments',

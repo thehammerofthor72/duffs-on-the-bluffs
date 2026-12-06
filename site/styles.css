@@ -638,9 +638,73 @@ a:hover { text-decoration-color: var(--accent); }
 }
 .swag-footnote { font-size: .85rem; }
 
-#lodging .panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: 1.1rem; }
-#lodging .panel h3 { font-size: 1.2rem; }
-#lodging .panel p { margin: 0; flex: 0 0 auto; padding: .2rem .7rem; border-radius: 999px; background: var(--paper-2); color: var(--muted); font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.lodging-grid {
+  display: grid; gap: 1.15rem;
+}
+.lodging-card {
+  display: flex; flex-direction: column;
+  padding: 0; overflow: hidden;
+}
+.lodging-photo {
+  position: relative; aspect-ratio: 3 / 2; overflow: hidden;
+  background: var(--pine-2);
+  border-block-end: 1px solid var(--line);
+}
+.lodging-photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .3s ease;
+}
+.lodging-card:hover .lodging-photo img { transform: scale(1.03); }
+.lodging-cap-badge {
+  position: absolute; inset: .7rem auto auto .7rem;
+  padding: .22rem .65rem; border-radius: 999px;
+  background: rgb(13 43 33 / .88); color: var(--gold);
+  border: 1px solid rgb(242 211 147 / .38);
+  font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.lodging-body {
+  flex: 1; display: flex; flex-direction: column; gap: .6rem;
+  padding: 1.15rem 1.2rem 1.25rem;
+}
+.lodging-meta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .5rem;
+}
+.lodging-meta .eyebrow { font-size: .66rem; letter-spacing: .1em; }
+.lodging-history-tag {
+  padding: .14rem .5rem; border-radius: 999px;
+  background: rgb(18 56 43 / .08); border: 1px solid rgb(18 56 43 / .2);
+  color: var(--pine); font-size: .64rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.lodging-history-tag.is-new {
+  background: #fdf3dc; border-color: var(--gold-2); color: #78551a;
+}
+.lodging-body h3 { font-size: 1.32rem; line-height: 1.15; }
+.lodging-desc { color: var(--muted); font-size: .88rem; line-height: 1.48; }
+.lodging-amenities {
+  display: flex; flex-wrap: wrap; gap: .36rem;
+  margin: .15rem 0 0; padding: 0; list-style: none;
+}
+.lodging-amenities li {
+  padding: .22rem .58rem; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--paper);
+  color: var(--ink); font-size: .74rem; font-weight: 650; line-height: 1.25;
+}
+.lodging-links { margin-block-start: auto; padding-block-start: .55rem; }
+
+.carpool-panel {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem 1.25rem;
+  margin-block-start: 1.15rem; padding-block: 1.1rem;
+}
+.carpool-panel h3 { font-size: 1.2rem; }
+.carpool-note { margin-block-start: .22rem; color: var(--muted); font-size: .88rem; }
+.carpool-tbd {
+  flex: 0 0 auto; padding: .24rem .75rem; border-radius: 999px;
+  background: var(--paper-2); color: var(--muted);
+  font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
 
 /* ---------- Footer ---------- */
 .site-footer { padding-block: 1.1rem; background: var(--pine-2); color: rgb(255 253 248 / .8); font-size: .85rem; }
@@ -1485,7 +1549,7 @@ a:hover { text-decoration-color: var(--accent); }
   .subpage-hero-inner { flex-direction: row; align-items: center; gap: 2.25rem; }
   .subpage-logo { width: 14.3rem; }
   .founders-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-  .milestones-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+  .milestones-grid, .lodging-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
 }
 
 /* ---------- Larger screens ---------- */
@@ -2192,6 +2256,7 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
     color: var(--gold);
   }
   .alum-tag,
+  .lodging-history-tag,
   .pay-item-paid,
   .pay-status-current {
     background: rgb(143 212 176 / .14);
@@ -2199,6 +2264,7 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
     color: #a6e3c2;
   }
   .exhib-unsanctioned,
+  .lodging-history-tag.is-new,
   .pay-prelim-badge,
   .pay-status-due,
   .pay-item-due {
@@ -2206,6 +2272,7 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
     border-color: rgb(230 189 106 / .5);
     color: var(--gold);
   }
+  .lodging-amenities li { background: #13261f; border-color: var(--line-2); color: var(--ink); }
   .pay-lock-overlay {
     background: rgb(22 44 35 / .82);
     border-color: rgb(230 189 106 / .42);
