@@ -1,0 +1,815 @@
+(() => {
+  'use strict';
+
+  const QUICK_CHIPS = [
+    { label: 'Course Directions', query: 'directions' },
+    { label: 'Lodging', query: 'lodging' },
+    { label: 'Fees & Pay', query: 'pay' },
+    { label: 'Schedule', query: 'schedule' },
+    { label: 'Tee Times', query: 'tee times' },
+    { label: 'Packing List', query: 'packing' },
+    { label: 'Squabbit', query: 'squabbit' },
+    { label: 'Past Winners', query: 'lord of the duffs' },
+    { label: 'Photos', query: 'photos' }
+  ];
+
+  // Curated site-wide index covering every page, course, fee, meal, trophy, album, and FAQ.
+  const STATIC_ITEMS = [
+    {
+      id: 'mississippi-national',
+      title: 'Mississippi National Golf Links (Main Event)',
+      category: 'Course',
+      pageLabel: 'Charter',
+      href: './index.html#main-event',
+      featured: true,
+      summary: 'Monday, May 24, 2027 · Red Wing, MN · $70 greens fees (both 18-hole courses w/ cart) + $10 entry fee.',
+      keywords: 'course location address map directions red wing golf links lowlands highlands main event monday 36 holes cost price fee greens cart where play',
+      actions: [
+        { label: 'Directions', href: 'https://www.google.com/maps/search/?api=1&query=Mississippi%20National%20Golf%20Links%2C%20Red%20Wing%20MN', external: true },
+        { label: 'Website', href: 'https://www.golfredwing.com/', external: true },
+        { label: 'Scorecards', href: 'https://www.golfredwing.com/scorecards', external: true }
+      ]
+    },
+    {
+      id: 'red-wing-gc',
+      title: 'Red Wing Golf Course (Exhibition Round)',
+      category: 'Course',
+      pageLabel: 'Charter',
+      href: './index.html#exhibition',
+      featured: true,
+      summary: 'Sunday afternoon, May 23, 2027 · $34 to ride 18 holes · Par 71, White tees, 5,848 yd, Rating 71.7, Slope 132.',
+      keywords: 'exhibition round sunday warm up course location address map directions red wing golf club cost price fee 34 cart par length rating slope scorecard where play',
+      actions: [
+        { label: 'Directions', href: 'https://www.google.com/maps/search/?api=1&query=Red%20Wing%20Golf%20Course%2C%20Red%20Wing%20MN', external: true },
+        { label: 'Website', href: 'https://www.redwinggolfcourse.com/', external: true },
+        { label: 'Scorecard', href: 'https://www.redwinggolfcourse.com/scorecard', external: true }
+      ]
+    },
+    {
+      id: 'lowlands',
+      title: 'Round 1 · The Lowlands',
+      category: 'Course',
+      pageLabel: 'Charter',
+      href: './index.html#lowlands',
+      summary: 'Monday morning starting course at Mississippi National · Par 71, White tees, 6,195 yd, Rating 70.2, Slope 130.',
+      keywords: 'lowlands round 1 morning starting course mississippi national par 71 white tees yardage length rating slope hole map video tour tee times',
+      actions: [
+        { label: 'Course Tour', href: 'https://youtu.be/19GAvJvCjAQ', external: true },
+        { label: 'Hole Map', href: 'https://course.bluegolf.com/bluegolf/course/course/mississippinatlglink/holemap.htm', external: true }
+      ]
+    },
+    {
+      id: 'highlands',
+      title: 'Round 2 · The Highlands',
+      category: 'Course',
+      pageLabel: 'Charter',
+      href: './index.html#highlands',
+      summary: 'Monday afternoon finishing course at Mississippi National · Par 71, White tees, 5,931 yd, Rating 69.1, Slope 126.',
+      keywords: 'highlands round 2 afternoon finishing course mississippi national par 71 white tees yardage length rating slope hole map video tour tee times',
+      actions: [
+        { label: 'Course Tour', href: 'https://youtu.be/-VO8SmEn73g', external: true },
+        { label: 'Hole Map', href: 'https://course.bluegolf.com/bluegolf/course/course/mississippinatlglhighland/holemap.htm', external: true }
+      ]
+    },
+    {
+      id: 'the-jewel',
+      title: 'The Jewel Golf Club (Unsanctioned Exhibition)',
+      category: 'Course',
+      pageLabel: 'Attendees',
+      href: './attendees.html#roster',
+      summary: 'Alternative unsanctioned Sunday exhibition round option in Lake City, MN tracked on the 2027 Attendees roster.',
+      keywords: 'jewel golf club unsanctioned exhibition lake city sunday alternate course location directions map who is playing',
+      actions: [
+        { label: 'Directions', href: 'https://www.google.com/maps/search/?api=1&query=The%20Jewel%20Golf%20Club%2C%20Lake%20City%20MN', external: true }
+      ]
+    },
+    {
+      id: 'lodging',
+      title: 'Overnight Lodging & Carpools',
+      category: 'Logistics',
+      pageLabel: 'Charter',
+      href: './index.html#lodging',
+      featured: true,
+      summary: 'Overnight lodging and carpools to/from Red Wing are currently TBD and will be posted once headcount is finalized.',
+      keywords: 'lodging hotel cabin airbnb vrbo stay sleep room bed overnight carpool transportation drive ride getting there red wing where staying',
+      actions: []
+    },
+    {
+      id: 'payments',
+      title: 'Payment Tracker & Pay Jeff',
+      category: 'Money',
+      pageLabel: 'Attendees',
+      href: './attendees.html#payments',
+      featured: true,
+      summary: 'Entry fee is $10 (covers SWAG). Pay Jeff Helget via PayPal or Cash App and check live Paid Up / Balance Due status.',
+      keywords: 'pay payment money fees cost venmo paypal cashapp cash app jeff helget balance due paid up owe how much entry fee 10 dollars lodging swag',
+      actions: [
+        { label: 'PayPal', href: 'https://paypal.me/jeffhelget', external: true },
+        { label: 'Cash App', href: 'https://cash.app/$JeffHelget', external: true }
+      ]
+    },
+    {
+      id: 'itinerary',
+      title: '2027 Trip Dates & Itinerary',
+      category: 'Schedule',
+      pageLabel: 'Charter',
+      href: './index.html#itinerary',
+      featured: true,
+      summary: 'May 23–24, 2027 in Red Wing, MN · Sunday Pre-Game (Exhibition + Banquet) & Monday Main Event (36 holes).',
+      keywords: 'dates when schedule itinerary calendar sunday monday may 23 24 2027 pre-game main event timeline agenda weekend add to calendar ics',
+      actions: [
+        { label: 'Add to Calendar', href: './duffs-2027.ics', download: 'duffs-on-the-bluffs-2027.ics' }
+      ]
+    },
+    {
+      id: 'tee-times',
+      title: 'Tee Times (Exhibition & Main Event)',
+      category: 'Schedule',
+      pageLabel: 'Charter',
+      href: './index.html#main-event',
+      summary: 'Tee times are TBD (booked in early spring). Once live, you can select your tee time directly in the Squabbit app.',
+      keywords: 'tee time times start morning afternoon when do we tee off groupings pairings foursomes squabbit',
+      actions: []
+    },
+    {
+      id: 'rsvp-attendees',
+      title: '2027 Confirmed Field & RSVP',
+      category: 'Attendees',
+      pageLabel: 'Attendees',
+      href: './attendees.html#roster',
+      featured: true,
+      summary: 'Live roster of confirmed Duffs, Exhibition Round counts, and Unable to Attend list synced from the 2027 form.',
+      keywords: 'who is going coming attendees roster field list register signup sign up rsvp form update attendance count confirmed',
+      actions: [
+        { label: 'Register / RSVP', href: 'https://docs.google.com/forms/d/e/1FAIpQLSfZ6BT4_XbVbyn0-pz_eDD_W52ZpNMwak3OuBniwpQMZjgc5w/viewform', external: true }
+      ]
+    },
+    {
+      id: 'fees-breakdown',
+      title: 'Trip Costs & Fees Summary',
+      category: 'Money',
+      pageLabel: 'Charter',
+      href: './index.html#main-event',
+      summary: '$10 entry fee (SWAG) · $70 Main Event (36 holes w/ cart) · $34 Exhibition (18 holes w/ cart) · Optional $6 for sleeve of 3 balls.',
+      keywords: 'cost price budget how much money total fee greens fee entry fee 10 70 34 6 dollars cart balls',
+      actions: [
+        { label: 'Payment Tracker', href: './attendees.html#payments' }
+      ]
+    },
+    {
+      id: 'weather',
+      title: 'Red Wing Weather Forecast',
+      category: 'Logistics',
+      pageLabel: 'Charter',
+      href: './index.html#exhibition',
+      summary: 'Typical late May in Red Wing: ~71° / 50°F. Live Open-Meteo forecast automatically unlocks on May 8–9, 2027.',
+      keywords: 'weather forecast rain temperature temp hot cold wind sun may red wing open meteo nws',
+      actions: []
+    },
+    {
+      id: 'banquet',
+      title: 'The Duffs Banquet & Sunday Evening',
+      category: 'Food & Fun',
+      pageLabel: 'Charter',
+      href: './index.html#banquet',
+      summary: 'Sunday evening after the Exhibition Round — potluck or restaurant depending on lodging, plus games, pool/hot tub, and tomfoolery.',
+      keywords: 'banquet dinner sunday night food eat potluck restaurant festivities drinks beer video games swimming pool hot tub hooliganry tomfoolery',
+      actions: []
+    },
+    {
+      id: 'breakfast',
+      title: 'Monday Breakfast Options',
+      category: 'Food & Fun',
+      pageLabel: 'Charter',
+      href: './index.html#breakfast',
+      summary: 'Pack food for the cabin, Caribou Coffee (opens 6 AM), or Bev’s Cafe (opens 5 AM, classic greasy spoon).',
+      keywords: 'breakfast morning coffee food eat caribou coffee bevs bev cafe greasy spoon 5 am 6 am cabin',
+      actions: [
+        { label: "Bev's Cafe Map", href: 'https://www.google.com/maps/search/?api=1&query=Bev%27s%20Cafe%2C%20Red%20Wing%20MN', external: true },
+        { label: 'Caribou Map', href: 'https://www.google.com/maps/search/?api=1&query=Caribou%20Coffee%2C%20Red%20Wing%20MN', external: true }
+      ]
+    },
+    {
+      id: 'lunch-dinner',
+      title: 'Clubhouse Lunch & Monday Dinner',
+      category: 'Food & Fun',
+      pageLabel: 'Charter',
+      href: './index.html#lunch',
+      summary: 'Quick clubhouse lunch special between Round 1 & Round 2 at Mississippi National; optional beers/dinner on the way home.',
+      keywords: 'lunch clubhouse food eat between rounds break special monday night dinner beer optional drive home',
+      actions: []
+    },
+    {
+      id: 'packing',
+      title: 'Essentials to Pack (Interactive Checklist)',
+      category: 'Checklist',
+      pageLabel: 'Charter',
+      href: './index.html#packing',
+      summary: 'Clubs, balls, tees, glove, shoes, eclectic apparel, rain gear, hat/sunscreen, swimsuit, water, snacks, beers/seltzers, cigars.',
+      keywords: 'pack packing list bring checklist clubs balls tees shoes clothes apparel rain gear hat sunglasses sunscreen swimsuit pool hot tub water snacks edibles beer seltzer cigars',
+      actions: []
+    },
+    {
+      id: 'swag',
+      title: 'SWAG (Stuff We All Get)',
+      category: 'Charter',
+      pageLabel: 'Charter',
+      href: './index.html#swag',
+      summary: 'Included w/ $10 entry: 1 commemorative golf ball (+$6 for sleeve of 3), logo sticker, ~25 wooden tees, & Duffs 6 metal ball marker.',
+      keywords: 'swag merch stuff we all get commemorative golf ball sleeve 3 sticker wooden tees metal ball marker logo skunkworks optional',
+      actions: []
+    },
+    {
+      id: 'squabbit',
+      title: 'Squabbit App & Live Leaderboard',
+      category: 'Scoring',
+      pageLabel: 'Charter',
+      href: './index.html#squabbit',
+      summary: 'Live scorecards, leaderboard, and tee-time selection run through the free Squabbit app (iOS & Android).',
+      keywords: 'squabbit app live scoring leaderboard scorecard ios android iphone phone download select tee time',
+      actions: [
+        { label: 'Squabbit Site', href: 'https://squabbitgolf.com/', external: true }
+      ]
+    },
+    {
+      id: 'scoring-rules',
+      title: 'Scoring Rules & Official Motto',
+      category: 'Scoring',
+      pageLabel: 'Charter',
+      href: './index.html#scoring',
+      summary: 'Stroke play — track every stroke, no matter how high! No shame in a high score, only GLORY. SWING BELOW THE BALLS!',
+      keywords: 'rules scoring stroke play format mulligans handicap how does it work motto swing below the balls glory',
+      actions: []
+    },
+    {
+      id: 'stakes-trophies',
+      title: 'Lord of the Duffs Trophy, Booby Prizes & Duffle Pig',
+      category: 'Trophies',
+      pageLabel: 'Charter',
+      href: './index.html#stakes',
+      summary: 'Highest 36-hole score wins the traveling trophy & Kurt Bonham’s booby prize. First to find a past Duffs ball wins The Duffle Pig.',
+      keywords: 'lord of the duffs trophy prize stakes booby prize kurt bonham czar duffle pig lost ball commemorative taco bell hinged club highest score loser winner',
+      actions: []
+    },
+    {
+      id: 'roll-of-honor',
+      title: 'Past Lords of the Duffs & Booby Prizes (2023–2026)',
+      category: 'History',
+      pageLabel: 'History',
+      href: './history.html#champions',
+      summary: '2026: Nathan Guimont (307, Taco Bell cover & hinged club) · 2025: Josh O’Connor (309, 90 Nitro balls) · 2024: Luke Dlouhy (267, ball washer) · 2023: Josh O’Connor (ball retriever).',
+      keywords: 'past winners champions roll of honor lords of the duffs 2026 2025 2024 2023 nathan guimont josh oconnor luke dlouhy booby prizes taco bell hinged club nitro balls portable ball washer collapsible ball retriever',
+      actions: []
+    },
+    {
+      id: 'scorebooks',
+      title: 'Year-by-Year Scorebooks & Hole-by-Hole Cards',
+      category: 'History',
+      pageLabel: 'History',
+      href: './history.html#scoreboards',
+      summary: 'Expandable 36-hole Squabbit scorecards for 2026, 2025, and 2024 (plus pre-Squabbit notes for 2023 & 2022).',
+      keywords: 'leaderboard scorebook scorecards scores results history 2026 2025 2024 2023 2022 pre-squabbit hole by hole putts',
+      actions: []
+    },
+    {
+      id: 'records',
+      title: 'All-Time Records & Career Leaderboard',
+      category: 'History',
+      pageLabel: 'History',
+      href: './history.html#records',
+      summary: 'Hall of Glory & Infamy — lowest/highest rounds, single-hole blowups, birdies, and multi-year career standings.',
+      keywords: 'records all time best worst lowest highest score birdie eagle blowup career leaderboard stats standings',
+      actions: []
+    },
+    {
+      id: 'photos',
+      title: 'Photo Archive & Full Google Photos Albums',
+      category: 'Photos',
+      pageLabel: 'History',
+      href: './history.html#photos',
+      summary: 'Selected highlight gallery (including Timberwolves Game 7 at Kelly’s) and shared Google Photos albums for 2023–2026.',
+      keywords: 'photos pictures pics gallery albums google photos upload memories timberwolves nuggets game 7 kellys bar cabin trophy highlights',
+      actions: [
+        { label: '2026 Album', href: 'https://photos.app.goo.gl/CycRHceCBTLnv2Uh9', external: true },
+        { label: '2025 Album', href: 'https://photos.app.goo.gl/cgMkdLTLKmCVAgjj7', external: true },
+        { label: '2024 Album', href: 'https://photos.app.goo.gl/vRLLmWnazUrNFFx59', external: true },
+        { label: '2023 Album', href: 'https://photos.app.goo.gl/rMxcTCGfTciP74gm9', external: true }
+      ]
+    },
+    {
+      id: 'origin-story',
+      title: 'Origin Story (May 23, 2022)',
+      category: 'Founders',
+      pageLabel: 'Founders',
+      href: './founders.html#origin',
+      summary: 'Six original Duffs gathered at Red Wing Brewery for riverwater IPAs & flavorless cheese logs before staying at Country Inn & Suites.',
+      keywords: 'origin story history how it began 2022 inaugural first year red wing brewery riverwater ipa cheese logs country inn suites original six',
+      actions: []
+    },
+    {
+      id: 'founders-hall',
+      title: 'Hall of Founders (Class of 2022)',
+      category: 'Founders',
+      pageLabel: 'Founders',
+      href: './founders.html#founders',
+      summary: 'Jeff Helget (Chairman), Peter Griffin, Doug Moll, Justin “Jutty” Skyberg, Peter Larson (motto creator), & Kurt Bonham (Czar of Booby Prizes).',
+      keywords: 'founding members founders portraits hall of founders jeff helget chairman peter griffin doug moll justin jutty skyberg peter larson swing below the balls kurt bonham czar booby prizes',
+      actions: []
+    }
+  ];
+
+  const FOUNDER_PROFILES = {
+    'jeff helget': 'Founder & Chairman of the Committee of Duffs',
+    'peter griffin': 'Founding Member',
+    'doug moll': 'Founding Member',
+    'justin skyberg': 'Founding Member ("Jutty")',
+    'peter larson': 'Founding Member · Coined "SWING BELOW THE BALLS!"',
+    'kurt bonham': 'Founding Member · Czar of Booby Prizes'
+  };
+
+  const LORD_YEARS = {
+    'nathan guimont': [2026],
+    "josh o'connor": [2023, 2025],
+    'luke dlouhy': [2024]
+  };
+
+  let playerItems = [];
+  let playersLoaded = false;
+  let playersLoading = false;
+
+  function normalize(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[\u2018\u2019]/g, "'")
+      .toLowerCase()
+      .replace(/[^a-z0-9'\s$]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[ch]));
+  }
+
+  function buildPlayerItems() {
+    if (playersLoaded) return;
+    const data = window.DUFFS_HISTORY;
+    if (!data || !Array.isArray(data.events)) return;
+
+    const byName = new Map();
+    data.events.forEach((ev) => {
+      (ev.players || []).forEach((p) => {
+        const key = normalize(p.name);
+        if (!key) return;
+        if (!byName.has(key)) {
+          byName.set(key, { name: p.name, appearances: [] });
+        }
+        byName.get(key).appearances.push({
+          year: ev.year,
+          gross: p.gross,
+          complete: Boolean(p.complete),
+          holes: p.holesPlayed
+        });
+      });
+    });
+
+    // Ensure any founder not in Squabbit (if ever applicable) is still represented
+    playerItems = Array.from(byName.entries()).map(([key, info]) => {
+      const sorted = info.appearances.sort((a, b) => b.year - a.year);
+      const scoresStr = sorted
+        .map((a) => `${a.year}: ${a.gross}${a.complete ? '' : ` (${a.holes}h)`}`)
+        .join(' · ');
+      const lordYrs = LORD_YEARS[key] || [];
+      const founderRole = FOUNDER_PROFILES[key] || '';
+      const badges = [];
+      if (founderRole) badges.push(founderRole);
+      if (lordYrs.length) {
+        badges.push(lordYrs.length > 1 ? `Lord of the Duffs (${lordYrs.join(', ')})` : `Lord of the Duffs (${lordYrs[0]})`);
+      }
+      const prefix = badges.length ? `${badges.join(' · ')} — ` : '';
+      const isJutty = key === 'justin skyberg';
+      return {
+        id: `player-${key.replace(/\s+/g, '-')}`,
+        title: isJutty ? 'Justin “Jutty” Skyberg' : info.name,
+        category: founderRole ? 'Founder & Player' : 'Player',
+        pageLabel: 'History',
+        href: './history.html#career',
+        summary: `${prefix}Squabbit scores: ${scoresStr}.`,
+        keywords: `${info.name} ${isJutty ? 'jutty ' : ''}${founderRole} ${lordYrs.length ? 'lord of the duffs winner champion ' : ''}player golfer alum history score career ${sorted.map((a) => a.year).join(' ')}`,
+        actions: founderRole
+          ? [{ label: 'Founder Bio', href: './founders.html#founders' }]
+          : []
+      };
+    });
+
+    playersLoaded = true;
+  }
+
+  function ensureHistoryData(onReady) {
+    if (window.DUFFS_HISTORY) {
+      buildPlayerItems();
+      if (onReady) onReady();
+      return;
+    }
+    if (playersLoading) return;
+    playersLoading = true;
+    const script = document.createElement('script');
+    script.src = './data/history-data.js';
+    script.async = true;
+    script.onload = () => {
+      buildPlayerItems();
+      if (onReady) onReady();
+    };
+    script.onerror = () => {
+      playersLoading = false;
+    };
+    document.head.appendChild(script);
+  }
+
+  function scoreItem(item, queryNorm, tokens) {
+    const titleNorm = normalize(item.title);
+    const summaryNorm = normalize(item.summary);
+    const keywordsNorm = normalize(item.keywords);
+    const categoryNorm = normalize(item.category);
+    const haystack = `${titleNorm} ${categoryNorm} ${keywordsNorm} ${summaryNorm}`;
+
+    let score = 0;
+
+    // Exact phrase match bonus
+    if (titleNorm.includes(queryNorm)) score += 60;
+    else if (keywordsNorm.includes(queryNorm)) score += 32;
+    else if (summaryNorm.includes(queryNorm)) score += 24;
+
+    let matchedTokens = 0;
+    for (const tok of tokens) {
+      let tokScore = 0;
+      const wordBoundary = new RegExp(`(?:^|\\s)${tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+      if (wordBoundary.test(titleNorm)) tokScore = 30;
+      else if (titleNorm.includes(tok)) tokScore = 20;
+      else if (wordBoundary.test(categoryNorm)) tokScore = 18;
+      else if (wordBoundary.test(keywordsNorm)) tokScore = 16;
+      else if (keywordsNorm.includes(tok)) tokScore = 11;
+      else if (wordBoundary.test(summaryNorm)) tokScore = 10;
+      else if (summaryNorm.includes(tok)) tokScore = 7;
+
+      if (tokScore > 0) {
+        matchedTokens++;
+        score += tokScore;
+      } else if (tok.length >= 4 && haystack.includes(tok.slice(0, -1))) {
+        // Lightweight plural / trailing-letter tolerance (e.g. "courses" -> "course")
+        matchedTokens += 0.7;
+        score += 6;
+      }
+    }
+
+    if (matchedTokens === 0) return 0;
+
+    // Require high token coverage for multi-word queries, ignoring common stop words
+    const meaningful = tokens.filter((t) => t.length >= 2 && !/^(the|and|for|are|what|where|when|how|who|does|our|can|get|from|with|about|into|this|that|there|is|in|to|of|on|at|do|we|a|i)$/.test(t));
+    if (meaningful.length > 0) {
+      let meaningfulHits = 0;
+      for (const m of meaningful) {
+        if (haystack.includes(m) || (m.length >= 4 && haystack.includes(m.slice(0, -1)))) {
+          meaningfulHits++;
+        }
+      }
+      if (meaningfulHits === 0) return 0;
+      if (meaningfulHits === meaningful.length) score += 25;
+      else score *= meaningfulHits / meaningful.length;
+    }
+
+    return score;
+  }
+
+  function searchItems(rawQuery) {
+    const queryNorm = normalize(rawQuery);
+    if (!queryNorm) {
+      return STATIC_ITEMS.filter((item) => item.featured);
+    }
+
+    const tokens = queryNorm.split(' ').filter(Boolean);
+    const allItems = [...STATIC_ITEMS, ...playerItems];
+
+    return allItems
+      .map((item) => ({ item, score: scoreItem(item, queryNorm, tokens) }))
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 12)
+      .map((entry) => entry.item);
+  }
+
+  function getCurrentPageFile() {
+    const path = window.location.pathname || '';
+    const last = path.split('/').pop();
+    return last && last.endsWith('.html') ? last.toLowerCase() : 'index.html';
+  }
+
+  function flashTarget(el) {
+    if (!el) return;
+    el.classList.remove('search-target-flash');
+    void el.offsetWidth;
+    el.classList.add('search-target-flash');
+    window.setTimeout(() => el.classList.remove('search-target-flash'), 1900);
+  }
+
+  function navigateToResult(href, dialog) {
+    if (!href) return;
+    if (dialog && dialog.open) dialog.close();
+
+    // Parse relative link like "./index.html#lodging"
+    const clean = href.replace(/^\.\//, '');
+    const [filePart, hashPart] = clean.split('#');
+    const targetFile = (filePart || 'index.html').toLowerCase();
+    const currentFile = getCurrentPageFile();
+
+    if (targetFile === currentFile && hashPart) {
+      const targetHash = `#${hashPart}`;
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      } else {
+        window.dispatchEvent(new Event('hashchange'));
+      }
+      // For attendees.html #payments, scroll to the roster section containing the tabs
+      const targetEl = document.getElementById(hashPart) ||
+        (hashPart === 'payments' ? document.getElementById('roster') : null);
+      if (targetEl) {
+        window.requestAnimationFrame(() => {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          flashTarget(targetEl);
+        });
+      }
+      return;
+    }
+
+    window.location.href = href;
+  }
+
+  function createSearchUI() {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'search-dialog';
+    dialog.id = 'site-search-dialog';
+    dialog.setAttribute('aria-label', 'Search Duffs on the Bluffs');
+
+    dialog.innerHTML = `
+      <div class="search-sheet">
+        <div class="search-header">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
+              <line x1="16.65" y1="16.65" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="site-search-input" class="search-input" placeholder="Search courses, lodging, fees, players…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search Duffs on the Bluffs">
+            <button type="button" id="site-search-clear" class="search-clear" aria-label="Clear search" hidden>&times;</button>
+          </div>
+          <button type="button" id="site-search-close" class="search-close-btn">Done</button>
+        </div>
+        <div class="search-body" id="site-search-body">
+          <div class="search-chips-wrap" id="site-search-chips-wrap">
+            <p class="search-section-label">Quick topics</p>
+            <div class="search-chips" id="site-search-chips"></div>
+          </div>
+          <div class="search-results-head">
+            <p class="search-section-label" id="site-search-status">Quick answers</p>
+            <span class="search-kbd-hint" aria-hidden="true">↑↓ navigate · Enter open · Esc close</span>
+          </div>
+          <div class="search-results" id="site-search-results" role="listbox" aria-label="Search results"></div>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(dialog);
+
+    // Floating thumb-reachable search button for mobile / PWA once top nav scrolls away
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'search-fab';
+    fab.setAttribute('aria-label', 'Search Duffs on the Bluffs');
+    fab.innerHTML = `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.3"/>
+        <line x1="16.65" y1="16.65" x2="21" y2="21" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>
+      <span>Search</span>
+    `;
+    document.body.appendChild(fab);
+
+    const input = dialog.querySelector('#site-search-input');
+    const clearBtn = dialog.querySelector('#site-search-clear');
+    const closeBtn = dialog.querySelector('#site-search-close');
+    const chipsWrap = dialog.querySelector('#site-search-chips-wrap');
+    const chipsEl = dialog.querySelector('#site-search-chips');
+    const statusEl = dialog.querySelector('#site-search-status');
+    const resultsEl = dialog.querySelector('#site-search-results');
+
+    let activeIndex = -1;
+    let currentResults = [];
+
+    // Render quick chips
+    chipsEl.innerHTML = QUICK_CHIPS.map((chip) => `
+      <button type="button" class="search-chip" data-chip-query="${escapeHtml(chip.query)}">${escapeHtml(chip.label)}</button>
+    `).join('');
+
+    chipsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-chip-query]');
+      if (!btn) return;
+      input.value = btn.dataset.chipQuery;
+      renderResults();
+      const bodyEl = dialog.querySelector('#site-search-body');
+      if (bodyEl) bodyEl.scrollTop = 0;
+    });
+
+    function updateActiveHighlight() {
+      const cards = resultsEl.querySelectorAll('.search-result');
+      cards.forEach((card, idx) => {
+        const isActive = idx === activeIndex;
+        card.classList.toggle('is-selected', isActive);
+        card.setAttribute('aria-selected', String(isActive));
+        if (isActive) card.scrollIntoView({ block: 'nearest' });
+      });
+    }
+
+    function renderResults() {
+      const query = input.value.trim();
+      clearBtn.hidden = query.length === 0;
+      chipsWrap.hidden = query.length > 0;
+
+      currentResults = searchItems(query);
+      activeIndex = -1;
+
+      if (!query) {
+        statusEl.textContent = 'Popular lookups';
+      } else if (currentResults.length === 0) {
+        statusEl.textContent = 'No matches';
+      } else {
+        statusEl.textContent = `${currentResults.length} ${currentResults.length === 1 ? 'result' : 'results'}`;
+      }
+
+      if (currentResults.length === 0) {
+        resultsEl.innerHTML = `
+          <div class="search-empty">
+            <p>No exact match for <strong>“${escapeHtml(query)}”</strong>.</p>
+            <p>Try searching for a course (Mississippi National, Red Wing), lodging, fees, packing list, Squabbit, photos, or a Duff’s name.</p>
+          </div>
+        `;
+        return;
+      }
+
+      resultsEl.innerHTML = currentResults.map((item, idx) => {
+        const actionsHtml = (item.actions && item.actions.length)
+          ? `<div class="search-result-actions">${item.actions.map((act) => {
+              const attrs = act.external
+                ? 'target="_blank" rel="noopener"'
+                : (act.download ? `download="${escapeHtml(act.download)}"` : '');
+              const arrow = act.external ? ' ↗' : '';
+              return `<a class="search-action-pill" href="${escapeHtml(act.href)}" ${attrs}>${escapeHtml(act.label)}${arrow}</a>`;
+            }).join('')}</div>`
+          : '';
+
+        return `
+          <div class="search-result" role="option" aria-selected="false" data-result-idx="${idx}">
+            <a class="search-result-main" href="${escapeHtml(item.href)}">
+              <div class="search-result-top">
+                <span class="search-result-title">${escapeHtml(item.title)}</span>
+                <span class="search-result-badge">${escapeHtml(item.category)}</span>
+              </div>
+              <p class="search-result-summary">${escapeHtml(item.summary)}</p>
+            </a>
+            ${actionsHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    resultsEl.addEventListener('click', (e) => {
+      // Allow direct external / download action pills to open normally
+      const actionPill = e.target.closest('.search-action-pill');
+      if (actionPill) {
+        if (!actionPill.target && !actionPill.hasAttribute('download')) {
+          e.preventDefault();
+          navigateToResult(actionPill.getAttribute('href'), dialog);
+        } else {
+          dialog.close();
+        }
+        return;
+      }
+
+      const mainLink = e.target.closest('.search-result-main');
+      if (mainLink) {
+        e.preventDefault();
+        navigateToResult(mainLink.getAttribute('href'), dialog);
+      }
+    });
+
+    function openSearch(initialQuery) {
+      if (typeof initialQuery === 'string') {
+        input.value = initialQuery;
+      }
+      renderResults();
+      ensureHistoryData(() => {
+        if (dialog.open && input.value.trim()) renderResults();
+      });
+      if (!dialog.open && typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      }
+      document.body.classList.add('search-open');
+      // Focus synchronously inside user gesture for iOS Safari / PWA keyboard
+      input.focus({ preventScroll: true });
+      if (input.value) input.select();
+    }
+
+    function closeSearch() {
+      if (dialog.open) dialog.close();
+    }
+
+    dialog.addEventListener('close', () => {
+      document.body.classList.remove('search-open');
+    });
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) closeSearch();
+    });
+
+    closeBtn.addEventListener('click', closeSearch);
+
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      renderResults();
+      input.focus();
+    });
+
+    input.addEventListener('input', renderResults);
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!currentResults.length) return;
+        activeIndex = (activeIndex + 1) % currentResults.length;
+        updateActiveHighlight();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!currentResults.length) return;
+        activeIndex = activeIndex <= 0 ? currentResults.length - 1 : activeIndex - 1;
+        updateActiveHighlight();
+      } else if (e.key === 'Enter') {
+        if (!currentResults.length) return;
+        const chosen = currentResults[activeIndex >= 0 ? activeIndex : 0];
+        if (chosen) {
+          e.preventDefault();
+          navigateToResult(chosen.href, dialog);
+        }
+      }
+    });
+
+    // Wire all nav search buttons + floating mobile button
+    document.querySelectorAll('[data-search-open]').forEach((btn) => {
+      btn.addEventListener('click', () => openSearch());
+    });
+    fab.addEventListener('click', () => openSearch());
+
+    // Keyboard shortcuts: Cmd/Ctrl + K or "/" outside inputs
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      const isEditable = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (dialog.open) closeSearch();
+        else openSearch();
+      } else if (e.key === '/' && !isEditable && !dialog.open && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        openSearch();
+      }
+    });
+
+    // Show floating search FAB on mobile only when the top .site-nav has scrolled out of view
+    const siteNav = document.querySelector('.site-nav');
+    if (siteNav && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        // Show FAB when nav is scrolled past above the viewport
+        const scrolledPast = !entry.isIntersecting && entry.boundingClientRect.bottom < 0;
+        fab.classList.toggle('is-visible', scrolledPast);
+      }, { threshold: 0 });
+      obs.observe(siteNav);
+    }
+
+    // Build player index immediately if history-data.js is already loaded on this page
+    if (window.DUFFS_HISTORY) {
+      buildPlayerItems();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', createSearchUI);
+  } else {
+    createSearchUI();
+  }
+})();
