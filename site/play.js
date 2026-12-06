@@ -4,10 +4,15 @@
   const GPS_DATA = window.DUFFS_GPS;
   if (!GPS_DATA || !GPS_DATA.courses) return;
 
+  const SYNC = window.DUFFS_SYNC || null;
   const STORAGE_KEY = 'duffs-play-phase1-v1';
   const COURSES = GPS_DATA.courses;
 
   const DEFAULT_PLAYERS = ['Jeff Helget', 'Peter Griffin', 'Doug Moll', 'Kurt Bonham'];
+  let roster2027 = [];
+  let pendingTeeSlot = null; // { round, gIdx, sIdx }
+  let didSeedTees = false;
+  let lastSyncStatus = { state: 'local', label: 'Local Preview', pending: 0, isLive: false, isConnected: false, eventId: '' };
 
   const DEFAULT_TEE_TIMES = {
     exhibition: [
@@ -45,6 +50,7 @@
       boardScope: 'main',
       liveSort: 'lord',
       teeRound: 'exhibition',
+      wireSound: true,
       players: [...DEFAULT_PLAYERS],
       // scores[course][playerName][holeIndex 0..17] = { strokes, putts, lost }
       scores: { redwing: {}, lowlands: {}, highlands: {} },
@@ -53,7 +59,7 @@
           id: 'welcome-wire',
           kind: 'info',
           icon: '⛳',
-          text: 'Phase 1 Demo active — save any hole with a Birdie, Eagle, 8+, or 2+ Lost Balls to trigger live Bluffs Wire alerts!',
+          text: 'Live Scoring ready — save any hole with a Birdie, Eagle, 8+, or 2+ Lost Balls to trigger Bluffs Wire alerts!',
           time: 'Ready'
         }
       ],
@@ -179,6 +185,32 @@
     }, 4400);
   }
 
+  function playAlertChime(kind) {
+    if (!state.wireSound) return;
+    try {
+      if (navigator.vibrate) navigator.vibrate(kind === 'glory' ? [40, 40, 60] : 35);
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const notes = kind === 'good' ? [587.33, 880] : kind === 'glory' ? [523.25, 659.25, 783.99] : [440, 392];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const start = ctx.currentTime + idx * 0.09;
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.06, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.24);
+      });
+      setTimeout(() => ctx.close().catch(() => {}), 700);
+    } catch (_) {}
+  }
+
   function pushWireEvent(icon, text, kind, showBanner = true) {
     const now = new Date();
     const timeStr = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -193,6 +225,9 @@
     saveState();
     renderWire();
     if (showBanner) showToast(icon, text, kind);
+    if (SYNC && SYNC.isLive()) {
+      SYNC.pushWire({ icon, text, kind, time: timeStr });
+    }
   }
 
   function evaluateHoleHighlights(courseId, courseShort, holeNum, par, playerName, entry) {
@@ -950,8 +985,8 @@
     state.players.forEach((p) => {
       const existing = getPlayerHole(state.course, p, hole.number);
       holeDraft[p] = existing
-        ? { strokes: existing.strokes, putts: existing.putts || 0, lost: existing.lost || 0, saved: true }
-        : { strokes: null, putts: 2, lost: 0, saved: false };
+        ? { strokes: existing.strokes, putts: existing.putts || 0, lost: existing.lost || 0, saved: true, dirty: false }
+        : { strokes: null, putts: 2, lost: 0, saved: false, dirty: false };
     });
   }
 
@@ -1105,6 +1140,7 @@
   }
 
   function saveCurrentHole(advance) {
+    if (!ensureWriteAllowed()) return;
     const course = getActiveCourse();
     const hole = getActiveHole();
     let anyChanged = false;
@@ -1116,8 +1152,13 @@
       const isNewOrChanged = !prev || prev.strokes !== d.strokes || prev.lost !== d.lost || prev.putts !== d.putts;
       const entry = { strokes: d.strokes, putts: d.putts || 0, lost: d.lost || 0 };
       setPlayerHole(state.course, p, hole.number, entry);
+      d.saved = true;
+      d.dirty = false;
       if (isNewOrChanged) {
         anyChanged = true;
+        if (SYNC && SYNC.isLive()) {
+          SYNC.writeScore(course.id, p, hole.number, entry);
+        }
         evaluateHoleHighlights(course.id, course.short, hole.number, hole.par, p, entry);
       }
     });
@@ -1153,8 +1194,29 @@
     renderAll();
   }
 
-  // ---------- Group Editor ----------
+  // ---------- Group Editor & 2027 Roster Quick-Pick ----------
+  function renderGroupRosterChips() {
+    const box = document.getElementById('group-roster-chips');
+    if (!box) return;
+    if (!roster2027.length) {
+      box.innerHTML = '';
+      return;
+    }
+    const currentSet = new Set(state.players.map((n) => n.trim().toLowerCase()));
+    const isExhib = state.course === 'redwing';
+    const sorted = [...roster2027].sort((a, b) => {
+      if (isExhib && a.exhibition !== b.exhibition) return a.exhibition ? -1 : 1;
+      return a.name.localeCompare(b.name);
+    });
+    box.innerHTML = sorted.map((p) => {
+      const sel = currentSet.has(p.name.toLowerCase());
+      const badge = isExhib && p.exhibition ? '<small>Exhib</small>' : '';
+      return `<button type="button" class="roster-chip${sel ? ' is-selected' : ''}${isExhib && p.exhibition ? ' is-exhib' : ''}" data-group-pick="${escapeHtml(p.name)}"><span>${escapeHtml(p.name)}</span>${badge}</button>`;
+    }).join('');
+  }
+
   function renderGroupEditor() {
+    renderGroupRosterChips();
     const wrap = document.getElementById('group-player-inputs');
     if (!wrap) return;
     wrap.innerHTML = state.players.map((name, idx) => `
@@ -1346,6 +1408,12 @@
   }
 
   function renderWire() {
+    const soundBtn = document.getElementById('btn-wire-sound');
+    if (soundBtn) {
+      soundBtn.textContent = state.wireSound ? 'Alerts: On' : 'Alerts: Muted';
+      soundBtn.classList.toggle('is-active', Boolean(state.wireSound));
+      soundBtn.setAttribute('aria-pressed', String(Boolean(state.wireSound)));
+    }
     const feed = document.getElementById('wire-feed');
     if (!feed) return;
     feed.innerHTML = state.wire.map((ev) => `
@@ -1359,7 +1427,7 @@
     `).join('');
   }
 
-  // ---------- Tee Times Demo Tab ----------
+  // ---------- Tee Times & 2027 Roster Picker ----------
   function renderTeeTimes() {
     document.querySelectorAll('[data-tee-round]').forEach((btn) => {
       const active = btn.dataset.teeRound === state.teeRound;
@@ -1372,7 +1440,8 @@
 
     const groups = state.teeTimes[state.teeRound] || [];
     grid.innerHTML = groups.map((g, gIdx) => {
-      const filled = g.players.filter(Boolean).length;
+      const filledPlayers = g.players.filter(Boolean);
+      const filled = filledPlayers.length;
       const slotsHtml = g.players.map((p, sIdx) => {
         if (p) {
           return `
@@ -1389,6 +1458,10 @@
         `;
       }).join('');
 
+      const scoreGroupBtn = filled > 0
+        ? `<button type="button" class="tee-score-btn" data-tee-score-group="${gIdx}">Score This Group &rarr;</button>`
+        : '';
+
       return `
         <article class="panel tee-group-card">
           <div class="tee-group-head">
@@ -1396,9 +1469,226 @@
             <span class="tee-spots-left">${filled}/4 filled</span>
           </div>
           <ul class="tee-slot-list" role="list">${slotsHtml}</ul>
+          ${scoreGroupBtn}
         </article>
       `;
     }).join('');
+  }
+
+  function openRosterPicker(gIdx, sIdx) {
+    if (!ensureWriteAllowed()) return;
+    const dialog = document.getElementById('roster-picker-dialog');
+    const grid = document.getElementById('roster-picker-grid');
+    const title = document.getElementById('roster-picker-title');
+    const eyebrow = document.getElementById('roster-picker-eyebrow');
+    const note = document.getElementById('roster-picker-note');
+    const customInput = document.getElementById('roster-custom-input');
+    const group = (state.teeTimes[state.teeRound] || [])[gIdx];
+    if (!dialog || !grid || !group) return;
+
+    pendingTeeSlot = { round: state.teeRound, gIdx, sIdx };
+    const isExhib = state.teeRound === 'exhibition';
+    const roundNames = { exhibition: 'Exhibition Round · Red Wing GC', lowlands: 'R1 · The Lowlands', highlands: 'R2 · The Highlands' };
+    if (eyebrow) eyebrow.textContent = roundNames[state.teeRound] || '2027 Confirmed Field';
+    if (title) title.textContent = `Claim ${group.time} Spot`;
+    if (customInput) customInput.value = '';
+
+    // Find names already claimed in this round
+    const takenNames = new Set();
+    (state.teeTimes[state.teeRound] || []).forEach((g) => {
+      (g.players || []).forEach((p) => { if (p) takenNames.add(p.trim().toLowerCase()); });
+    });
+
+    if (roster2027.length) {
+      if (note) {
+        note.textContent = isExhib
+          ? 'Tap a confirmed 2027 player (Exhibition signups listed first) or type a guest name:'
+          : 'Tap a confirmed 2027 player below or type a guest name:';
+      }
+      const sorted = [...roster2027].sort((a, b) => {
+        if (isExhib && a.exhibition !== b.exhibition) return a.exhibition ? -1 : 1;
+        const aTaken = takenNames.has(a.name.toLowerCase());
+        const bTaken = takenNames.has(b.name.toLowerCase());
+        if (aTaken !== bTaken) return aTaken ? 1 : -1;
+        return a.name.localeCompare(b.name);
+      });
+      grid.innerHTML = sorted.map((p) => {
+        const isTaken = takenNames.has(p.name.toLowerCase());
+        const tag = isTaken ? '<small>In group</small>' : (isExhib && p.exhibition ? '<small>Exhib</small>' : '');
+        return `<button type="button" class="roster-chip${isTaken ? ' is-taken' : ''}${isExhib && p.exhibition ? ' is-exhib' : ''}" data-pick-tee-name="${escapeHtml(p.name)}"><span>${escapeHtml(p.name)}</span>${tag}</button>`;
+      }).join('');
+    } else {
+      if (note) note.textContent = 'Enter a player name below to claim this tee-time spot:';
+      grid.innerHTML = '';
+    }
+
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+  }
+
+  function commitTeeSlotClaim(rawName) {
+    const name = String(rawName || '').trim();
+    if (!name || !pendingTeeSlot) return;
+    const { round, gIdx, sIdx } = pendingTeeSlot;
+    const group = state.teeTimes[round] && state.teeTimes[round][gIdx];
+    if (!group) return;
+
+    group.players[sIdx] = name;
+    saveState();
+    renderTeeTimes();
+    if (SYNC && SYNC.isLive()) {
+      SYNC.writeTeeSlot(round, gIdx, sIdx, name, state.teeTimes);
+    }
+    showToast('🕒', `${name} joined the ${group.time} group!`, 'good');
+    pendingTeeSlot = null;
+    document.getElementById('roster-picker-dialog')?.close();
+  }
+
+  // ---------- Live Sync Settings & Optional PIN Gate ----------
+  function updateSyncStatusUi(info) {
+    lastSyncStatus = info || lastSyncStatus;
+    const pill = document.getElementById('btn-sync-status');
+    const txt = document.getElementById('sync-status-text');
+    const resetBtn = document.getElementById('btn-reset-demo');
+    if (pill) {
+      pill.classList.remove('is-local', 'is-connected', 'is-offline');
+      pill.classList.add(`is-${lastSyncStatus.state || 'local'}`);
+    }
+    if (txt) txt.textContent = lastSyncStatus.label || 'Local Preview';
+    if (resetBtn) resetBtn.textContent = lastSyncStatus.isLive ? 'Reset Event' : 'Reset Demo';
+
+    const modalState = document.getElementById('sync-modal-state');
+    const modalDesc = document.getElementById('sync-modal-desc');
+    if (modalState && modalDesc) {
+      if (lastSyncStatus.isLive && lastSyncStatus.isConnected) {
+        modalState.textContent = `Live Sync Connected · Room "${lastSyncStatus.eventId}"`;
+        modalDesc.textContent = 'Scores, Bluffs Wire alerts, and Tee-Time signups are syncing in real time across all connected phones.';
+      } else if (lastSyncStatus.isLive) {
+        modalState.textContent = lastSyncStatus.pending > 0
+          ? `Offline Mode · ${lastSyncStatus.pending} update(s) queued`
+          : 'Connecting to Firebase…';
+        modalDesc.textContent = 'Changes stay safely queued on your phone and will sync automatically as soon as cell service returns.';
+      } else {
+        modalState.textContent = 'Local Preview Mode';
+        modalDesc.innerHTML = 'Scores are saved on this device only. Connect a free Firebase Realtime Database below (or in <code>site/data/firebase-config.js</code>) to sync scores, tee times, and Bluffs Wire alerts across all phones.';
+      }
+    }
+  }
+
+  function openSyncDialog(focusPin = false) {
+    const dialog = document.getElementById('sync-dialog');
+    if (!dialog) return;
+    const cfg = SYNC ? SYNC.getConfig() : { eventId: 'duffs2027-test', editPin: '', firebase: {} };
+    const fb = cfg.firebase || {};
+    const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+    setVal('sync-db-url', fb.databaseURL);
+    setVal('sync-api-key', fb.apiKey);
+    setVal('sync-project-id', fb.projectId);
+    setVal('sync-event-id', cfg.eventId || 'duffs2027-test');
+    setVal('sync-edit-pin', cfg.editPin || '');
+    setVal('sync-paste-json', '');
+    setVal('sync-pin-unlock-input', '');
+
+    const pinBox = document.getElementById('sync-pin-box');
+    const needsPin = Boolean(SYNC && !SYNC.isWriteUnlocked());
+    if (pinBox) pinBox.hidden = !needsPin;
+
+    updateSyncStatusUi(lastSyncStatus);
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    if (focusPin && needsPin) {
+      document.getElementById('sync-pin-unlock-input')?.focus();
+    }
+  }
+
+  function ensureWriteAllowed() {
+    if (!SYNC || SYNC.isWriteUnlocked()) return true;
+    showToast('🔒', 'Enter the 4-digit Scorekeeper PIN to save scores or edit tee times.', 'warn');
+    openSyncDialog(true);
+    return false;
+  }
+
+  function parseFirebasePaste(raw) {
+    if (!raw || !raw.trim()) return null;
+    const out = {};
+    const keys = ['apiKey', 'authDomain', 'databaseURL', 'projectId', 'storageBucket', 'messagingSenderId', 'appId'];
+    keys.forEach((k) => {
+      const re = new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`);
+      const m = raw.match(re);
+      if (m && m[1]) out[k] = m[1].trim();
+    });
+    return Object.keys(out).length ? out : null;
+  }
+
+  function initLiveSync() {
+    if (!SYNC) return;
+
+    SYNC.on('status', (info) => {
+      updateSyncStatusUi(info);
+      if (info.isLive && info.isConnected && !didSeedTees) {
+        didSeedTees = true;
+        SYNC.seedTeeTimesIfEmpty(state.teeTimes);
+      }
+    });
+
+    SYNC.on('scores', (remoteScores) => {
+      state.scores = remoteScores;
+      const hole = getActiveHole();
+      state.players.forEach((p) => {
+        const d = holeDraft[p];
+        if (!d || !d.dirty) {
+          const existing = getPlayerHole(state.course, p, hole.number);
+          holeDraft[p] = existing
+            ? { strokes: existing.strokes, putts: existing.putts || 0, lost: existing.lost || 0, saved: true, dirty: false }
+            : { strokes: null, putts: 2, lost: 0, saved: false, dirty: false };
+        }
+      });
+      saveState();
+      renderCourseBar();
+      renderScorecardEntry();
+      renderScoreSheetTable();
+      renderLeaderboard();
+    });
+
+    SYNC.on('wire', (payload) => {
+      if (!payload) return;
+      if (payload.mode === 'snapshot') {
+        if (payload.items && payload.items.length) {
+          state.wire = payload.items;
+          saveState();
+          renderWire();
+        }
+      } else if (payload.mode === 'new' && payload.item) {
+        if (!state.wire.some((w) => w.id === payload.item.id)) {
+          state.wire.unshift(payload.item);
+          if (state.wire.length > 40) state.wire.length = 40;
+          saveState();
+          renderWire();
+        }
+        if (payload.item.clientId !== SYNC.CLIENT_ID) {
+          showToast(payload.item.icon || '⛳', payload.item.text || '', payload.item.kind || 'info');
+          playAlertChime(payload.item.kind || 'info');
+        }
+      }
+    });
+
+    SYNC.on('teeTimes', (remoteTees) => {
+      ['exhibition', 'lowlands', 'highlands'].forEach((roundId) => {
+        if (Array.isArray(remoteTees[roundId]) && remoteTees[roundId].length) {
+          state.teeTimes[roundId] = remoteTees[roundId];
+        }
+      });
+      saveState();
+      renderTeeTimes();
+    });
+
+    SYNC.start();
+
+    // Load live confirmed 2027 roster from Google Sheets (cached offline)
+    SYNC.fetch2027Roster().then((list) => {
+      if (Array.isArray(list) && list.length) {
+        roster2027 = list;
+        renderGroupRosterChips();
+      }
+    });
   }
 
   // ---------- Tab Navigation ----------
@@ -1540,8 +1830,9 @@
       const qBtn = e.target.closest('[data-quick-strokes]');
       if (qBtn) {
         const player = state.players[Number(qBtn.dataset.pidx)];
-        if (!player) return;
+        if (!player || !holeDraft[player]) return;
         holeDraft[player].strokes = Number(qBtn.dataset.quickStrokes);
+        holeDraft[player].dirty = true;
         renderScorecardEntry();
         return;
       }
@@ -1560,6 +1851,7 @@
         } else if (field === 'lost') {
           holeDraft[player].lost = Math.max(0, Math.min(10, (holeDraft[player].lost || 0) + delta));
         }
+        holeDraft[player].dirty = true;
         renderScorecardEntry();
       }
     });
@@ -1578,12 +1870,37 @@
       document.getElementById('score-hole-heading')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // Group editor
+    // Group editor + live 2027 roster quick-pick chips
     const editorEl = document.getElementById('score-group-editor');
     document.getElementById('btn-edit-group')?.addEventListener('click', () => {
       if (!editorEl) return;
       editorEl.hidden = !editorEl.hidden;
       if (!editorEl.hidden) renderGroupEditor();
+    });
+
+    document.getElementById('group-roster-chips')?.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-group-pick]');
+      if (!chip) return;
+      const currentInputs = Array.from(document.querySelectorAll('#group-player-inputs .group-name-input'))
+        .map((inp) => inp.value.trim())
+        .filter(Boolean);
+      if (currentInputs.length) state.players = currentInputs.slice(0, 4);
+
+      const pickedName = chip.dataset.groupPick;
+      const idx = state.players.findIndex((n) => n.trim().toLowerCase() === pickedName.toLowerCase());
+      if (idx >= 0) {
+        if (state.players.length > 1) {
+          state.players.splice(idx, 1);
+          renderGroupEditor();
+        }
+        return;
+      }
+      if (state.players.length >= 4) {
+        showToast('⛳', 'Group already has 4 players — tap a player to remove them first.', 'info');
+        return;
+      }
+      state.players.push(pickedName);
+      renderGroupEditor();
     });
 
     document.getElementById('group-player-inputs')?.addEventListener('click', (e) => {
@@ -1606,7 +1923,7 @@
     });
 
     document.getElementById('btn-save-group')?.addEventListener('click', () => {
-      const inputs = Array.from(document.querySelectorAll('.group-name-input'));
+      const inputs = Array.from(document.querySelectorAll('#group-player-inputs .group-name-input'));
       const names = inputs.map((inp) => inp.value.trim()).filter(Boolean);
       if (!names.length) return;
       state.players = names.slice(0, 4);
@@ -1616,29 +1933,57 @@
       renderAll();
     });
 
-    // Export JSON & Reset Demo
+    // Export full 54-hole JSON scorebook & Reset Demo/Event
     document.getElementById('btn-export-json')?.addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), players: state.players, scores: state.scores }, null, 2)], { type: 'application/json' });
+      const prevScope = state.boardScope;
+      state.boardScope = 'main';
+      const mainBoard = computeLeaderboard();
+      state.boardScope = 'exhibition';
+      const exhibBoard = computeLeaderboard();
+      state.boardScope = prevScope;
+
+      const cfg = SYNC ? SYNC.getConfig() : { eventId: 'local-preview' };
+      const payload = {
+        eventId: cfg.eventId || 'local-preview',
+        exportedAt: new Date().toISOString(),
+        activeGroup: state.players,
+        mainEventLeaderboard: mainBoard,
+        exhibitionLeaderboard: exhibBoard,
+        scores: state.scores,
+        teeTimes: state.teeTimes
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'duffs-2027-live-export.json';
+      a.download = `duffs-2027-${(cfg.eventId || 'scorebook').replace(/[^a-z0-9_-]/gi, '')}.json`;
       a.click();
       URL.revokeObjectURL(url);
+      showToast('📦', 'Exported complete 54-hole JSON scorebook!', 'good');
     });
 
     document.getElementById('btn-reset-demo')?.addEventListener('click', () => {
-      if (!window.confirm('Clear all local demo scores and reset the Bluffs Wire?')) return;
+      if (!ensureWriteAllowed()) return;
+      const isLive = Boolean(SYNC && SYNC.isLive());
+      const promptMsg = isLive
+        ? `Reset ALL live scores, Bluffs Wire, and Tee Times in shared room "${lastSyncStatus.eventId}" for everyone?`
+        : 'Clear all local demo scores and reset the Bluffs Wire?';
+      if (!window.confirm(promptMsg)) return;
       state.scores = { redwing: {}, lowlands: {}, highlands: {} };
-      state.wire = [{ id: 'reset', kind: 'info', icon: '⛳', text: 'Demo round reset — ready for Hole 1!', time: 'Now' }];
+      state.wire = [{ id: 'reset', kind: 'info', icon: '⛳', text: 'Round reset — ready for Hole 1!', time: 'Now' }];
       state.hole = 1;
+      if (isLive) {
+        state.teeTimes = deepClone(DEFAULT_TEE_TIMES);
+        SYNC.clearQueue();
+        SYNC.resetRemoteEvent(state.teeTimes).catch(() => {});
+      }
       saveState();
       loadHoleDraft();
       renderAll();
       drawActiveHoleOnMap();
     });
 
-    // Live leaderboard scope, sort & Test Alert
+    // Live leaderboard scope, sort, sound toggle & Test Alert
     document.querySelectorAll('[data-board-scope]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const nextScope = btn.dataset.boardScope;
@@ -1659,6 +2004,13 @@
       renderLeaderboard();
     });
 
+    document.getElementById('btn-wire-sound')?.addEventListener('click', () => {
+      state.wireSound = !state.wireSound;
+      saveState();
+      renderWire();
+      if (state.wireSound) playAlertChime('good');
+    });
+
     const sampleAlerts = [
       { icon: '🐦', text: 'Jeff Helget drained a Birdie (3) on Lowlands #1!', kind: 'good' },
       { icon: '💥', text: 'Nathan Guimont carded an iconic 12 on Highlands #10 — Lord of the Duffs pace!', kind: 'glory' },
@@ -1669,9 +2021,10 @@
       const a = sampleAlerts[alertCycle % sampleAlerts.length];
       alertCycle++;
       pushWireEvent(a.icon, a.text, a.kind, true);
+      playAlertChime(a.kind);
     });
 
-    // Tee Times tabs & claiming
+    // Tee Times tabs, 2027 Roster Picker & "Score This Group"
     document.querySelectorAll('[data-tee-round]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.teeRound = btn.dataset.teeRound;
@@ -1681,27 +2034,143 @@
     });
 
     document.getElementById('tee-groups-grid')?.addEventListener('click', (e) => {
+      const scoreGroupBtn = e.target.closest('[data-tee-score-group]');
+      if (scoreGroupBtn) {
+        const gIdx = Number(scoreGroupBtn.dataset.teeScoreGroup);
+        const group = (state.teeTimes[state.teeRound] || [])[gIdx];
+        if (!group) return;
+        const groupPlayers = group.players.filter(Boolean);
+        if (!groupPlayers.length) return;
+        const roundToCourse = { exhibition: 'redwing', lowlands: 'lowlands', highlands: 'highlands' };
+        const targetCourse = roundToCourse[state.teeRound] || 'lowlands';
+        state.players = groupPlayers.slice(0, 4);
+        state.course = targetCourse;
+        state.hole = 1;
+        saveState();
+        loadHoleDraft();
+        renderAll();
+        drawActiveHoleOnMap();
+        selectTab('score');
+        showToast('⛳', `Loaded ${group.time} foursome on ${COURSES[targetCourse].short}!`, 'good');
+        return;
+      }
+
       const claimBtn = e.target.closest('[data-tee-claim]');
       if (claimBtn) {
         const [gIdx, sIdx] = claimBtn.dataset.teeClaim.split(':').map(Number);
-        const name = window.prompt('Enter your name to claim this tee time:', state.players[0] || '');
-        if (!name || !name.trim()) return;
-        state.teeTimes[state.teeRound][gIdx].players[sIdx] = name.trim();
-        saveState();
-        renderTeeTimes();
-        showToast('🕒', `${name.trim()} joined the ${state.teeTimes[state.teeRound][gIdx].time} group!`, 'good');
+        openRosterPicker(gIdx, sIdx);
         return;
       }
 
       const dropBtn = e.target.closest('[data-tee-drop]');
       if (dropBtn) {
+        if (!ensureWriteAllowed()) return;
         const [gIdx, sIdx] = dropBtn.dataset.teeDrop.split(':').map(Number);
         const removed = state.teeTimes[state.teeRound][gIdx].players[sIdx];
         state.teeTimes[state.teeRound][gIdx].players[sIdx] = '';
         saveState();
         renderTeeTimes();
+        if (SYNC && SYNC.isLive()) {
+          SYNC.writeTeeSlot(state.teeRound, gIdx, sIdx, '', state.teeTimes);
+        }
         showToast('🕒', `Removed ${removed} from ${state.teeTimes[state.teeRound][gIdx].time}.`, 'info');
       }
+    });
+
+    // Roster Picker Dialog events
+    document.getElementById('roster-picker-grid')?.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-pick-tee-name]');
+      if (!chip) return;
+      commitTeeSlotClaim(chip.dataset.pickTeeName);
+    });
+
+    document.getElementById('roster-custom-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('roster-custom-input');
+      if (input && input.value.trim()) {
+        commitTeeSlotClaim(input.value.trim());
+      }
+    });
+
+    // Sync Status & Config Dialog events
+    document.getElementById('btn-sync-status')?.addEventListener('click', () => openSyncDialog(false));
+
+    document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.closeDialog)?.close();
+      });
+    });
+
+    // Close native <dialog> on backdrop click
+    ['roster-picker-dialog', 'sync-dialog'].forEach((id) => {
+      const dlg = document.getElementById(id);
+      dlg?.addEventListener('click', (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+    });
+
+    document.getElementById('sync-paste-json')?.addEventListener('input', (e) => {
+      const parsed = parseFirebasePaste(e.target.value);
+      if (!parsed) return;
+      if (parsed.databaseURL) document.getElementById('sync-db-url').value = parsed.databaseURL;
+      if (parsed.apiKey) document.getElementById('sync-api-key').value = parsed.apiKey;
+      if (parsed.projectId) document.getElementById('sync-project-id').value = parsed.projectId;
+    });
+
+    document.getElementById('sync-pin-unlock-input')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('btn-sync-pin-unlock')?.click();
+      }
+    });
+
+    document.getElementById('btn-sync-pin-unlock')?.addEventListener('click', () => {
+      const input = document.getElementById('sync-pin-unlock-input');
+      if (!SYNC || !input) return;
+      if (SYNC.verifyPin(input.value)) {
+        document.getElementById('sync-pin-box').hidden = true;
+        showToast('🔓', 'Scorekeeper unlocked on this device!', 'good');
+        document.getElementById('sync-dialog')?.close();
+      } else {
+        showToast('🔒', 'Incorrect PIN — please try again.', 'warn');
+        input.select();
+      }
+    });
+
+    document.getElementById('sync-config-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!SYNC) return;
+      const dbUrl = (document.getElementById('sync-db-url')?.value || '').trim();
+      const apiKey = (document.getElementById('sync-api-key')?.value || '').trim();
+      const projectId = (document.getElementById('sync-project-id')?.value || '').trim();
+      const eventId = (document.getElementById('sync-event-id')?.value || 'duffs2027-test').trim();
+      const editPin = (document.getElementById('sync-edit-pin')?.value || '').trim();
+      if (!/^https:\/\/.+/i.test(dbUrl)) {
+        showToast('⚠️', 'Please enter a valid Firebase Realtime Database URL (https://…).', 'warn');
+        return;
+      }
+      const pasted = parseFirebasePaste(document.getElementById('sync-paste-json')?.value || '') || {};
+      SYNC.saveLocalFirebaseOverride({
+        eventId,
+        editPin,
+        firebase: {
+          ...pasted,
+          databaseURL: dbUrl,
+          apiKey,
+          projectId
+        }
+      });
+      document.getElementById('sync-dialog')?.close();
+      showToast('⚡', 'Firebase config saved — connecting live sync…', 'good');
+      setTimeout(() => window.location.reload(), 450);
+    });
+
+    document.getElementById('btn-sync-disconnect')?.addEventListener('click', () => {
+      if (!SYNC) return;
+      SYNC.saveLocalFirebaseOverride(null);
+      document.getElementById('sync-dialog')?.close();
+      showToast('📱', 'Cleared browser override — returning to config file / Local mode…', 'info');
+      setTimeout(() => window.location.reload(), 450);
     });
   }
 
@@ -1709,4 +2178,5 @@
   bindEvents();
   renderAll();
   selectTab(state.activeTab || 'gps');
+  initLiveSync();
 })();

@@ -15,7 +15,7 @@
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="./styles.css?v=37">
+  <link rel="stylesheet" href="./styles.css?v=38">
 </head>
 <body id="top" class="subpage play-page">
   <a class="skip-link" href="#play-app">Skip to live golf app</a>
@@ -40,7 +40,10 @@
         <div class="subpage-hero-copy">
           <div class="play-hero-eyebrow">
             <p class="eyebrow">Red Wing GC &amp; Mississippi National · 54-Hole Companion</p>
-            <span class="play-demo-badge">Phase 1 Preview · Local Storage</span>
+            <button type="button" class="play-sync-pill is-local" id="btn-sync-status" title="View or configure live multi-phone sync">
+              <span class="sync-dot" aria-hidden="true"></span>
+              <span id="sync-status-text">Local Preview</span>
+            </button>
           </div>
           <h1 id="page-title">Play &amp; <span>Live GPS</span></h1>
           <p class="subpage-lede">Interactive Scorecard &amp; Satellite GPS for Red Wing GC (Exhibition), The Lowlands &amp; The Highlands, hole-by-hole scoring with putts &amp; lost balls, live leaderboard wire, and foursome tee-time signups.</p>
@@ -184,7 +187,8 @@
           </div>
 
           <div class="score-group-editor" id="score-group-editor" hidden>
-            <p class="score-editor-note">Add up to 4 players in your group (saved locally on your device during Phase 1 testing):</p>
+            <p class="score-editor-note">Tap players from the live 2027 Field or type up to 4 names below:</p>
+            <div class="group-roster-pick" id="group-roster-chips" aria-label="Quick pick from 2027 confirmed roster"></div>
             <div id="group-player-inputs" class="group-player-inputs"></div>
             <div class="group-editor-actions">
               <button type="button" class="sort-btn" id="btn-add-player">+ Add Player</button>
@@ -264,7 +268,10 @@
                 <p class="eyebrow">Live Scoring Alerts</p>
                 <h3>The Bluffs Wire</h3>
               </div>
-              <button type="button" class="sort-btn" id="btn-test-toast">Test Alert</button>
+              <div class="wire-head-actions">
+                <button type="button" class="sort-btn" id="btn-wire-sound" aria-pressed="true" title="Toggle alert chime for remote scores">Alerts: On</button>
+                <button type="button" class="sort-btn" id="btn-test-toast">Test Alert</button>
+              </div>
             </div>
             <p class="wire-sub">Automatically announces eagles, birdies, snowmen (8+), double-digit blowups (10+), and multi-lost-ball disasters.</p>
             <ol class="wire-feed" id="wire-feed"></ol>
@@ -277,7 +284,7 @@
         <article class="panel tees-intro-panel">
           <div class="tees-head">
             <div>
-              <p class="eyebrow">Foursome Signups · Phase 1 Demo</p>
+              <p class="eyebrow">Foursome Signups · Live 2027 Field</p>
               <h2>2027 Tee-Time Signups</h2>
             </div>
             <div class="sort-toggle" id="tee-round-tabs" role="group" aria-label="Select round for tee times">
@@ -286,12 +293,89 @@
               <button type="button" class="sort-btn" data-tee-round="highlands" aria-pressed="false">R2 · Highlands</button>
             </div>
           </div>
-          <p class="tees-note">Tap any open slot to claim a tee time (or tap a name to drop/swap). In Phase 2, these foursomes sync live across all phones via Firebase.</p>
+          <p class="tees-note">Tap any open slot to claim a spot from the confirmed 2027 Field, or tap <strong>Score This Group</strong> to load that foursome straight into your Scorecard.</p>
           <div id="tee-groups-grid" class="tee-groups-grid"></div>
         </article>
       </section>
     </div>
   </main>
+
+  <!-- 2027 Roster Picker Dialog (for Tee-Time claiming) -->
+  <dialog id="roster-picker-dialog" class="play-dialog" aria-labelledby="roster-picker-title">
+    <div class="play-dialog-head">
+      <div>
+        <p class="eyebrow" id="roster-picker-eyebrow">2027 Confirmed Field</p>
+        <h3 id="roster-picker-title">Claim Tee-Time Spot</h3>
+      </div>
+      <button type="button" class="play-dialog-close" data-close-dialog="roster-picker-dialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="play-dialog-body">
+      <p class="play-dialog-note" id="roster-picker-note">Tap a confirmed 2027 player below or enter a guest name:</p>
+      <div class="roster-chip-grid" id="roster-picker-grid"></div>
+      <form class="roster-custom-form" id="roster-custom-form">
+        <input type="text" id="roster-custom-input" class="group-name-input" placeholder="Or type another player name…" autocomplete="off">
+        <button type="submit" class="tour-btn-primary">Claim Spot</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Live Sync Settings & PIN Dialog -->
+  <dialog id="sync-dialog" class="play-dialog" aria-labelledby="sync-dialog-title">
+    <div class="play-dialog-head">
+      <div>
+        <p class="eyebrow">Multi-Phone Live Scoring</p>
+        <h3 id="sync-dialog-title">Live Sync Settings</h3>
+      </div>
+      <button type="button" class="play-dialog-close" data-close-dialog="sync-dialog" aria-label="Close">&times;</button>
+    </div>
+    <div class="play-dialog-body">
+      <div class="sync-status-box" id="sync-status-box">
+        <strong id="sync-modal-state">Local Preview Mode</strong>
+        <p id="sync-modal-desc">Scores are saved on this device only. Connect a free Firebase Realtime Database below (or in <code>site/data/firebase-config.js</code>) to sync scores, tee times, and Bluffs Wire alerts across all phones in real time.</p>
+      </div>
+
+      <div class="sync-pin-box" id="sync-pin-box" hidden>
+        <label for="sync-pin-unlock-input"><strong>Scorekeeper PIN Required</strong> — Enter the 4-digit event PIN to save scores or edit tee times:</label>
+        <div class="sync-pin-row">
+          <input type="password" inputmode="numeric" maxlength="8" id="sync-pin-unlock-input" class="group-name-input" placeholder="Enter PIN">
+          <button type="button" class="tour-btn-primary" id="btn-sync-pin-unlock">Unlock</button>
+        </div>
+      </div>
+
+      <form class="sync-form" id="sync-config-form">
+        <label class="sync-field">
+          <span>Quick Paste Firebase Config (optional — auto-fills fields below)</span>
+          <textarea id="sync-paste-json" rows="3" class="sync-textarea" placeholder='Paste firebaseConfig = { apiKey: "...", databaseURL: "...", projectId: "..." }'></textarea>
+        </label>
+        <div class="sync-form-grid">
+          <label class="sync-field sync-field-full">
+            <span>Realtime Database URL <em>(required)</em></span>
+            <input type="url" id="sync-db-url" class="group-name-input" placeholder="https://your-project-default-rtdb.firebaseio.com">
+          </label>
+          <label class="sync-field">
+            <span>Firebase API Key</span>
+            <input type="text" id="sync-api-key" class="group-name-input" placeholder="AIzaSy…">
+          </label>
+          <label class="sync-field">
+            <span>Project ID</span>
+            <input type="text" id="sync-project-id" class="group-name-input" placeholder="duffs-2027">
+          </label>
+          <label class="sync-field">
+            <span>Event Room ID</span>
+            <input type="text" id="sync-event-id" class="group-name-input" placeholder="duffs2027-test">
+          </label>
+          <label class="sync-field">
+            <span>Optional Scorekeeper PIN</span>
+            <input type="text" inputmode="numeric" maxlength="8" id="sync-edit-pin" class="group-name-input" placeholder="Leave blank for open">
+          </label>
+        </div>
+        <div class="sync-actions">
+          <button type="button" class="sort-btn" id="btn-sync-disconnect">Use Local Only</button>
+          <button type="submit" class="tour-btn-primary">Save &amp; Connect Live</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container">
@@ -308,9 +392,13 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js" crossorigin=""></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" crossorigin=""></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" crossorigin=""></script>
+  <script src="./data/firebase-config.js?v=1"></script>
   <script src="./data/mn-courses-gps.js?v=7"></script>
   <script src="./data/mn-course-layout.js?v=7"></script>
-  <script src="./play.js?v=7" defer></script>
+  <script src="./live-sync.js?v=1"></script>
+  <script src="./play.js?v=8" defer></script>
   <script src="./pwa.js?v=2" defer></script>
   <script src="./search.js?v=12" defer></script>
   <script src="./tour.js?v=3" defer></script>
