@@ -97,17 +97,14 @@
     },
     {
       id: 'payments',
-      title: 'Payment Tracker & Pay Jeff',
+      title: 'Payment Tracker (Preliminary)',
       category: 'Money',
-      pageLabel: 'Attendees',
+      pageLabel: 'The Field',
       href: './attendees.html#payments',
       featured: true,
-      summary: 'Entry fee is $10 (covers SWAG). Pay Jeff Helget via PayPal or Cash App and check live Paid Up / Balance Due status.',
+      summary: 'Preliminary 2027 dues tracker ($10 base entry fee; lodging & SWAG TBD). PayPal & Cash App buttons will activate once final dues are set.',
       keywords: 'pay payment money fees cost venmo paypal cashapp cash app jeff helget balance due paid up owe how much entry fee 10 dollars lodging swag',
-      actions: [
-        { label: 'PayPal', href: 'https://paypal.me/jeffhelget', external: true },
-        { label: 'Cash App', href: 'https://cash.app/$JeffHelget', external: true }
-      ]
+      actions: []
     },
     {
       id: 'itinerary',
