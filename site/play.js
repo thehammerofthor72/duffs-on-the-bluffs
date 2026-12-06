@@ -222,10 +222,104 @@
   let sightLines = null;
 
   let gpsMode = 'sim-tee'; // 'live' | 'sim-tee' | 'sim-fairway' | 'sim-custom'
+  let teeUpMode = true;    // Auto-orient map so tee is at bottom and green is at top
   let watchId = null;
   let wakeLock = null;
   let currentPos = null; // { lat, lng, acc }
   let targetPos = null;  // { lat, lng }
+
+  function computeHoleHeadingDeg(hole) {
+    if (!hole || !hole.tee || !hole.center) return 0;
+    const avgLatRad = ((hole.tee[0] + hole.center[0]) / 2) * (Math.PI / 180);
+    const dx = (hole.center[1] - hole.tee[1]) * Math.cos(avgLatRad);
+    const dy = hole.center[0] - hole.tee[0];
+    const deg = Math.atan2(dx, dy) * (180 / Math.PI);
+    return (deg + 360) % 360;
+  }
+
+  function updateCompassUi(bearingDeg) {
+    const arrow = document.getElementById('gps-compass-arrow');
+    const btn = document.getElementById('btn-orient-mode');
+    if (arrow) {
+      arrow.style.transform = `rotate(${bearingDeg}deg)`;
+    }
+    if (btn) {
+      btn.classList.toggle('is-active', teeUpMode);
+      btn.setAttribute('aria-pressed', String(teeUpMode));
+      btn.textContent = teeUpMode ? 'Tee ↑ Green' : 'North Up';
+    }
+  }
+
+  function fitRotatedHoleView(hole, bearingDeg) {
+    if (!map || !window.L || !hole) return;
+    const pts = [
+      hole.tee,
+      hole.front,
+      hole.center,
+      hole.back,
+      ...(hole.route || []),
+      ...(hole.green || [])
+    ].filter(Boolean);
+
+    const hasRotate = typeof map.setBearing === 'function';
+    const appliedBearing = hasRotate ? bearingDeg : 0;
+
+    if (hasRotate) {
+      map.setBearing(appliedBearing);
+    }
+
+    const size = map.getSize();
+    if (!size || size.x < 60 || size.y < 60) {
+      map.fitBounds(window.L.latLngBounds(pts), { padding: [36, 36], maxZoom: 18 });
+      updateCompassUi(appliedBearing);
+      return;
+    }
+
+    const refZoom = 18;
+    const rad = appliedBearing * (Math.PI / 180);
+    const cos = Math.cos(rad);
+    const sin = Math.sin(rad);
+
+    let minRx = Infinity, maxRx = -Infinity, minRy = Infinity, maxRy = -Infinity;
+    pts.forEach((ll) => {
+      const p = map.project(ll, refZoom);
+      const rx = p.x * cos - p.y * sin;
+      const ry = p.x * sin + p.y * cos;
+      if (rx < minRx) minRx = rx;
+      if (rx > maxRx) maxRx = rx;
+      if (ry < minRy) minRy = ry;
+      if (ry > maxRy) maxRy = ry;
+    });
+
+    const spanX = Math.max(maxRx - minRx, 40);
+    const spanY = Math.max(maxRy - minRy, 40);
+
+    // Leave extra breathing room on the right for the Yardage HUD
+    const padLeft = 36;
+    const padRight = size.x >= 440 ? 114 : 96;
+    const padTop = 36;
+    const padBottom = 40;
+    const availW = Math.max(120, size.x - padLeft - padRight);
+    const availH = Math.max(160, size.y - padTop - padBottom);
+
+    const scale = Math.min(availW / spanX, availH / spanY);
+    const targetZoom = Math.min(18.5, Math.max(15, refZoom + Math.log2(scale)));
+
+    // Shift center slightly right in rotated view so hole sits cleanly left of HUD
+    const zoomFactor = Math.pow(2, refZoom - targetZoom);
+    const midRx = (minRx + maxRx) / 2 + ((padRight - padLeft) / 2) * zoomFactor;
+    const midRy = (minRy + maxRy) / 2 + ((padBottom - padTop) / 2) * zoomFactor;
+
+    const cx = midRx * cos + midRy * sin;
+    const cy = -midRx * sin + midRy * cos;
+    const centerLatLng = map.unproject(window.L.point(cx, cy), refZoom);
+
+    map.setView(centerLatLng, targetZoom, { animate: false });
+    if (hasRotate) {
+      map.setBearing(appliedBearing);
+    }
+    updateCompassUi(appliedBearing);
+  }
 
   function updateGpsHud() {
     const hole = getActiveHole();
@@ -392,6 +486,13 @@
     map = window.L.map(container, {
       zoomControl: true,
       attributionControl: true,
+      rotate: true,
+      rotateControl: false,
+      touchRotate: false,
+      shiftKeyRotate: true,
+      bearing: 0,
+      zoomSnap: 0.25,
+      zoomDelta: 0.5,
       maxZoom: 19
     });
 
@@ -490,10 +591,10 @@
     });
     window.L.marker(hole.center, { icon: flagIcon, interactive: false, zIndexOffset: 300 }).addTo(holeLayers);
 
-    // Fit map bounds around the entire hole cleanly
-    const boundsPts = [hole.tee, hole.front, hole.center, hole.back, ...(hole.route || [])];
-    const bounds = window.L.latLngBounds(boundsPts);
-    map.fitBounds(bounds, { padding: [36, 36], maxZoom: 18 });
+    // Auto-orient hole: Tee at bottom, Green at top (or North Up when toggled)
+    const heading = computeHoleHeadingDeg(hole);
+    const bearingDeg = teeUpMode ? (360 - heading) % 360 : 0;
+    fitRotatedHoleView(hole, bearingDeg);
 
     updateGpsHud();
   }
@@ -1050,6 +1151,13 @@
     document.getElementById('btn-live-gps')?.addEventListener('click', activateLiveGps);
     document.getElementById('btn-sim-tee')?.addEventListener('click', () => activateSimPosition('tee'));
     document.getElementById('btn-sim-fairway')?.addEventListener('click', () => activateSimPosition('fairway'));
+    document.getElementById('btn-orient-mode')?.addEventListener('click', () => {
+      teeUpMode = !teeUpMode;
+      const hole = getActiveHole();
+      const heading = computeHoleHeadingDeg(hole);
+      const bearingDeg = teeUpMode ? (360 - heading) % 360 : 0;
+      fitRotatedHoleView(hole, bearingDeg);
+    });
     document.getElementById('btn-clear-target')?.addEventListener('click', () => {
       targetPos = null;
       if (targetMarker) { targetMarker.remove(); targetMarker = null; }
