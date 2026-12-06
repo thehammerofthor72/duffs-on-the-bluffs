@@ -1238,26 +1238,47 @@
     const kpiLordLabel = document.getElementById('kpi-lord-label');
     const kpiLord = document.getElementById('kpi-lord');
     const kpiLordSub = document.getElementById('kpi-lord-sub');
+    const kpiLowLabel = document.getElementById('kpi-low-label');
     const kpiLow = document.getElementById('kpi-low');
     const kpiLowSub = document.getElementById('kpi-low-sub');
     const kpiLost = document.getElementById('kpi-lost');
-    const sortLordBtn = document.getElementById('btn-sort-lord');
+    const sortToggle = document.getElementById('live-sort-toggle');
     const exhibNote = document.getElementById('board-exhib-note');
 
-    if (kpiLordLabel) kpiLordLabel.textContent = isExhib ? 'Exhibition High' : 'Lord of the Duffs';
-    if (sortLordBtn) sortLordBtn.textContent = isExhib ? 'Highest Gross (High → Low)' : 'Lord of the Duffs (High → Low)';
+    if (kpiLordLabel) kpiLordLabel.textContent = isExhib ? 'Exhibition Leader' : 'Lord of the Duffs';
+    if (kpiLowLabel) kpiLowLabel.textContent = isExhib ? 'High Gross' : 'Low Gross';
     if (exhibNote) exhibNote.hidden = !isExhib;
+
+    if (sortToggle) {
+      const btns = isExhib
+        ? [
+            { val: 'low', label: 'Low Gross (Low → High)' },
+            { val: 'lord', label: 'Highest Gross (High → Low)' }
+          ]
+        : [
+            { val: 'lord', label: 'Lord of the Duffs (High → Low)' },
+            { val: 'low', label: 'Low Gross (Low → High)' }
+          ];
+      sortToggle.innerHTML = btns.map((b) => {
+        const active = state.liveSort === b.val;
+        return `<button type="button" class="sort-btn${active ? ' is-active' : ''}" data-live-sort="${b.val}" aria-pressed="${active}">${b.label}</button>`;
+      }).join('');
+    }
 
     if (scored.length) {
       const byHigh = [...scored].sort((a, b) => b.gross - a.gross);
       const byLow = [...scored].sort((a, b) => a.gross - b.gross);
-      if (kpiLord) kpiLord.textContent = String(byHigh[0].gross);
-      if (kpiLordSub) kpiLordSub.textContent = `${byHigh[0].name} (Thru ${byHigh[0].totalPlayed})`;
-      if (kpiLow) kpiLow.textContent = String(byLow[0].gross);
-      if (kpiLowSub) kpiLowSub.textContent = `${byLow[0].name} (${fmtToPar(byLow[0].toPar)})`;
+      const primary = isExhib ? byLow[0] : byHigh[0];
+      const secondary = isExhib ? byHigh[0] : byLow[0];
+      if (kpiLord) kpiLord.textContent = String(primary.gross);
+      if (kpiLordSub) kpiLordSub.textContent = isExhib
+        ? `${primary.name} (${fmtToPar(primary.toPar)} · Thru ${primary.totalPlayed})`
+        : `${primary.name} (Thru ${primary.totalPlayed})`;
+      if (kpiLow) kpiLow.textContent = String(secondary.gross);
+      if (kpiLowSub) kpiLowSub.textContent = `${secondary.name} (${fmtToPar(secondary.toPar)})`;
     } else {
       if (kpiLord) kpiLord.textContent = '—';
-      if (kpiLordSub) kpiLordSub.textContent = isExhib ? 'Score Exhibition Round' : 'Enter holes on Scorecard';
+      if (kpiLordSub) kpiLordSub.textContent = isExhib ? 'Lowest score leads' : 'Highest score leads';
       if (kpiLow) kpiLow.textContent = '—';
       if (kpiLowSub) kpiLowSub.textContent = 'No scores posted yet';
     }
@@ -1269,18 +1290,12 @@
       btn.setAttribute('aria-pressed', String(active));
     });
 
-    document.querySelectorAll('[data-live-sort]').forEach((btn) => {
-      const active = btn.dataset.liveSort === state.liveSort;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
-    });
-
     const wrap = document.getElementById('live-leaderboard-wrap');
     if (!wrap) return;
 
     const maxHoles = isExhib ? 18 : 36;
     const trs = rows.map((r, idx) => {
-      const isLeader = idx === 0 && r.totalPlayed > 0 && state.liveSort === 'lord';
+      const isLeader = idx === 0 && r.totalPlayed > 0 && (isExhib ? state.liveSort === 'low' : state.liveSort === 'lord');
       const r1Text = r.r1.played ? `${r.r1.gross}` : '—';
       const r2Text = r.r2.played ? `${r.r2.gross}` : '—';
       const totText = r.totalPlayed ? `${r.gross}` : '—';
@@ -1289,7 +1304,7 @@
       const roundCols = isExhib
         ? ''
         : `<td class="lb-num lb-hide-sm">${r1Text}</td><td class="lb-num lb-hide-sm">${r2Text}</td>`;
-      const leaderTag = isExhib ? 'Exhib High' : 'Lord Pace';
+      const leaderTag = isExhib ? 'Leader' : 'Lord Pace';
       return `
         <tr class="lb-row${isLeader ? ' is-lord' : ''}">
           <td class="lb-pos">${r.totalPlayed ? idx + 1 : '—'}</td>
@@ -1626,18 +1641,22 @@
     // Live leaderboard scope, sort & Test Alert
     document.querySelectorAll('[data-board-scope]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.boardScope = btn.dataset.boardScope;
+        const nextScope = btn.dataset.boardScope;
+        if (state.boardScope === nextScope) return;
+        state.boardScope = nextScope;
+        // Exhibition Round defaults to traditional Low Gross; Main Event defaults to Lord of the Duffs
+        state.liveSort = nextScope === 'exhibition' ? 'low' : 'lord';
         saveState();
         renderLeaderboard();
       });
     });
 
-    document.querySelectorAll('[data-live-sort]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.liveSort = btn.dataset.liveSort;
-        saveState();
-        renderLeaderboard();
-      });
+    document.getElementById('live-sort-toggle')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-live-sort]');
+      if (!btn) return;
+      state.liveSort = btn.dataset.liveSort;
+      saveState();
+      renderLeaderboard();
     });
 
     const sampleAlerts = [
