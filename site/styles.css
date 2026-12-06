@@ -1245,3 +1245,159 @@ a:hover { text-decoration-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* ---------- Automatic System Dark Mode ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0e1d17;
+    --paper-2: #13261f;
+    --panel: #162c23;
+    --white: #fffdf8;
+    --pine: #153c2f;
+    --pine-2: #0c241c;
+    --forest: #8fd4b0;
+    --ink: #ecf2ee;
+    --muted: #9eb3a8;
+    --accent: #e6bd6a;
+    --gold: #f2d393;
+    --gold-2: #e6bd6a;
+    --flag: #e8725c;
+    --line: #233f33;
+    --line-2: #305243;
+    --shadow: 0 2px 6px rgb(0 0 0 / .35), 0 14px 32px -16px rgb(0 0 0 / .6);
+  }
+
+  h1, h2, h3, h4,
+  .course-stats dd,
+  .weather-metrics dd,
+  .weather-condition,
+  .origin-copy strong,
+  .origin-facts dd,
+  .roster-stats dd,
+  .roster-name,
+  .pay-card-copy strong,
+  .honor-name,
+  .lb-table .lb-total,
+  .lb-name,
+  .sc-round-head strong,
+  .sc-sum-val,
+  .sc-par,
+  .record-stat,
+  .album-meta strong,
+  .swag-list > li {
+    color: var(--white);
+  }
+
+  .weather-icon,
+  .weather-link,
+  #squabbit a,
+  .photo-filter-album,
+  .roster-count {
+    color: var(--gold);
+  }
+
+  .skip-link { background: var(--pine-2); color: var(--gold); }
+
+  /* Primary & section nav */
+  .site-nav { background: var(--pine-2); }
+  .site-nav a { border-color: rgb(242 211 147 / .22); }
+  .jump-nav a { background: #1a3329; border-color: var(--line-2); color: var(--ink); }
+  .jump-nav a:hover { background: var(--gold); border-color: var(--gold); color: var(--pine-2); }
+
+  /* Elevated surfaces that were pure white in light mode */
+  .course-stats > div,
+  .weather-summary,
+  .sc-nine-wrap {
+    background: #1b342a;
+  }
+  .link-list a,
+  .year-tab,
+  .sort-btn,
+  .honor-jump,
+  .honor-photos {
+    background: #1b342a;
+    border-color: var(--line-2);
+    color: var(--ink);
+  }
+  .link-list a:hover { border-color: var(--gold); color: var(--gold); }
+  .year-tab.is-active,
+  .sort-btn.is-active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--pine-2);
+  }
+  .year-tab.is-active small { color: var(--pine-2); opacity: .8; }
+  .year-tab.is-archived { background: var(--paper-2); color: var(--muted); }
+  .honor-jump:hover,
+  .honor-card.is-active .honor-jump {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--pine-2);
+  }
+
+  /* Keep dark-lettered course & tournament logos crisp on warm parchment badges */
+  .course-logo {
+    mix-blend-mode: normal;
+    background: #f4eee0;
+    padding: .35rem .5rem;
+    border-radius: .55rem;
+  }
+  .honor-crest {
+    background: #f4eee0;
+    border-color: rgb(242 211 147 / .32);
+  }
+  .lb-year-logo {
+    background: #f4eee0;
+    padding: .28rem;
+    border-radius: .55rem;
+  }
+
+  /* Badges, pills, and honor cards */
+  .honor-lord {
+    background: linear-gradient(180deg, rgb(242 211 147 / .18), rgb(242 211 147 / .06));
+    border-color: rgb(230 189 106 / .48);
+  }
+  .honor-lord .honor-label,
+  .honor-booby strong { color: var(--gold); }
+  .honor-booby { color: rgb(255 253 248 / .82); border-block-start-color: rgb(242 211 147 / .28); }
+  .honor-score { color: var(--ink); }
+
+  .founder-tag {
+    background: rgb(242 211 147 / .12);
+    border-color: rgb(230 189 106 / .5);
+    color: var(--gold);
+  }
+  .alum-tag,
+  .pay-item-paid,
+  .pay-status-current {
+    background: rgb(143 212 176 / .14);
+    border-color: rgb(143 212 176 / .36);
+    color: #a6e3c2;
+  }
+  .exhib-unsanctioned,
+  .pay-status-due,
+  .pay-item-due {
+    background: rgb(242 211 147 / .16);
+    border-color: rgb(230 189 106 / .5);
+    color: var(--gold);
+  }
+
+  /* Scoreboard & hole-by-hole colors */
+  .lb-row:hover { background: rgb(255 255 255 / .05); }
+  .lb-row.is-lord { background: rgb(242 211 147 / .12); }
+  .lb-row.is-lord:hover { background: rgb(242 211 147 / .2); }
+  .sc-table .sc-sum { background: #13261f; }
+  .sc-double { background: #244034; color: var(--ink); }
+  .sc-triple { background: rgb(230 189 106 / .2); color: var(--gold); }
+  .sc-blowup { background: rgb(232 114 92 / .24); color: #ffb3a6; }
+
+  .activities li { color: var(--ink); }
+  .packing-reset:hover { border-color: var(--gold); color: var(--gold); }
+  .pack-check input[type="checkbox"] { accent-color: var(--gold); }
+
+  @media (min-width: 960px) {
+    .nav-stack { background: rgb(14 29 23 / .94); }
+    .site-nav { background: rgb(12 36 28 / .92); }
+  }
+}
