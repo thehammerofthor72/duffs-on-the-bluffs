@@ -315,6 +315,26 @@
       summary: 'Jeff Helget (Chairman), Peter Griffin, Doug Moll, Justin “Jutty” Skyberg, Peter Larson (motto creator), & Kurt Bonham (Czar of Booby Prizes).',
       keywords: 'founding members founders portraits hall of founders jeff helget chairman peter griffin doug moll justin jutty skyberg peter larson swing below the balls kurt bonham czar booby prizes',
       actions: []
+    },
+    {
+      id: 'site-guide',
+      title: 'Quick Site Guide & Welcome Tour',
+      category: 'Guide',
+      pageLabel: 'Guide',
+      href: '#open-tour',
+      summary: 'Re-open the 3-step overview of the site, search tips, interactive packing list, and installable phone app.',
+      keywords: 'tutorial tour guide help welcome overview how to use site instructions tips',
+      actions: []
+    },
+    {
+      id: 'install-app',
+      title: 'Install as Phone / Desktop App (PWA)',
+      category: 'App',
+      pageLabel: 'App',
+      href: '#install-app',
+      summary: 'Add Duffs on the Bluffs to your Home Screen for one-tap offline access at the course (one-tap on Android/Chrome, 2-tap Share menu on iPhone).',
+      keywords: 'install app pwa phone home screen iphone android ios download offline icon mobile',
+      actions: []
     }
   ];
 
@@ -522,6 +542,21 @@
   function navigateToResult(href, dialog) {
     if (!href) return;
     if (dialog && dialog.open) dialog.close();
+
+    if (href === '#open-tour') {
+      if (typeof window.openDuffsTour === 'function') {
+        window.openDuffsTour(0);
+      }
+      return;
+    }
+    if (href === '#install-app') {
+      if (window.DUFFS_PWA && window.DUFFS_PWA.canPrompt()) {
+        window.DUFFS_PWA.install();
+      } else if (typeof window.openDuffsTour === 'function') {
+        window.openDuffsTour(2);
+      }
+      return;
+    }
 
     // Parse relative link like "./index.html#lodging"
     const clean = href.replace(/^\.\//, '');
@@ -772,6 +807,7 @@
       btn.addEventListener('click', () => openSearch());
     });
     fab.addEventListener('click', () => openSearch());
+    window.openDuffsSearch = openSearch;
 
     // Keyboard shortcuts: Cmd/Ctrl + K or "/" outside inputs
     document.addEventListener('keydown', (e) => {
