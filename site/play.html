@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Duffs on the Bluffs live golf GPS, hole-by-hole scorecard (strokes, putts, lost balls), live leaderboard, and tee-time signups prototype.">
+  <meta name="theme-color" content="#12382b" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c241c" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Duffs 2027">
+  <title>Play &amp; Live GPS | Duffs on the Bluffs Invitational</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./images/icon.png" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./styles.css?v=34">
+</head>
+<body id="top" class="subpage play-page">
+  <a class="skip-link" href="#play-app">Skip to live golf app</a>
+
+  <div id="wire-toast-stack" class="wire-toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="masthead-link" href="./index.html">&larr; The Charter</a>
+      <span>Red Wing, Minnesota</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-hero play-hero" aria-labelledby="page-title">
+      <div class="container subpage-hero-inner">
+        <a class="subpage-logo-link" href="./index.html" aria-label="Back to Duffs on the Bluffs homepage">
+          <img class="subpage-logo" src="./images/duffs-logo-440.webp"
+               srcset="./images/duffs-logo-440.webp 440w, ./images/duffs-logo-560.webp 560w, ./images/duffs-logo-1000.webp 1000w"
+               sizes="(min-width: 960px) 230px, 190px" width="560" height="318" alt="Duffs on the Bluffs logo">
+        </a>
+        <div class="subpage-hero-copy">
+          <div class="play-hero-eyebrow">
+            <p class="eyebrow">Mississippi National · 36-Hole Companion</p>
+            <span class="play-demo-badge">Phase 1 Preview · Local Storage</span>
+          </div>
+          <h1 id="page-title">Play &amp; <span>Live GPS</span></h1>
+          <p class="subpage-lede">Interactive satellite GPS for The Lowlands &amp; The Highlands, hole-by-hole scoring with putts &amp; lost balls, live leaderboard wire, and foursome tee-time signups.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="nav-stack">
+      <nav class="site-nav" aria-label="Main site navigation">
+        <div class="site-nav-inner">
+          <a href="./index.html">The Charter</a>
+          <a href="./attendees.html">The Field</a>
+          <a href="./history.html">The History</a>
+          <a href="./founders.html">The Founders</a>
+          <a href="./play.html" aria-current="page">Live Play</a>
+          <button type="button" class="nav-search-btn" data-search-open aria-label="Search site">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="16.65" y1="16.65" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span class="nav-search-label-full">Search courses, lodging, fees, players…</span>
+            <span class="nav-search-label-short">Search</span>
+            <kbd class="nav-search-kbd">/</kbd>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container charter play-shell" id="play-app">
+      <!-- Primary Play Mode Switcher -->
+      <div class="play-mode-bar" role="tablist" aria-label="Live tournament tools">
+        <button type="button" class="play-mode-tab is-active" role="tab" id="ptab-gps" aria-selected="true" aria-controls="ppanel-gps" data-play-tab="gps">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+          <span>GPS Map</span>
+        </button>
+        <button type="button" class="play-mode-tab" role="tab" id="ptab-score" aria-selected="false" aria-controls="ppanel-score" data-play-tab="score">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 5v2h10V8H7zm0 4v2h10v-2H7zm0 4v2h6v-2H7z" fill="currentColor"/></svg>
+          <span>Scorecard</span>
+        </button>
+        <button type="button" class="play-mode-tab" role="tab" id="ptab-board" aria-selected="false" aria-controls="ppanel-board" data-play-tab="board">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4V10H4v10zm6 0h4V4h-4v16zm6 0h4v-7h-4v7z" fill="currentColor"/></svg>
+          <span>Leaderboard</span>
+        </button>
+        <button type="button" class="play-mode-tab" role="tab" id="ptab-tees" aria-selected="false" aria-controls="ppanel-tees" data-play-tab="tees">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Tee Times</span>
+        </button>
+      </div>
+
+      <!-- Shared Course + Hole Selector (visible on GPS and Scorecard tabs) -->
+      <section class="panel play-course-bar" id="play-course-bar" aria-label="Course and hole selection">
+        <div class="play-course-top">
+          <div class="play-course-toggle" role="group" aria-label="Select course">
+            <button type="button" class="sort-btn is-active" data-course="lowlands" aria-pressed="true">R1 · The Lowlands</button>
+            <button type="button" class="sort-btn" data-course="highlands" aria-pressed="false">R2 · The Highlands</button>
+          </div>
+          <div class="play-hole-nav">
+            <button type="button" class="play-hole-step" id="hole-prev" aria-label="Previous hole">&lsaquo;</button>
+            <div class="play-hole-readout">
+              <strong id="hole-title">Hole 1</strong>
+              <span id="hole-meta">Par 4 · 365 yd · Hcp 11</span>
+            </div>
+            <button type="button" class="play-hole-step" id="hole-next" aria-label="Next hole">&rsaquo;</button>
+          </div>
+        </div>
+        <div class="play-hole-strip" id="hole-strip" role="group" aria-label="Jump to hole"></div>
+      </section>
+
+      <!-- TAB 1: GPS MAP -->
+      <section id="ppanel-gps" role="tabpanel" aria-labelledby="ptab-gps" class="play-panel">
+        <div class="gps-layout">
+          <div class="panel gps-map-card">
+            <div class="gps-toolbar">
+              <div class="gps-source-btns">
+                <button type="button" class="gps-btn is-primary" id="btn-live-gps">Use Live GPS</button>
+                <button type="button" class="gps-btn" id="btn-sim-tee">Sim: Tee Box</button>
+                <button type="button" class="gps-btn" id="btn-sim-fairway">Sim: Fairway</button>
+              </div>
+              <div class="gps-status-right">
+                <button type="button" class="gps-btn gps-wake-btn" id="btn-wake-lock" aria-pressed="false" title="Keep phone screen awake while using GPS">Keep Awake</button>
+                <span class="gps-status-pill" id="gps-status-pill">Simulated · Tee</span>
+              </div>
+            </div>
+
+            <div class="gps-map-stage">
+              <div id="golf-gps-map" class="golf-gps-map" aria-label="Interactive satellite hole map"></div>
+              <div class="gps-yardage-hud" aria-live="polite">
+                <div class="gps-hud-cell">
+                  <span class="gps-hud-lbl">Back</span>
+                  <strong id="hud-back">&mdash;</strong>
+                </div>
+                <div class="gps-hud-cell is-center">
+                  <span class="gps-hud-lbl">Center</span>
+                  <strong id="hud-center">&mdash;</strong>
+                  <small>yards</small>
+                </div>
+                <div class="gps-hud-cell">
+                  <span class="gps-hud-lbl">Front</span>
+                  <strong id="hud-front">&mdash;</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="gps-target-bar" id="gps-target-bar">
+              <p class="gps-target-hint" id="gps-target-hint">Tap anywhere on the satellite map to measure layup distance and yards left to the green. Drag the blue dot in Sim mode to test from any spot.</p>
+              <button type="button" class="gps-clear-target" id="btn-clear-target" hidden>Clear Target</button>
+            </div>
+          </div>
+
+          <aside class="panel gps-side-card">
+            <div class="gps-side-head">
+              <p class="eyebrow">Quick Hole Entry</p>
+              <h3 id="gps-quick-heading">Score Hole 1</h3>
+            </div>
+            <p class="gps-side-note">Tap to jump straight into scoring for your foursome once you putt out, or inspect the official BlueGolf hole diagram.</p>
+            <div class="gps-quick-summary" id="gps-quick-summary"></div>
+            <div class="gps-side-actions">
+              <button type="button" class="tour-btn-primary gps-open-score" id="btn-jump-score">Enter Scores for This Hole &rarr;</button>
+              <a class="honor-photos" id="gps-bluegolf-link" href="https://course.bluegolf.com/bluegolf/course/course/mississippinatlglink/holemap.htm" target="_blank" rel="noopener">BlueGolf Map &nearr;</a>
+            </div>
+            <div class="gps-pin-notice" id="gps-pin-notice"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: SCORECARD -->
+      <section id="ppanel-score" role="tabpanel" aria-labelledby="ptab-score" class="play-panel" hidden>
+        <article class="panel score-group-panel">
+          <div class="score-group-head">
+            <div>
+              <p class="eyebrow">Foursome Scorekeeper</p>
+              <h2 id="score-hole-heading">Hole 1 · Par 4</h2>
+            </div>
+            <button type="button" class="sort-btn" id="btn-edit-group">Edit Group</button>
+          </div>
+
+          <div class="score-group-editor" id="score-group-editor" hidden>
+            <p class="score-editor-note">Add up to 4 players in your group (saved locally on your device during Phase 1 testing):</p>
+            <div id="group-player-inputs" class="group-player-inputs"></div>
+            <div class="group-editor-actions">
+              <button type="button" class="sort-btn" id="btn-add-player">+ Add Player</button>
+              <button type="button" class="tour-btn-primary" id="btn-save-group">Save Group</button>
+            </div>
+          </div>
+
+          <div id="hole-entry-cards" class="hole-entry-grid"></div>
+
+          <div class="score-hole-footer">
+            <button type="button" class="tour-btn-secondary" id="btn-score-prev">&larr; Prev Hole</button>
+            <button type="button" class="tour-btn-primary" id="btn-save-advance">Save Hole &amp; Next &rarr;</button>
+          </div>
+        </article>
+
+        <article class="panel score-sheet-panel">
+          <div class="score-sheet-head">
+            <div>
+              <p class="eyebrow">Round Overview</p>
+              <h3 id="sheet-course-title">The Lowlands · 18-Hole Card</h3>
+            </div>
+            <div class="score-sheet-tools">
+              <button type="button" class="sort-btn" id="btn-export-json">Export JSON</button>
+              <button type="button" class="sort-btn" id="btn-reset-demo">Reset Demo</button>
+            </div>
+          </div>
+          <p class="score-sheet-hint">Tap any hole column to jump back and edit strokes, putts, or lost balls.</p>
+          <div id="live-scorecard-table" class="lb-table-wrap"></div>
+        </article>
+      </section>
+
+      <!-- TAB 3: LIVE LEADERBOARD & BLUFFS WIRE -->
+      <section id="ppanel-board" role="tabpanel" aria-labelledby="ptab-board" class="play-panel" hidden>
+        <div class="board-layout">
+          <div class="board-main">
+            <dl class="roster-stats live-kpi-stats" aria-label="Live tournament summary">
+              <div>
+                <dt>Lord of the Duffs</dt>
+                <dd id="kpi-lord">&mdash;</dd>
+                <dd class="roster-stat-sub" id="kpi-lord-sub">Highest score leads</dd>
+              </div>
+              <div>
+                <dt>Low Gross</dt>
+                <dd id="kpi-low">&mdash;</dd>
+                <dd class="roster-stat-sub" id="kpi-low-sub">Lowest score</dd>
+              </div>
+              <div>
+                <dt>Lost Balls</dt>
+                <dd id="kpi-lost">0</dd>
+                <dd class="roster-stat-sub" id="kpi-lost-sub">Donations to the bluffs</dd>
+              </div>
+            </dl>
+
+            <div class="board-controls">
+              <div class="sort-toggle" id="live-sort-toggle" role="group" aria-label="Sort live leaderboard">
+                <button type="button" class="sort-btn is-active" data-live-sort="lord" aria-pressed="true">Lord of the Duffs (High &rarr; Low)</button>
+                <button type="button" class="sort-btn" data-live-sort="low" aria-pressed="false">Low Gross (Low &rarr; High)</button>
+              </div>
+            </div>
+
+            <article class="panel lb-panel">
+              <div class="lb-table-wrap" id="live-leaderboard-wrap"></div>
+            </article>
+          </div>
+
+          <aside class="panel wire-panel">
+            <div class="wire-head">
+              <div>
+                <p class="eyebrow">Live Scoring Alerts</p>
+                <h3>The Bluffs Wire</h3>
+              </div>
+              <button type="button" class="sort-btn" id="btn-test-toast">Test Alert</button>
+            </div>
+            <p class="wire-sub">Automatically announces eagles, birdies, snowmen (8+), double-digit blowups (10+), and multi-lost-ball disasters.</p>
+            <ol class="wire-feed" id="wire-feed"></ol>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 4: TEE TIMES -->
+      <section id="ppanel-tees" role="tabpanel" aria-labelledby="ptab-tees" class="play-panel" hidden>
+        <article class="panel tees-intro-panel">
+          <div class="tees-head">
+            <div>
+              <p class="eyebrow">Foursome Signups · Phase 1 Demo</p>
+              <h2>2027 Tee-Time Signups</h2>
+            </div>
+            <div class="sort-toggle" id="tee-round-tabs" role="group" aria-label="Select round for tee times">
+              <button type="button" class="sort-btn is-active" data-tee-round="exhibition" aria-pressed="true">Exhibition (Sun)</button>
+              <button type="button" class="sort-btn" data-tee-round="lowlands" aria-pressed="false">R1 · Lowlands</button>
+              <button type="button" class="sort-btn" data-tee-round="highlands" aria-pressed="false">R2 · Highlands</button>
+            </div>
+          </div>
+          <p class="tees-note">Tap any open slot to claim a tee time (or tap a name to drop/swap). In Phase 2, these foursomes sync live across all phones via Firebase.</p>
+          <div id="tee-groups-grid" class="tee-groups-grid"></div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Duffs on the Bluffs Invitational</span>
+      <div class="footer-links">
+        <a href="./index.html">The Charter</a>
+        <a href="./attendees.html">The Field</a>
+        <a href="./history.html">The History</a>
+        <a href="./founders.html">The Founders</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./data/mn-courses-gps.js?v=1"></script>
+  <script src="./play.js?v=1" defer></script>
+  <script src="./pwa.js?v=2" defer></script>
+  <script src="./search.js?v=10" defer></script>
+  <script src="./tour.js?v=3" defer></script>
+</body>
+</html>

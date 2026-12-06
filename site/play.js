@@ -1,0 +1,1251 @@
+(() => {
+  'use strict';
+
+  const GPS_DATA = window.DUFFS_GPS;
+  if (!GPS_DATA || !GPS_DATA.courses) return;
+
+  const STORAGE_KEY = 'duffs-play-phase1-v1';
+  const COURSES = GPS_DATA.courses;
+
+  const DEFAULT_PLAYERS = ['Jeff Helget', 'Peter Griffin', 'Doug Moll', 'Kurt Bonham'];
+
+  const DEFAULT_TEE_TIMES = {
+    exhibition: [
+      { time: '1:00 PM', players: ['Jeff Helget', 'Kurt Bonham', '', ''] },
+      { time: '1:10 PM', players: ['Doug Moll', 'Peter Griffin', '', ''] },
+      { time: '1:20 PM', players: ['', '', '', ''] },
+      { time: '1:30 PM', players: ['', '', '', ''] },
+      { time: '1:40 PM', players: ['', '', '', ''] }
+    ],
+    lowlands: [
+      { time: '8:00 AM', players: ['Jeff Helget', 'Peter Griffin', 'Doug Moll', 'Kurt Bonham'] },
+      { time: '8:10 AM', players: ['Josh O’Connor', 'Nathan Guimont', '', ''] },
+      { time: '8:20 AM', players: ['Caleb Kaihoi', 'Rob Cayton', '', ''] },
+      { time: '8:30 AM', players: ['', '', '', ''] },
+      { time: '8:40 AM', players: ['', '', '', ''] }
+    ],
+    highlands: [
+      { time: '1:30 PM', players: ['Jeff Helget', 'Peter Griffin', 'Doug Moll', 'Kurt Bonham'] },
+      { time: '1:40 PM', players: ['Josh O’Connor', 'Nathan Guimont', '', ''] },
+      { time: '1:50 PM', players: ['', '', '', ''] },
+      { time: '2:00 PM', players: ['', '', '', ''] },
+      { time: '2:10 PM', players: ['', '', '', ''] }
+    ]
+  };
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function loadState() {
+    const fallback = {
+      activeTab: 'gps',
+      course: 'lowlands',
+      hole: 1,
+      liveSort: 'lord',
+      teeRound: 'exhibition',
+      players: [...DEFAULT_PLAYERS],
+      // scores[course][playerName][holeIndex 0..17] = { strokes, putts, lost }
+      scores: { lowlands: {}, highlands: {} },
+      wire: [
+        {
+          id: 'welcome-wire',
+          kind: 'info',
+          icon: '⛳',
+          text: 'Phase 1 Demo active — save any hole with a Birdie, Eagle, 8+, or 2+ Lost Balls to trigger live Bluffs Wire alerts!',
+          time: 'Ready'
+        }
+      ],
+      teeTimes: deepClone(DEFAULT_TEE_TIMES)
+    };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return {
+        ...fallback,
+        ...parsed,
+        scores: {
+          lowlands: (parsed.scores && parsed.scores.lowlands) || {},
+          highlands: (parsed.scores && parsed.scores.highlands) || {}
+        },
+        teeTimes: parsed.teeTimes || deepClone(DEFAULT_TEE_TIMES),
+        wire: Array.isArray(parsed.wire) && parsed.wire.length ? parsed.wire : fallback.wire
+      };
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, (ch) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[ch]));
+  }
+
+  function fmtToPar(n) {
+    if (n === 0) return 'E';
+    return n > 0 ? `+${n}` : `${n}`;
+  }
+
+  function distYards(lat1, lng1, lat2, lng2) {
+    const R = 6371000;
+    const toRad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * toRad;
+    const dLng = (lng2 - lng1) * toRad;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) *
+      Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return Math.round(R * c * 1.0936133);
+  }
+
+  function getActiveCourse() {
+    return COURSES[state.course] || COURSES.lowlands;
+  }
+
+  function getActiveHole() {
+    const c = getActiveCourse();
+    const idx = Math.max(0, Math.min(17, state.hole - 1));
+    return c.holes[idx];
+  }
+
+  function getPlayerHole(courseId, playerName, holeNum) {
+    const cMap = state.scores[courseId] || {};
+    const pArr = cMap[playerName] || [];
+    return pArr[holeNum - 1] || null;
+  }
+
+  function setPlayerHole(courseId, playerName, holeNum, entry) {
+    if (!state.scores[courseId]) state.scores[courseId] = {};
+    if (!Array.isArray(state.scores[courseId][playerName])) {
+      state.scores[courseId][playerName] = new Array(18).fill(null);
+    }
+    state.scores[courseId][playerName][holeNum - 1] = entry;
+  }
+
+  function scoreColorClass(strokes, par) {
+    if (typeof strokes !== 'number') return '';
+    const diff = strokes - par;
+    if (diff <= -2) return 'sc-eagle';
+    if (diff === -1) return 'sc-birdie';
+    if (strokes >= 10) return 'sc-blowup';
+    if (diff >= 3) return 'sc-triple';
+    if (diff === 2) return 'sc-double';
+    if (diff === 1) return 'sc-bogey';
+    return 'sc-par';
+  }
+
+  function scoreTagText(strokes, par) {
+    if (typeof strokes !== 'number') return 'Not entered';
+    const diff = strokes - par;
+    if (strokes === 1) return 'Hole-in-One!';
+    if (diff <= -2) return `${fmtToPar(diff)} · Eagle`;
+    if (diff === -1) return '-1 · Birdie';
+    if (diff === 0) return 'E · Par';
+    if (diff === 1) return '+1 · Bogey';
+    if (diff === 2) return '+2 · Double';
+    if (strokes >= 10) return `${fmtToPar(diff)} · Pure Glory`;
+    return `${fmtToPar(diff)}`;
+  }
+
+  // ---------- Live Scoring Wire & Toast Notifications ----------
+  function showToast(icon, text, kind) {
+    const stack = document.getElementById('wire-toast-stack');
+    if (!stack) return;
+    const toast = document.createElement('div');
+    toast.className = `wire-toast is-${kind || 'info'}`;
+    toast.innerHTML = `<span class="wire-toast-icon">${icon}</span><span class="wire-toast-text">${escapeHtml(text)}</span>`;
+    stack.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('is-in'));
+    setTimeout(() => {
+      toast.classList.remove('is-in');
+      setTimeout(() => toast.remove(), 260);
+    }, 4400);
+  }
+
+  function pushWireEvent(icon, text, kind, showBanner = true) {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    state.wire.unshift({
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      kind,
+      icon,
+      text,
+      time: timeStr
+    });
+    if (state.wire.length > 40) state.wire.length = 40;
+    saveState();
+    renderWire();
+    if (showBanner) showToast(icon, text, kind);
+  }
+
+  function evaluateHoleHighlights(courseShort, holeNum, par, playerName, entry) {
+    if (!entry || typeof entry.strokes !== 'number') return;
+    const diff = entry.strokes - par;
+    if (entry.strokes === 1) {
+      pushWireEvent('🏆', `${playerName} aced ${courseShort} #${holeNum}! Buy the clubhouse a round!`, 'good');
+    } else if (diff <= -2) {
+      pushWireEvent('🦅', `${playerName} drained an Eagle (${entry.strokes}) on ${courseShort} #${holeNum}!`, 'good');
+    } else if (diff === -1) {
+      pushWireEvent('🐦', `${playerName} carded a Birdie (${entry.strokes}) on ${courseShort} #${holeNum}!`, 'good');
+    } else if (entry.strokes >= 10) {
+      pushWireEvent('💥', `${playerName} posted a glorious ${entry.strokes} on ${courseShort} #${holeNum} — Lord of the Duffs pace!`, 'glory');
+    } else if (entry.strokes >= 8 && diff >= 3) {
+      pushWireEvent('⛄', `${playerName} built a snowman (${entry.strokes}) on ${courseShort} #${holeNum}.`, 'warn');
+    }
+
+    if (entry.lost >= 2) {
+      pushWireEvent('💦', `${playerName} donated ${entry.lost} golf balls to the bluffs on ${courseShort} #${holeNum}!`, 'warn');
+    }
+  }
+
+  // ---------- GPS & Interactive Satellite Map ----------
+  let map = null;
+  let holeLayers = null;
+  let playerMarker = null;
+  let accuracyCircle = null;
+  let targetMarker = null;
+  let sightLines = null;
+
+  let gpsMode = 'sim-tee'; // 'live' | 'sim-tee' | 'sim-fairway' | 'sim-custom'
+  let watchId = null;
+  let wakeLock = null;
+  let currentPos = null; // { lat, lng, acc }
+  let targetPos = null;  // { lat, lng }
+
+  function updateGpsHud() {
+    const hole = getActiveHole();
+    const backEl = document.getElementById('hud-back');
+    const centerEl = document.getElementById('hud-center');
+    const frontEl = document.getElementById('hud-front');
+    const hintEl = document.getElementById('gps-target-hint');
+    const clearBtn = document.getElementById('btn-clear-target');
+
+    if (!currentPos || !hole) {
+      if (backEl) backEl.textContent = '—';
+      if (centerEl) centerEl.textContent = '—';
+      if (frontEl) frontEl.textContent = '—';
+      return;
+    }
+
+    const dFront = distYards(currentPos.lat, currentPos.lng, hole.front[0], hole.front[1]);
+    const dCenter = distYards(currentPos.lat, currentPos.lng, hole.center[0], hole.center[1]);
+    const dBack = distYards(currentPos.lat, currentPos.lng, hole.back[0], hole.back[1]);
+
+    if (frontEl) frontEl.textContent = String(dFront);
+    if (centerEl) centerEl.textContent = String(dCenter);
+    if (backEl) backEl.textContent = String(dBack);
+
+    if (sightLines) sightLines.clearLayers();
+    if (targetPos && map && window.L) {
+      const toTarget = distYards(currentPos.lat, currentPos.lng, targetPos.lat, targetPos.lng);
+      const targetToGreen = distYards(targetPos.lat, targetPos.lng, hole.center[0], hole.center[1]);
+      if (hintEl) {
+        hintEl.innerHTML = `<strong>Target:</strong> ${toTarget} yd from ball &middot; <strong>${targetToGreen} yd</strong> left to center of green`;
+      }
+      if (clearBtn) clearBtn.hidden = false;
+
+      window.L.polyline(
+        [[currentPos.lat, currentPos.lng], [targetPos.lat, targetPos.lng]],
+        { color: '#f2d393', weight: 2.5, dashArray: '6 6', opacity: 0.95 }
+      ).addTo(sightLines);
+      window.L.polyline(
+        [[targetPos.lat, targetPos.lng], [hole.center[0], hole.center[1]]],
+        { color: '#ffffff', weight: 2, dashArray: '4 6', opacity: 0.85 }
+      ).addTo(sightLines);
+    } else {
+      if (hintEl) {
+        hintEl.textContent = 'Tap anywhere on the satellite map to measure layup distance & yards left to the green. Drag the blue dot in Sim mode to test from any spot.';
+      }
+      if (clearBtn) clearBtn.hidden = true;
+    }
+  }
+
+  function setPlayerPosition(lat, lng, acc, labelText, draggable) {
+    currentPos = { lat, lng, acc };
+    const statusPill = document.getElementById('gps-status-pill');
+    if (statusPill && labelText) statusPill.textContent = labelText;
+
+    if (map && window.L) {
+      if (playerMarker) {
+        playerMarker.setLatLng([lat, lng]);
+        if (draggable) playerMarker.dragging.enable();
+        else playerMarker.dragging.disable();
+      } else {
+        const icon = window.L.divIcon({
+          className: 'gps-player-dot',
+          iconSize: [22, 22],
+          iconAnchor: [11, 11],
+          html: '<span></span>'
+        });
+        playerMarker = window.L.marker([lat, lng], { icon, draggable: Boolean(draggable), zIndexOffset: 500 }).addTo(map);
+        playerMarker.on('drag', (e) => {
+          const ll = e.target.getLatLng();
+          currentPos = { lat: ll.lat, lng: ll.lng, acc: null };
+          gpsMode = 'sim-custom';
+          const pill = document.getElementById('gps-status-pill');
+          if (pill) pill.textContent = 'Simulated · Dragged';
+          updateGpsButtons();
+          updateGpsHud();
+        });
+      }
+
+      if (accuracyCircle) {
+        accuracyCircle.remove();
+        accuracyCircle = null;
+      }
+      if (typeof acc === 'number' && acc > 0 && acc < 120) {
+        accuracyCircle = window.L.circle([lat, lng], {
+          radius: acc,
+          color: '#60a5fa',
+          fillColor: '#60a5fa',
+          fillOpacity: 0.16,
+          weight: 1.5
+        }).addTo(map);
+      }
+    }
+
+    updateGpsHud();
+  }
+
+  function updateGpsButtons() {
+    const liveBtn = document.getElementById('btn-live-gps');
+    const teeBtn = document.getElementById('btn-sim-tee');
+    const fwBtn = document.getElementById('btn-sim-fairway');
+    if (liveBtn) liveBtn.classList.toggle('is-active', gpsMode === 'live');
+    if (teeBtn) teeBtn.classList.toggle('is-active', gpsMode === 'sim-tee');
+    if (fwBtn) fwBtn.classList.toggle('is-active', gpsMode === 'sim-fairway');
+  }
+
+  function stopLiveWatch() {
+    if (watchId !== null && 'geolocation' in navigator) {
+      navigator.geolocation.clearWatch(watchId);
+      watchId = null;
+    }
+  }
+
+  function activateSimPosition(where) {
+    stopLiveWatch();
+    const hole = getActiveHole();
+    if (!hole) return;
+    if (where === 'fairway') {
+      gpsMode = 'sim-fairway';
+      setPlayerPosition(hole.fairway[0], hole.fairway[1], null, 'Simulated · Fairway', true);
+    } else {
+      gpsMode = 'sim-tee';
+      setPlayerPosition(hole.tee[0], hole.tee[1], null, 'Simulated · Tee', true);
+    }
+    updateGpsButtons();
+  }
+
+  function activateLiveGps() {
+    if (!('geolocation' in navigator)) {
+      showToast('📍', 'Geolocation is not supported in this browser — using Sim mode.', 'warn');
+      return;
+    }
+    stopLiveWatch();
+    gpsMode = 'live';
+    updateGpsButtons();
+    const pill = document.getElementById('gps-status-pill');
+    if (pill) pill.textContent = 'Locating GPS…';
+
+    watchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        const accYds = Math.round((pos.coords.accuracy || 0) * 1.0936);
+        const courseDist = distYards(lat, lng, GPS_DATA.clubhouse[0], GPS_DATA.clubhouse[1]);
+        const label = courseDist > 4000
+          ? `Live GPS (±${accYds} yd · ${(courseDist / 1760).toFixed(1)} mi away)`
+          : `Live GPS · ±${accYds} yd`;
+        setPlayerPosition(lat, lng, pos.coords.accuracy, label, false);
+      },
+      (err) => {
+        const msg = err.code === 1
+          ? 'Location permission denied — switched back to Sim mode.'
+          : 'Could not lock GPS signal — switched back to Sim mode.';
+        showToast('📍', msg, 'warn');
+        activateSimPosition('tee');
+      },
+      { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 }
+    );
+  }
+
+  function initMapIfNeeded() {
+    const container = document.getElementById('golf-gps-map');
+    if (!container || map || !window.L) return;
+
+    map = window.L.map(container, {
+      zoomControl: true,
+      attributionControl: true,
+      maxZoom: 19
+    });
+
+    // High-resolution satellite imagery (Esri World Imagery)
+    window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Imagery &copy; Esri &middot; Geometry &copy; OpenStreetMap'
+    }).addTo(map);
+
+    holeLayers = window.L.layerGroup().addTo(map);
+    sightLines = window.L.layerGroup().addTo(map);
+
+    map.on('click', (e) => {
+      targetPos = { lat: e.latlng.lat, lng: e.latlng.lng };
+      if (targetMarker) {
+        targetMarker.setLatLng(e.latlng);
+      } else {
+        const tIcon = window.L.divIcon({
+          className: 'gps-target-pin',
+          iconSize: [24, 24],
+          iconAnchor: [12, 12],
+          html: '<span></span>'
+        });
+        targetMarker = window.L.marker(e.latlng, { icon: tIcon, zIndexOffset: 450 }).addTo(map);
+      }
+      updateGpsHud();
+    });
+
+    drawActiveHoleOnMap();
+  }
+
+  function drawActiveHoleOnMap() {
+    const hole = getActiveHole();
+    if (!hole) return;
+
+    // Clear target when changing holes
+    targetPos = null;
+    if (targetMarker) {
+      targetMarker.remove();
+      targetMarker = null;
+    }
+
+    if (gpsMode !== 'live') {
+      const targetSim = gpsMode === 'sim-fairway' ? 'fairway' : 'tee';
+      activateSimPosition(targetSim);
+    }
+
+    if (!map || !window.L || !holeLayers) return;
+    holeLayers.clearLayers();
+
+    // Hole routing centerline
+    if (hole.route && hole.route.length >= 2) {
+      window.L.polyline(hole.route, {
+        color: '#ffffff',
+        weight: 2,
+        opacity: 0.45,
+        dashArray: '5 7'
+      }).addTo(holeLayers);
+    }
+
+    // Exact putting green polygon from OpenStreetMap
+    if (hole.green && hole.green.length >= 3) {
+      window.L.polygon(hole.green, {
+        color: '#f2d393',
+        weight: 2,
+        fillColor: '#4ade80',
+        fillOpacity: 0.24
+      }).addTo(holeLayers);
+    }
+
+    // Tee marker
+    const teeIcon = window.L.divIcon({
+      className: 'gps-tee-badge',
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
+      html: 'T'
+    });
+    window.L.marker(hole.tee, { icon: teeIcon, interactive: false }).addTo(holeLayers);
+
+    // Front & Back edge dots
+    const edgeIcon = (lbl) => window.L.divIcon({
+      className: 'gps-edge-dot',
+      iconSize: [16, 16],
+      iconAnchor: [8, 8],
+      html: lbl
+    });
+    window.L.marker(hole.front, { icon: edgeIcon('F'), interactive: false }).addTo(holeLayers);
+    window.L.marker(hole.back, { icon: edgeIcon('B'), interactive: false }).addTo(holeLayers);
+
+    // Center green flag pin
+    const flagIcon = window.L.divIcon({
+      className: 'gps-flag-pin',
+      iconSize: [26, 26],
+      iconAnchor: [13, 22],
+      html: '⛳'
+    });
+    window.L.marker(hole.center, { icon: flagIcon, interactive: false, zIndexOffset: 300 }).addTo(holeLayers);
+
+    // Fit map bounds around the entire hole cleanly
+    const boundsPts = [hole.tee, hole.front, hole.center, hole.back, ...(hole.route || [])];
+    const bounds = window.L.latLngBounds(boundsPts);
+    map.fitBounds(bounds, { padding: [36, 36], maxZoom: 18 });
+
+    updateGpsHud();
+  }
+
+  // ---------- Render Shared Course & Hole Bar ----------
+  function renderCourseBar() {
+    const course = getActiveCourse();
+    const hole = getActiveHole();
+    if (!course || !hole) return;
+
+    document.querySelectorAll('[data-course]').forEach((btn) => {
+      const active = btn.dataset.course === state.course;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    const titleEl = document.getElementById('hole-title');
+    const metaEl = document.getElementById('hole-meta');
+    if (titleEl) titleEl.textContent = `Hole ${hole.number}`;
+    if (metaEl) metaEl.textContent = `Par ${hole.par} · ${hole.yards} yd · Hcp ${hole.hcp}`;
+
+    const strip = document.getElementById('hole-strip');
+    if (strip) {
+      strip.innerHTML = course.holes.map((h) => {
+        const active = h.number === state.hole;
+        const anyScored = state.players.some((p) => {
+          const e = getPlayerHole(state.course, p, h.number);
+          return e && typeof e.strokes === 'number';
+        });
+        return `
+          <button type="button" class="hole-pill${active ? ' is-active' : ''}${anyScored ? ' is-scored' : ''}" data-hole-num="${h.number}" aria-pressed="${active}">
+            <strong>${h.number}</strong>
+            <small>P${h.par}</small>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Update GPS side quick card
+    const quickHeading = document.getElementById('gps-quick-heading');
+    if (quickHeading) quickHeading.textContent = `${course.short} · Hole ${hole.number} (Par ${hole.par})`;
+
+    const bgLink = document.getElementById('gps-bluegolf-link');
+    if (bgLink) bgLink.href = course.bluegolf;
+
+    const quickSummary = document.getElementById('gps-quick-summary');
+    if (quickSummary) {
+      quickSummary.innerHTML = state.players.map((p) => {
+        const entry = getPlayerHole(state.course, p, hole.number);
+        const val = entry && typeof entry.strokes === 'number'
+          ? `<span class="sc-val ${scoreColorClass(entry.strokes, hole.par)}">${entry.strokes}</span>`
+          : '<span class="gps-unscored">—</span>';
+        const extras = entry && (entry.putts || entry.lost)
+          ? `<small>${entry.putts || 0}p${entry.lost ? ` · ${entry.lost} lost` : ''}</small>`
+          : '';
+        return `<div class="gps-quick-row"><span>${escapeHtml(p)}</span><div class="gps-quick-val">${extras}${val}</div></div>`;
+      }).join('');
+    }
+
+    const pinNotice = document.getElementById('gps-pin-notice');
+    if (pinNotice) {
+      const greenDepth = distYards(hole.front[0], hole.front[1], hole.back[0], hole.back[1]);
+      pinNotice.textContent = `Green depth: ~${greenDepth} yd · White tees: ${hole.yards} yd (OSM green geometry)`;
+    }
+  }
+
+  // ---------- Scorecard Entry & 18-Hole Table ----------
+  // Working draft for current hole before Save & Advance
+  let holeDraft = {};
+
+  function loadHoleDraft() {
+    const hole = getActiveHole();
+    holeDraft = {};
+    state.players.forEach((p) => {
+      const existing = getPlayerHole(state.course, p, hole.number);
+      holeDraft[p] = existing
+        ? { strokes: existing.strokes, putts: existing.putts || 0, lost: existing.lost || 0, saved: true }
+        : { strokes: null, putts: 2, lost: 0, saved: false };
+    });
+  }
+
+  function renderScorecardEntry() {
+    const course = getActiveCourse();
+    const hole = getActiveHole();
+    const heading = document.getElementById('score-hole-heading');
+    if (heading) heading.textContent = `${course.short} · Hole ${hole.number} · Par ${hole.par} (${hole.yards} yd)`;
+
+    const grid = document.getElementById('hole-entry-cards');
+    if (!grid) return;
+
+    grid.innerHTML = state.players.map((player, idx) => {
+      const d = holeDraft[player] || { strokes: null, putts: 2, lost: 0 };
+      const strokes = d.strokes;
+      const cls = scoreColorClass(strokes, hole.par);
+      const tag = scoreTagText(strokes, hole.par);
+
+      const quickVals = [
+        { label: 'Birdie', val: Math.max(1, hole.par - 1) },
+        { label: 'Par', val: hole.par },
+        { label: 'Bogey', val: hole.par + 1 },
+        { label: 'Double', val: hole.par + 2 },
+        { label: '+3', val: hole.par + 3 }
+      ];
+
+      return `
+        <div class="hole-player-card" data-player-idx="${idx}">
+          <div class="hole-player-top">
+            <strong>${escapeHtml(player)}</strong>
+            <span class="hole-score-tag ${cls}">${escapeHtml(tag)}</span>
+          </div>
+
+          <div class="hole-quick-chips">
+            ${quickVals.map((q) => `
+              <button type="button" class="hole-qchip${strokes === q.val ? ' is-active' : ''}" data-pidx="${idx}" data-quick-strokes="${q.val}">
+                <span>${q.label}</span>
+                <small>${q.val}</small>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="hole-steppers">
+            <div class="stepper-box">
+              <span class="stepper-lbl">Strokes</span>
+              <div class="stepper-ctrl">
+                <button type="button" class="step-btn" data-pidx="${idx}" data-field="strokes" data-delta="-1" aria-label="Decrease strokes">&minus;</button>
+                <span class="step-val ${cls}">${strokes !== null ? strokes : '—'}</span>
+                <button type="button" class="step-btn" data-pidx="${idx}" data-field="strokes" data-delta="1" aria-label="Increase strokes">+</button>
+              </div>
+            </div>
+
+            <div class="stepper-box">
+              <span class="stepper-lbl">Putts</span>
+              <div class="stepper-ctrl">
+                <button type="button" class="step-btn" data-pidx="${idx}" data-field="putts" data-delta="-1" aria-label="Decrease putts">&minus;</button>
+                <span class="step-val">${d.putts}</span>
+                <button type="button" class="step-btn" data-pidx="${idx}" data-field="putts" data-delta="1" aria-label="Increase putts">+</button>
+              </div>
+            </div>
+
+            <div class="stepper-box">
+              <span class="stepper-lbl">Lost Balls</span>
+              <div class="stepper-ctrl">
+                <button type="button" class="step-btn" data-pidx="${idx}" data-field="lost" data-delta="-1" aria-label="Decrease lost balls">&minus;</button>
+                <span class="step-val${d.lost > 0 ? ' is-lost' : ''}">${d.lost}</span>
+                <button type="button" class="step-btn" data-pidx="${idx}" data-field="lost" data-delta="1" aria-label="Increase lost balls">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderScoreSheetTable() {
+    const course = getActiveCourse();
+    const title = document.getElementById('sheet-course-title');
+    if (title) title.textContent = `${course.name} · 18-Hole Card`;
+
+    const wrap = document.getElementById('live-scorecard-table');
+    if (!wrap) return;
+
+    const holes = course.holes;
+    const front = holes.slice(0, 9);
+    const back = holes.slice(9, 18);
+    const frontPar = front.reduce((s, h) => s + h.par, 0);
+    const backPar = back.reduce((s, h) => s + h.par, 0);
+
+    const headerCells = (arr) => arr.map((h) => `
+      <th><button type="button" class="sheet-hole-btn${h.number === state.hole ? ' is-active' : ''}" data-jump-hole="${h.number}">${h.number}</button></th>
+    `).join('');
+
+    const parCells = (arr) => arr.map((h) => `<td>${h.par}</td>`).join('');
+
+    const playerRows = state.players.map((p) => {
+      let fSum = 0, bSum = 0, fCount = 0, bCount = 0, putts = 0, lost = 0;
+      const cellHtml = (arr, isFront) => arr.map((h) => {
+        const e = getPlayerHole(state.course, p, h.number);
+        if (!e || typeof e.strokes !== 'number') return '<td class="sc-empty">&mdash;</td>';
+        if (isFront) { fSum += e.strokes; fCount++; } else { bSum += e.strokes; bCount++; }
+        putts += e.putts || 0;
+        lost += e.lost || 0;
+        return `<td><span class="sc-val ${scoreColorClass(e.strokes, h.par)}">${e.strokes}</span></td>`;
+      }).join('');
+
+      const fHtml = cellHtml(front, true);
+      const bHtml = cellHtml(back, false);
+      const tot = fCount + bCount > 0 ? fSum + bSum : '—';
+      return `
+        <tr>
+          <th class="sheet-player-col">${escapeHtml(p)}</th>
+          ${fHtml}
+          <td class="sc-sum-val">${fCount ? fSum : '—'}</td>
+          ${bHtml}
+          <td class="sc-sum-val">${bCount ? bSum : '—'}</td>
+          <td class="sc-sum-val">${tot}</td>
+          <td>${putts || '—'}</td>
+          <td>${lost || '—'}</td>
+        </tr>
+      `;
+    }).join('');
+
+    wrap.innerHTML = `
+      <table class="sc-table live-sheet-table">
+        <thead>
+          <tr>
+            <th class="sheet-player-col">Hole</th>
+            ${headerCells(front)}
+            <th class="sc-sum">Out</th>
+            ${headerCells(back)}
+            <th class="sc-sum">In</th>
+            <th class="sc-sum">Tot</th>
+            <th>Putts</th>
+            <th>Lost</th>
+          </tr>
+          <tr class="sc-par-row">
+            <th class="sheet-player-col">Par</th>
+            ${parCells(front)}
+            <td class="sc-sum">${frontPar}</td>
+            ${parCells(back)}
+            <td class="sc-sum">${backPar}</td>
+            <td class="sc-sum">${frontPar + backPar}</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+          </tr>
+        </thead>
+        <tbody>${playerRows}</tbody>
+      </table>
+    `;
+  }
+
+  function saveCurrentHole(advance) {
+    const course = getActiveCourse();
+    const hole = getActiveHole();
+    let anyChanged = false;
+
+    state.players.forEach((p) => {
+      const d = holeDraft[p];
+      if (!d || typeof d.strokes !== 'number') return;
+      const prev = getPlayerHole(state.course, p, hole.number);
+      const isNewOrChanged = !prev || prev.strokes !== d.strokes || prev.lost !== d.lost || prev.putts !== d.putts;
+      const entry = { strokes: d.strokes, putts: d.putts || 0, lost: d.lost || 0 };
+      setPlayerHole(state.course, p, hole.number, entry);
+      if (isNewOrChanged) {
+        anyChanged = true;
+        evaluateHoleHighlights(course.short, hole.number, hole.par, p, entry);
+      }
+    });
+
+    if (!anyChanged) {
+      // Auto-fill Par for unscored players only if user hit Save without tapping? Better: notify softly
+      const anyEntered = state.players.some((p) => holeDraft[p] && typeof holeDraft[p].strokes === 'number');
+      if (!anyEntered) {
+        showToast('📝', `Tap a score (like Par or +) before saving Hole ${hole.number}.`, 'info');
+        return;
+      }
+    }
+
+    saveState();
+
+    if (advance) {
+      if (state.hole < 18) {
+        state.hole++;
+      } else if (state.course === 'lowlands') {
+        state.course = 'highlands';
+        state.hole = 1;
+        showToast('⛳', 'Lowlands complete! Switched to Round 2 · The Highlands.', 'good');
+      } else {
+        showToast('🏆', 'All 36 holes scored! Check the Live Leaderboard.', 'good');
+      }
+      saveState();
+      loadHoleDraft();
+      drawActiveHoleOnMap();
+    }
+
+    renderAll();
+  }
+
+  // ---------- Group Editor ----------
+  function renderGroupEditor() {
+    const wrap = document.getElementById('group-player-inputs');
+    if (!wrap) return;
+    wrap.innerHTML = state.players.map((name, idx) => `
+      <div class="group-input-row">
+        <input type="text" class="group-name-input" value="${escapeHtml(name)}" placeholder="Player ${idx + 1} name" data-group-idx="${idx}">
+        ${state.players.length > 1 ? `<button type="button" class="group-rm-btn" data-rm-player="${idx}" aria-label="Remove player">&times;</button>` : ''}
+      </div>
+    `).join('');
+  }
+
+  // ---------- Live Leaderboard & Bluffs Wire ----------
+  function computeLeaderboard() {
+    const allNames = new Set(state.players);
+    ['lowlands', 'highlands'].forEach((cid) => {
+      Object.keys(state.scores[cid] || {}).forEach((n) => allNames.add(n));
+    });
+
+    const rows = Array.from(allNames).map((name) => {
+      const calcRound = (cid) => {
+        const holes = COURSES[cid].holes;
+        let gross = 0, parPlayed = 0, played = 0, putts = 0, lost = 0;
+        const cards = [];
+        holes.forEach((h) => {
+          const e = getPlayerHole(cid, name, h.number);
+          if (e && typeof e.strokes === 'number') {
+            gross += e.strokes;
+            parPlayed += h.par;
+            played++;
+            putts += e.putts || 0;
+            lost += e.lost || 0;
+            cards.push(e.strokes);
+          } else {
+            cards.push(null);
+          }
+        });
+        return { gross, parPlayed, played, putts, lost, cards };
+      };
+
+      const r1 = calcRound('lowlands');
+      const r2 = calcRound('highlands');
+      const totalPlayed = r1.played + r2.played;
+      const gross = r1.gross + r2.gross;
+      const toPar = gross - (r1.parPlayed + r2.parPlayed);
+      const putts = r1.putts + r2.putts;
+      const lost = r1.lost + r2.lost;
+      return { name, r1, r2, totalPlayed, gross, toPar, putts, lost };
+    });
+
+    rows.sort((a, b) => {
+      if (a.totalPlayed === 0 && b.totalPlayed === 0) return a.name.localeCompare(b.name);
+      if (a.totalPlayed === 0) return 1;
+      if (b.totalPlayed === 0) return -1;
+      return state.liveSort === 'lord' ? b.gross - a.gross : a.gross - b.gross;
+    });
+
+    return rows;
+  }
+
+  function renderLeaderboard() {
+    const rows = computeLeaderboard();
+    const scored = rows.filter((r) => r.totalPlayed > 0);
+    const totalLost = rows.reduce((s, r) => s + r.lost, 0);
+
+    const kpiLord = document.getElementById('kpi-lord');
+    const kpiLordSub = document.getElementById('kpi-lord-sub');
+    const kpiLow = document.getElementById('kpi-low');
+    const kpiLowSub = document.getElementById('kpi-low-sub');
+    const kpiLost = document.getElementById('kpi-lost');
+
+    if (scored.length) {
+      const byHigh = [...scored].sort((a, b) => b.gross - a.gross);
+      const byLow = [...scored].sort((a, b) => a.gross - b.gross);
+      if (kpiLord) kpiLord.textContent = String(byHigh[0].gross);
+      if (kpiLordSub) kpiLordSub.textContent = `${byHigh[0].name} (Thru ${byHigh[0].totalPlayed})`;
+      if (kpiLow) kpiLow.textContent = String(byLow[0].gross);
+      if (kpiLowSub) kpiLowSub.textContent = `${byLow[0].name} (${fmtToPar(byLow[0].toPar)})`;
+    } else {
+      if (kpiLord) kpiLord.textContent = '—';
+      if (kpiLordSub) kpiLordSub.textContent = 'Enter holes on Scorecard';
+      if (kpiLow) kpiLow.textContent = '—';
+      if (kpiLowSub) kpiLowSub.textContent = 'No scores posted yet';
+    }
+    if (kpiLost) kpiLost.textContent = String(totalLost);
+
+    document.querySelectorAll('[data-live-sort]').forEach((btn) => {
+      const active = btn.dataset.liveSort === state.liveSort;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    const wrap = document.getElementById('live-leaderboard-wrap');
+    if (!wrap) return;
+
+    const trs = rows.map((r, idx) => {
+      const isLeader = idx === 0 && r.totalPlayed > 0 && state.liveSort === 'lord';
+      const r1Text = r.r1.played ? `${r.r1.gross}` : '—';
+      const r2Text = r.r2.played ? `${r.r2.gross}` : '—';
+      const totText = r.totalPlayed ? `${r.gross}` : '—';
+      const toParText = r.totalPlayed ? fmtToPar(r.toPar) : '—';
+      const thruText = r.totalPlayed === 36 ? 'F' : (r.totalPlayed ? String(r.totalPlayed) : '—');
+      return `
+        <tr class="lb-row${isLeader ? ' is-lord' : ''}">
+          <td class="lb-pos">${r.totalPlayed ? idx + 1 : '—'}</td>
+          <td class="lb-player">
+            <span class="lb-name">${escapeHtml(r.name)}</span>
+            ${isLeader ? '<span class="lord-pill">Lord Pace</span>' : ''}
+          </td>
+          <td class="lb-num">${thruText}</td>
+          <td class="lb-num lb-hide-sm">${r1Text}</td>
+          <td class="lb-num lb-hide-sm">${r2Text}</td>
+          <td class="lb-num lb-total">${totText}</td>
+          <td class="lb-num">${toParText}</td>
+          <td class="lb-num lb-hide-md">${r.putts || '—'}</td>
+          <td class="lb-num">${r.lost ? `<span class="lost-pill">${r.lost}</span>` : '0'}</td>
+        </tr>
+      `;
+    }).join('');
+
+    wrap.innerHTML = `
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th class="lb-pos">#</th>
+            <th>Player</th>
+            <th class="lb-num">Thru</th>
+            <th class="lb-num lb-hide-sm">R1</th>
+            <th class="lb-num lb-hide-sm">R2</th>
+            <th class="lb-num">Tot</th>
+            <th class="lb-num">Par</th>
+            <th class="lb-num lb-hide-md">Putts</th>
+            <th class="lb-num">Lost</th>
+          </tr>
+        </thead>
+        <tbody>${trs}</tbody>
+      </table>
+    `;
+  }
+
+  function renderWire() {
+    const feed = document.getElementById('wire-feed');
+    if (!feed) return;
+    feed.innerHTML = state.wire.map((ev) => `
+      <li class="wire-item is-${ev.kind || 'info'}">
+        <span class="wire-icon" aria-hidden="true">${ev.icon}</span>
+        <div class="wire-copy">
+          <p>${escapeHtml(ev.text)}</p>
+          <small>${escapeHtml(ev.time)}</small>
+        </div>
+      </li>
+    `).join('');
+  }
+
+  // ---------- Tee Times Demo Tab ----------
+  function renderTeeTimes() {
+    document.querySelectorAll('[data-tee-round]').forEach((btn) => {
+      const active = btn.dataset.teeRound === state.teeRound;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    const grid = document.getElementById('tee-groups-grid');
+    if (!grid) return;
+
+    const groups = state.teeTimes[state.teeRound] || [];
+    grid.innerHTML = groups.map((g, gIdx) => {
+      const filled = g.players.filter(Boolean).length;
+      const slotsHtml = g.players.map((p, sIdx) => {
+        if (p) {
+          return `
+            <li class="tee-slot is-filled">
+              <span>${escapeHtml(p)}</span>
+              <button type="button" class="tee-drop-btn" data-tee-drop="${gIdx}:${sIdx}" aria-label="Remove ${escapeHtml(p)}">&times;</button>
+            </li>
+          `;
+        }
+        return `
+          <li class="tee-slot is-open">
+            <button type="button" class="tee-claim-btn" data-tee-claim="${gIdx}:${sIdx}">+ Claim Spot</button>
+          </li>
+        `;
+      }).join('');
+
+      return `
+        <article class="panel tee-group-card">
+          <div class="tee-group-head">
+            <span class="tee-time-pill">${escapeHtml(g.time)}</span>
+            <span class="tee-spots-left">${filled}/4 filled</span>
+          </div>
+          <ul class="tee-slot-list" role="list">${slotsHtml}</ul>
+        </article>
+      `;
+    }).join('');
+  }
+
+  // ---------- Tab Navigation ----------
+  function selectTab(tab) {
+    state.activeTab = tab;
+    saveState();
+
+    document.querySelectorAll('[data-play-tab]').forEach((btn) => {
+      const active = btn.dataset.playTab === tab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    ['gps', 'score', 'board', 'tees'].forEach((id) => {
+      const panel = document.getElementById(`ppanel-${id}`);
+      if (panel) panel.hidden = id !== tab;
+    });
+
+    const courseBar = document.getElementById('play-course-bar');
+    if (courseBar) courseBar.hidden = !(tab === 'gps' || tab === 'score');
+
+    if (tab === 'gps') {
+      initMapIfNeeded();
+      if (map) {
+        setTimeout(() => {
+          map.invalidateSize();
+          drawActiveHoleOnMap();
+        }, 50);
+      }
+    }
+  }
+
+  function renderAll() {
+    renderCourseBar();
+    renderScorecardEntry();
+    renderScoreSheetTable();
+    renderLeaderboard();
+    renderWire();
+    renderTeeTimes();
+  }
+
+  // ---------- Event Wiring ----------
+  function bindEvents() {
+    document.querySelectorAll('[data-play-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => selectTab(btn.dataset.playTab));
+    });
+
+    document.querySelectorAll('[data-course]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.course === btn.dataset.course) return;
+        state.course = btn.dataset.course;
+        state.hole = 1;
+        saveState();
+        loadHoleDraft();
+        renderAll();
+        drawActiveHoleOnMap();
+      });
+    });
+
+    const stepHole = (delta) => {
+      state.hole = ((state.hole - 1 + delta + 18) % 18) + 1;
+      saveState();
+      loadHoleDraft();
+      renderAll();
+      drawActiveHoleOnMap();
+    };
+
+    document.getElementById('hole-prev')?.addEventListener('click', () => stepHole(-1));
+    document.getElementById('hole-next')?.addEventListener('click', () => stepHole(1));
+    document.getElementById('btn-score-prev')?.addEventListener('click', () => stepHole(-1));
+
+    document.getElementById('hole-strip')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-hole-num]');
+      if (!btn) return;
+      state.hole = Number(btn.dataset.holeNum);
+      saveState();
+      loadHoleDraft();
+      renderAll();
+      drawActiveHoleOnMap();
+    });
+
+    // GPS controls
+    document.getElementById('btn-live-gps')?.addEventListener('click', activateLiveGps);
+    document.getElementById('btn-sim-tee')?.addEventListener('click', () => activateSimPosition('tee'));
+    document.getElementById('btn-sim-fairway')?.addEventListener('click', () => activateSimPosition('fairway'));
+    document.getElementById('btn-clear-target')?.addEventListener('click', () => {
+      targetPos = null;
+      if (targetMarker) { targetMarker.remove(); targetMarker = null; }
+      updateGpsHud();
+    });
+    document.getElementById('btn-jump-score')?.addEventListener('click', () => selectTab('score'));
+
+    // Screen Wake Lock toggle
+    document.getElementById('btn-wake-lock')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      if (!('wakeLock' in navigator)) {
+        showToast('📱', 'Screen Wake Lock is not supported on this browser.', 'info');
+        return;
+      }
+      try {
+        if (wakeLock) {
+          await wakeLock.release();
+          wakeLock = null;
+          btn.classList.remove('is-active');
+          btn.setAttribute('aria-pressed', 'false');
+        } else {
+          wakeLock = await navigator.wakeLock.request('screen');
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-pressed', 'true');
+          wakeLock.addEventListener('release', () => {
+            wakeLock = null;
+            btn.classList.remove('is-active');
+            btn.setAttribute('aria-pressed', 'false');
+          });
+        }
+      } catch (_) {
+        showToast('📱', 'Could not enable Keep Awake on this device.', 'info');
+      }
+    });
+
+    // Scorecard entry interactions
+    document.getElementById('hole-entry-cards')?.addEventListener('click', (e) => {
+      const hole = getActiveHole();
+      const qBtn = e.target.closest('[data-quick-strokes]');
+      if (qBtn) {
+        const player = state.players[Number(qBtn.dataset.pidx)];
+        if (!player) return;
+        holeDraft[player].strokes = Number(qBtn.dataset.quickStrokes);
+        renderScorecardEntry();
+        return;
+      }
+
+      const sBtn = e.target.closest('[data-delta]');
+      if (sBtn) {
+        const player = state.players[Number(sBtn.dataset.pidx)];
+        const field = sBtn.dataset.field;
+        const delta = Number(sBtn.dataset.delta);
+        if (!player || !holeDraft[player]) return;
+        if (field === 'strokes') {
+          const cur = holeDraft[player].strokes === null ? hole.par : holeDraft[player].strokes;
+          holeDraft[player].strokes = Math.max(1, Math.min(20, cur + delta));
+        } else if (field === 'putts') {
+          holeDraft[player].putts = Math.max(0, Math.min(10, (holeDraft[player].putts || 0) + delta));
+        } else if (field === 'lost') {
+          holeDraft[player].lost = Math.max(0, Math.min(10, (holeDraft[player].lost || 0) + delta));
+        }
+        renderScorecardEntry();
+      }
+    });
+
+    document.getElementById('btn-save-advance')?.addEventListener('click', () => saveCurrentHole(true));
+
+    // Sheet hole jump
+    document.getElementById('live-scorecard-table')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-jump-hole]');
+      if (!btn) return;
+      state.hole = Number(btn.dataset.jumpHole);
+      saveState();
+      loadHoleDraft();
+      renderAll();
+      drawActiveHoleOnMap();
+      document.getElementById('score-hole-heading')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Group editor
+    const editorEl = document.getElementById('score-group-editor');
+    document.getElementById('btn-edit-group')?.addEventListener('click', () => {
+      if (!editorEl) return;
+      editorEl.hidden = !editorEl.hidden;
+      if (!editorEl.hidden) renderGroupEditor();
+    });
+
+    document.getElementById('group-player-inputs')?.addEventListener('click', (e) => {
+      const rm = e.target.closest('[data-rm-player]');
+      if (!rm) return;
+      const idx = Number(rm.dataset.rmPlayer);
+      if (state.players.length > 1) {
+        state.players.splice(idx, 1);
+        renderGroupEditor();
+      }
+    });
+
+    document.getElementById('btn-add-player')?.addEventListener('click', () => {
+      if (state.players.length >= 4) {
+        showToast('⛳', 'Maximum of 4 players per foursome.', 'info');
+        return;
+      }
+      state.players.push(`Duff ${state.players.length + 1}`);
+      renderGroupEditor();
+    });
+
+    document.getElementById('btn-save-group')?.addEventListener('click', () => {
+      const inputs = Array.from(document.querySelectorAll('.group-name-input'));
+      const names = inputs.map((inp) => inp.value.trim()).filter(Boolean);
+      if (!names.length) return;
+      state.players = names.slice(0, 4);
+      saveState();
+      if (editorEl) editorEl.hidden = true;
+      loadHoleDraft();
+      renderAll();
+    });
+
+    // Export JSON & Reset Demo
+    document.getElementById('btn-export-json')?.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), players: state.players, scores: state.scores }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'duffs-2027-live-export.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('btn-reset-demo')?.addEventListener('click', () => {
+      if (!window.confirm('Clear all local demo scores and reset the Bluffs Wire?')) return;
+      state.scores = { lowlands: {}, highlands: {} };
+      state.wire = [{ id: 'reset', kind: 'info', icon: '⛳', text: 'Demo round reset — ready for Hole 1!', time: 'Now' }];
+      state.hole = 1;
+      saveState();
+      loadHoleDraft();
+      renderAll();
+      drawActiveHoleOnMap();
+    });
+
+    // Live leaderboard sort & Test Alert
+    document.querySelectorAll('[data-live-sort]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.liveSort = btn.dataset.liveSort;
+        saveState();
+        renderLeaderboard();
+      });
+    });
+
+    const sampleAlerts = [
+      { icon: '🐦', text: 'Jeff Helget drained a Birdie (3) on Lowlands #1!', kind: 'good' },
+      { icon: '💥', text: 'Nathan Guimont carded an iconic 12 on Highlands #10 — Lord of the Duffs pace!', kind: 'glory' },
+      { icon: '💦', text: 'Kurt Bonham donated 3 golf balls to the bluffs on Lowlands #9!', kind: 'warn' }
+    ];
+    let alertCycle = 0;
+    document.getElementById('btn-test-toast')?.addEventListener('click', () => {
+      const a = sampleAlerts[alertCycle % sampleAlerts.length];
+      alertCycle++;
+      pushWireEvent(a.icon, a.text, a.kind, true);
+    });
+
+    // Tee Times tabs & claiming
+    document.querySelectorAll('[data-tee-round]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.teeRound = btn.dataset.teeRound;
+        saveState();
+        renderTeeTimes();
+      });
+    });
+
+    document.getElementById('tee-groups-grid')?.addEventListener('click', (e) => {
+      const claimBtn = e.target.closest('[data-tee-claim]');
+      if (claimBtn) {
+        const [gIdx, sIdx] = claimBtn.dataset.teeClaim.split(':').map(Number);
+        const name = window.prompt('Enter your name to claim this tee time:', state.players[0] || '');
+        if (!name || !name.trim()) return;
+        state.teeTimes[state.teeRound][gIdx].players[sIdx] = name.trim();
+        saveState();
+        renderTeeTimes();
+        showToast('🕒', `${name.trim()} joined the ${state.teeTimes[state.teeRound][gIdx].time} group!`, 'good');
+        return;
+      }
+
+      const dropBtn = e.target.closest('[data-tee-drop]');
+      if (dropBtn) {
+        const [gIdx, sIdx] = dropBtn.dataset.teeDrop.split(':').map(Number);
+        const removed = state.teeTimes[state.teeRound][gIdx].players[sIdx];
+        state.teeTimes[state.teeRound][gIdx].players[sIdx] = '';
+        saveState();
+        renderTeeTimes();
+        showToast('🕒', `Removed ${removed} from ${state.teeTimes[state.teeRound][gIdx].time}.`, 'info');
+      }
+    });
+  }
+
+  loadHoleDraft();
+  bindEvents();
+  renderAll();
+  selectTab(state.activeTab || 'gps');
+})();
