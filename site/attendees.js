@@ -166,13 +166,15 @@
         const alumPill = alumYears
           ? `<a class="alum-tag" href="./history.html" title="${escapeHtml(alumTitle)}">Duffs Alum</a>`
           : '';
+        const tagsHtml = (founderPill || alumPill)
+          ? `<div class="roster-tags">${founderPill}${alumPill}</div>`
+          : '';
         const exhibClass = `exhib-pill exhib-${entry.exhibition.key}`;
         return `
           <li class="roster-row">
-            <div class="roster-person">
+            <div class="roster-main">
               <span class="roster-name">${escapeHtml(entry.name)}</span>
-              ${founderPill}
-              ${alumPill}
+              ${tagsHtml}
             </div>
             <span class="${exhibClass}" title="${escapeHtml(entry.exhibition.detail)}">${escapeHtml(entry.exhibition.label)}</span>
           </li>
@@ -199,7 +201,7 @@
     if (tentative.length) {
       const items = tentative.map((entry) => `
         <li class="roster-row">
-          <div class="roster-person">
+          <div class="roster-main">
             <span class="roster-name">${escapeHtml(entry.name)}</span>
           </div>
           <span class="exhib-pill exhib-maybe">Tentative</span>
