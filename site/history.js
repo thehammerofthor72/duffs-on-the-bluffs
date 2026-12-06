@@ -333,11 +333,19 @@
     const boardEl = document.getElementById('scoreboard-app');
     if (!tabsEl || !boardEl) return;
 
-    tabsEl.innerHTML = data.events.map((ev) => `
+    const activeTabsHtml = data.events.map((ev) => `
       <button type="button" class="year-tab${ev.year === activeYear ? ' is-active' : ''}" data-year-tab="${ev.year}" aria-pressed="${ev.year === activeYear}">
         ${ev.year} <small>${escapeHtml(ev.edition)}</small>
       </button>
     `).join('');
+
+    const preSquabbitHtml = [2023, 2022].map((yr) => `
+      <span class="year-tab is-archived" aria-disabled="true" title="Pre-Squabbit era — no digital scorebook on file">
+        ${yr} <small>Pre-Squabbit</small>
+      </span>
+    `).join('');
+
+    tabsEl.innerHTML = activeTabsHtml + preSquabbitHtml;
 
     tabsEl.querySelectorAll('[data-year-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {

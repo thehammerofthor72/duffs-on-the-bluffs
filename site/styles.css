@@ -907,6 +907,15 @@ a:hover { text-decoration-color: var(--accent); }
 .year-tab small { color: var(--muted); font-size: .72rem; font-weight: 700; }
 .year-tab.is-active, .sort-btn.is-active { border-color: var(--pine); background: var(--pine); color: var(--white); }
 .year-tab.is-active small { color: var(--gold); }
+.year-tab.is-archived {
+  border-style: dashed;
+  background: var(--paper);
+  color: var(--muted);
+  cursor: default;
+  user-select: none;
+  opacity: .84;
+}
+.year-tab.is-archived small { font-weight: 650; }
 .sort-btn { font-size: .78rem; padding-inline: .85rem; }
 
 .lb-panel { padding: 0; overflow: hidden; }
