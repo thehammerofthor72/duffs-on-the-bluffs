@@ -1247,7 +1247,7 @@
       if (kpiLowSub) kpiLowSub.textContent = `${byLow[0].name} (${fmtToPar(byLow[0].toPar)})`;
     } else {
       if (kpiLord) kpiLord.textContent = '—';
-      if (kpiLordSub) kpiLordSub.textContent = isExhib ? 'Score Sun · Red Wing GC' : 'Enter holes on Scorecard';
+      if (kpiLordSub) kpiLordSub.textContent = isExhib ? 'Score Exhibition Round' : 'Enter holes on Scorecard';
       if (kpiLow) kpiLow.textContent = '—';
       if (kpiLowSub) kpiLowSub.textContent = 'No scores posted yet';
     }
