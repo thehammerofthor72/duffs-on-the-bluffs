@@ -117,23 +117,26 @@ a:hover { text-decoration-color: var(--accent); }
   color: var(--white);
 }
 
-.hero-art { position: relative; z-index: -1; height: clamp(10.5rem, 68vw, 21rem); }
-.hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 36%; }
+.hero-art { position: relative; z-index: 1; height: clamp(16.5rem, 78vw, 24rem); overflow: hidden; }
+.hero-art .hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: 48% 26%; }
 .hero-art::after {
-  content: ''; position: absolute; inset: 0;
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    linear-gradient(180deg, rgb(13 43 33 / .28) 0%, rgb(13 43 33 / 0) 20%, rgb(13 43 33 / 0) 52%, rgb(13 43 33 / .75) 80%, var(--pine-2) 100%);
+    linear-gradient(180deg, rgb(13 43 33 / .22) 0%, rgb(13 43 33 / 0) 18%, rgb(13 43 33 / 0) 44%, rgb(13 43 33 / .76) 76%, var(--pine-2) 100%);
 }
 
 .hero-copy {
   display: flex; flex-direction: column; gap: .9rem;
-  width: min(100% - 2 * var(--gutter), 72rem); margin: -3.25rem auto 0;
+  width: min(100% - 2 * var(--gutter), 72rem); margin: .6rem auto 0;
   padding-block: 0 3.4rem;
 }
 
 .duffs-logo {
-  width: clamp(10.4rem, 47vw, 12.5rem); height: auto; margin-inline-start: -.35rem;
-  filter: drop-shadow(0 4px 10px rgb(0 0 0 / .3));
+  position: absolute; z-index: 2;
+  inset: auto auto .65rem 50%; transform: translateX(-50%);
+  width: clamp(11.5rem, 58vw, 17rem); height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 16px rgb(0 0 0 / .55));
 }
 
 .hero .eyebrow { color: var(--gold); }
@@ -1298,17 +1301,23 @@ a:hover { text-decoration-color: var(--accent); }
 
 @media (min-width: 960px) {
   [id] { scroll-margin-block-start: 7rem; }
-  .hero { grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); min-height: 38rem; background: var(--pine); }
+  .hero { grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); min-height: 34rem; background: var(--pine); }
   .hero-art { position: relative; height: auto; grid-column: 2; grid-row: 1; }
-  .hero-art img { height: 100%; object-position: 46% 42%; }
-  .hero-art::after { background: linear-gradient(180deg, rgb(13 43 33 / .16), rgb(13 43 33 / 0) 28%); box-shadow: inset 6px 0 0 var(--gold-2); }
+  .hero-art .hero-photo { height: 100%; object-position: 48% 28%; }
+  .hero-art::after {
+    background: linear-gradient(180deg, rgb(13 43 33 / .16) 0%, rgb(13 43 33 / 0) 24%, rgb(13 43 33 / 0) 48%, rgb(13 43 33 / .64) 76%, rgb(13 43 33 / .92) 100%);
+    box-shadow: inset 6px 0 0 var(--gold-2);
+  }
   .hero-copy {
     grid-column: 1; grid-row: 1;
     width: auto; margin: 0;
     padding: 3.25rem clamp(2rem, 4vw, 3.5rem) 3.5rem max(var(--gutter), (100vw - 72rem) / 2);
     justify-content: center; gap: 2rem;
   }
-  .duffs-logo { width: min(100%, 29.25rem); margin-inline-start: -.4rem; }
+  .duffs-logo {
+    inset: auto auto 1.4rem 50%;
+    width: min(76%, 24rem);
+  }
   .hero h1 { font-size: clamp(4.6rem, 6.5vw, 6.6rem); }
   .hero-date-row { margin-block-start: 1.4rem; }
   .hero-date { padding: .6rem 1.25rem; font-size: 1.2rem; }
