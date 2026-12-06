@@ -856,14 +856,33 @@ a:hover { text-decoration-color: var(--accent); }
 .honor-name { color: var(--pine); font-family: var(--serif); font-size: 1.18rem; font-weight: 700; }
 .honor-score { color: var(--ink); font-weight: 800; font-size: .92rem; font-variant-numeric: tabular-nums; }
 .honor-score small { color: var(--muted); font-weight: 700; }
-.honor-jump {
+.honor-booby {
+  margin-block-start: .35rem;
+  padding-block-start: .35rem;
+  border-block-start: 1px dashed rgb(154 116 52 / .35);
+  color: #6e4e16; font-size: .78rem; line-height: 1.3;
+}
+.honor-booby strong { color: var(--pine); font-weight: 800; }
+.honor-actions {
+  display: grid; grid-template-columns: 1fr auto; gap: .45rem;
   margin-block-start: auto;
-  padding: .55rem .85rem;
+}
+.honor-jump {
+  padding: .55rem .75rem;
   border: 1px solid var(--line-2); border-radius: .6rem;
   background: #fff; color: var(--pine);
-  font: 750 .8rem/1.2 var(--sans); cursor: pointer;
+  font: 750 .78rem/1.2 var(--sans); cursor: pointer;
 }
 .honor-jump:hover, .honor-card.is-active .honor-jump { border-color: var(--pine); background: var(--pine); color: var(--gold); }
+.honor-photos {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .55rem .75rem;
+  border: 1px solid var(--line-2); border-radius: .6rem;
+  background: var(--paper); color: var(--pine);
+  font: 750 .78rem/1.2 var(--sans); text-decoration: none; white-space: nowrap;
+}
+.honor-photos:hover { border-color: var(--accent); background: var(--gold); color: var(--pine-2); }
+.honor-photos-full { grid-column: 1 / -1; }
 .honor-legacy-note { margin: .1rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.35; }
 .honor-archive-pill {
   margin-block-start: auto;
@@ -1006,7 +1025,124 @@ a:hover { text-decoration-color: var(--accent); }
 .record-gold .record-stat { color: var(--accent); }
 .record-sub { color: var(--muted); font-size: .84rem; font-weight: 600; }
 .record-who { margin-block-start: .35rem; color: var(--ink); font-weight: 750; font-size: .92rem; }
-.career-section { border-block-end: 0; }
+.photos-section { border-block-end: 0; }
+
+/* ---------- Photo Archive & Lightbox ---------- */
+.photo-subhead { margin-block-end: .9rem; }
+.photo-subhead h3 { font-size: clamp(1.2rem, 2.5vw, 1.45rem); }
+.photo-subhead p { margin-block-start: .25rem; color: var(--muted); font-size: .92rem; max-width: 62ch; }
+.photo-highlights-block {
+  margin-block-start: 1.75rem;
+  padding-block-start: 1.75rem;
+  border-block-start: 1px solid var(--line-2);
+}
+.album-links {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem;
+}
+.album-card {
+  display: flex; align-items: center; gap: .8rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line-2); border-radius: var(--radius);
+  background: var(--panel); box-shadow: var(--shadow);
+  text-decoration: none;
+}
+.album-card:hover { border-color: var(--pine); background: var(--pine); color: var(--white); }
+.album-year {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .35rem .6rem; border-radius: .55rem;
+  background: var(--pine); color: var(--gold);
+  font-family: var(--serif); font-size: 1.05rem; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.album-card:hover .album-year { background: var(--gold); color: var(--pine-2); }
+.album-meta { display: grid; gap: .1rem; min-width: 0; }
+.album-meta strong { color: var(--pine); font-size: .88rem; font-weight: 800; line-height: 1.2; }
+.album-meta small { color: var(--muted); font-size: .74rem; font-weight: 650; }
+.album-card:hover .album-meta strong { color: var(--white); }
+.album-card:hover .album-meta small { color: var(--gold); }
+
+.photo-filter-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem;
+  margin-block-end: 1rem;
+}
+.photo-filters { display: flex; flex-wrap: wrap; gap: .4rem; }
+.photo-filter-album {
+  color: var(--pine); font-size: .82rem; font-weight: 800; white-space: nowrap;
+}
+.photo-filter-album:hover { color: var(--accent); }
+
+.photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.photo-card {
+  padding: 0; overflow: hidden; cursor: pointer;
+  display: flex; flex-direction: column;
+}
+.photo-card:hover { border-color: var(--accent); }
+.photo-thumb {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--pine-2);
+}
+.photo-thumb img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .25s ease;
+}
+.photo-card:hover .photo-thumb img { transform: scale(1.03); }
+.photo-year-badge {
+  position: absolute; inset: .6rem auto auto .6rem;
+  padding: .16rem .5rem; border-radius: 999px;
+  background: rgb(13 43 33 / .82); color: var(--gold);
+  font-size: .68rem; font-weight: 800; letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+}
+.photo-card figcaption {
+  padding: .75rem .9rem;
+  color: var(--muted); font-size: .82rem; font-weight: 600; line-height: 1.35;
+}
+
+.lightbox {
+  max-width: min(94vw, 62rem); width: 100%;
+  padding: 0; border: 0; border-radius: var(--radius);
+  background: var(--pine-2); color: var(--white);
+  box-shadow: 0 24px 64px rgb(0 0 0 / .65);
+  overflow: hidden;
+}
+.lightbox::backdrop { background: rgb(8 24 18 / .84); backdrop-filter: blur(4px); }
+.lightbox-frame { position: relative; display: grid; }
+.lightbox-close {
+  position: absolute; inset: .65rem .65rem auto auto; z-index: 2;
+  width: 2.35rem; height: 2.35rem; border: 1px solid rgb(255 255 255 / .22); border-radius: 999px;
+  background: rgb(13 43 33 / .8); color: var(--white);
+  font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.lightbox-close:hover { background: var(--gold); color: var(--pine-2); border-color: var(--gold); }
+.lightbox-stage {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  background: #0a1f18; min-height: 16rem;
+}
+.lightbox-stage img { max-width: 100%; max-height: 74vh; width: auto; height: auto; object-fit: contain; }
+.lightbox-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 2.5rem; height: 2.5rem; border: 1px solid rgb(255 255 255 / .22); border-radius: 999px;
+  background: rgb(13 43 33 / .75); color: var(--white);
+  font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.lightbox-nav:hover { background: var(--gold); color: var(--pine-2); border-color: var(--gold); }
+.lightbox-prev { inset-inline-start: .65rem; }
+.lightbox-next { inset-inline-end: .65rem; }
+.lightbox-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem;
+  padding: .85rem 1.15rem; background: var(--pine-2);
+  border-block-start: 1px solid rgb(255 255 255 / .12);
+}
+.lightbox-bar p { color: rgb(255 253 248 / .9); font-size: .88rem; }
+.lightbox-album-link {
+  color: var(--gold); font-size: .8rem; font-weight: 800; text-decoration: none; white-space: nowrap;
+}
+.lightbox-album-link:hover { text-decoration: underline; }
+
+@media (min-width: 820px) {
+  .album-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 @media (max-width: 619px) {
   .lb-hide-sm { display: none; }
