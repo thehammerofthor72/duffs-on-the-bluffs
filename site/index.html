@@ -4,6 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The Sixth Annual Duffs on the Bluffs Invitational trip charter for May 23–24, 2027, in Red Wing, Minnesota.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Duffs on the Bluffs Invitational">
+  <meta property="og:title" content="Duffs on the Bluffs Invitational | 2027 Trip Charter">
+  <meta property="og:description" content="Sixth Annual trip charter for May 23–24, 2027 in Red Wing, Minnesota — itinerary, courses, live weather, and essentials.">
+  <meta property="og:url" content="https://duffs.apperly.dev/">
+  <meta property="og:image" content="https://duffs.apperly.dev/images/duffs-header-1120.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#12382b">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +20,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="./styles.css?v=12">
 </head>
 <body id="top">
   <a class="skip-link" href="#itinerary">Skip to itinerary</a>
@@ -41,7 +48,10 @@
         <div class="hero-title">
           <p class="eyebrow">Sixth Annual</p>
           <h1 id="page-title">Duffs on the Bluffs <span>Invitational</span></h1>
-          <p class="hero-date"><time datetime="2027-05-23">May 23</time>–<time datetime="2027-05-24">24, 2027</time></p>
+          <div class="hero-date-row">
+            <p class="hero-date"><time datetime="2027-05-23">May 23</time>–<time datetime="2027-05-24">24, 2027</time></p>
+            <span id="hero-countdown" class="hero-countdown" hidden></span>
+          </div>
         </div>
       </div>
     </section>
@@ -70,7 +80,13 @@
 
     <section class="itinerary-band">
       <div class="container section-pad" id="itinerary">
-        <h2>Trip Itinerary</h2>
+        <div class="itinerary-head">
+          <h2>Trip Itinerary</h2>
+          <a class="cal-btn" href="./duffs-2027.ics" download="duffs-on-the-bluffs-2027.ics">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="3" x2="16" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="3" x2="8" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
+            Add to Calendar
+          </a>
+        </div>
         <div class="day-grid">
           <article class="day">
             <header>
@@ -78,7 +94,7 @@
               <h3>The Pre-Game</h3>
             </header>
             <ol class="agenda">
-              <li><span class="agenda-time">2:03 PM</span><a href="#exhibition">Exhibition Round</a></li>
+              <li><span class="agenda-time">Afternoon</span><a href="#exhibition">Exhibition Round</a></li>
               <li><span class="agenda-time">Evening</span><a href="#banquet">The Duffs Banquet</a></li>
             </ol>
           </article>
@@ -88,9 +104,9 @@
               <h3>The Main Event</h3>
             </header>
             <ol class="agenda">
-              <li><span class="agenda-time">8:20 AM</span><a href="#lowlands">Round 1 · The Lowlands</a></li>
+              <li><span class="agenda-time">Morning</span><a href="#lowlands">Round 1 · The Lowlands</a></li>
               <li><span class="agenda-time">Between rounds</span><a href="#lunch">Clubhouse lunch</a></li>
-              <li><span class="agenda-time">1:40 PM</span><a href="#highlands">Round 2 · The Highlands</a></li>
+              <li><span class="agenda-time">Afternoon</span><a href="#highlands">Round 2 · The Highlands</a></li>
               <li><span class="agenda-time">Evening</span><a href="#monday-dinner">Monday Night Dinner (Optional)</a></li>
             </ol>
           </article>
@@ -132,12 +148,7 @@
             </ul>
             <div class="times-panel">
               <h3>Tee times</h3>
-              <ul class="tee-times">
-                <li><time datetime="2027-05-23T14:03:00-05:00">2:03 PM</time></li>
-                <li><time datetime="2027-05-23T14:10:00-05:00">2:10 PM</time></li>
-                <li><time datetime="2027-05-23T14:17:00-05:00">2:17 PM</time></li>
-                <li><time datetime="2027-05-23T14:24:00-05:00">2:24 PM</time> <small>if needed</small></li>
-              </ul>
+              <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
             </div>
           </article>
           <article class="panel" id="banquet">
@@ -223,13 +234,7 @@
             </div>
             <div class="round-tee-times">
               <h4>Tee times</h4>
-              <ul class="tee-times">
-                <li><time datetime="2027-05-24T08:20:00-05:00">8:20 AM</time></li>
-                <li><time datetime="2027-05-24T08:30:00-05:00">8:30 AM</time></li>
-                <li><time datetime="2027-05-24T08:40:00-05:00">8:40 AM</time></li>
-                <li><time datetime="2027-05-24T08:50:00-05:00">8:50 AM</time></li>
-                <li><time datetime="2027-05-24T09:00:00-05:00">9:00 AM</time></li>
-              </ul>
+              <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
             </div>
           </article>
 
@@ -256,13 +261,7 @@
             </div>
             <div class="round-tee-times">
               <h4>Tee times</h4>
-              <ul class="tee-times">
-                <li><time datetime="2027-05-24T13:40:00-05:00">1:40 PM</time></li>
-                <li><time datetime="2027-05-24T13:50:00-05:00">1:50 PM</time></li>
-                <li><time datetime="2027-05-24T14:00:00-05:00">2:00 PM</time></li>
-                <li><time datetime="2027-05-24T14:10:00-05:00">2:10 PM</time></li>
-                <li><time datetime="2027-05-24T14:20:00-05:00">2:20 PM</time></li>
-              </ul>
+              <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
             </div>
           </article>
 
@@ -307,8 +306,11 @@
 
       <div class="detail-grid trip-details">
         <section class="charter-section" id="packing">
-          <div class="section-heading"><h2>Essentials to Pack</h2></div>
-          <ul class="packing-list" role="list">
+          <div class="section-heading packing-heading">
+            <h2>Essentials to Pack</h2>
+            <div id="packing-meta" class="packing-meta"></div>
+          </div>
+          <ul class="packing-list" id="packing-list" role="list">
             <li>Golf clubs, balls, tees, glove, shoes</li>
             <li>Golf apparel (the more eclectic the better!)</li>
             <li>Rain gear</li>
@@ -364,6 +366,7 @@
     </div>
   </footer>
   <script src="./weather.js" defer></script>
+  <script src="./charter.js" defer></script>
   <script src="./pwa.js" defer></script>
 </body>
 </html>
