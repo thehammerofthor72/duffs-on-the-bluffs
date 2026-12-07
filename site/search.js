@@ -855,7 +855,7 @@
     initStickyBrandMorph();
   }
 
-  // Smoothly shrink & glide the hero Duffs logo into the sticky desktop header nav on scroll
+  // Smoothly shrink & glide the hero Duffs logo into the sticky header bar on scroll (desktop & mobile)
   function initStickyBrandMorph() {
     const heroLogo = document.querySelector('.duffs-logo, .subpage-logo');
     const heroSection = document.querySelector('.hero, .subpage-hero');
@@ -864,9 +864,12 @@
     const siteNav = document.querySelector('.site-nav');
     if (!heroLogo || !heroSection || !navStack || !navInner || !siteNav) return;
 
+    const currentPage = getCurrentPageFile();
+    const isHome = currentPage === 'index.html';
+
+    // Desktop sticky nav logo slot
     const brandLink = document.createElement('a');
     brandLink.className = 'nav-brand-logo';
-    const isHome = getCurrentPageFile() === 'index.html';
     brandLink.href = isHome ? '#top' : './index.html';
     brandLink.setAttribute('aria-label', isHome ? 'Back to top — Duffs on the Bluffs' : 'Duffs on the Bluffs home');
     const brandImg = document.createElement('img');
@@ -877,11 +880,34 @@
     brandLink.appendChild(brandImg);
     navInner.insertBefore(brandLink, navInner.firstChild);
 
+    // Mobile compact sticky header bar (< 960px)
+    const mobileBar = document.createElement('div');
+    mobileBar.className = 'mobile-brand-bar';
+    const mobilePages = [
+      { file: 'index.html', label: 'Charter' },
+      { file: 'attendees.html', label: 'Field' },
+      { file: 'history.html', label: 'History' },
+      { file: 'founders.html', label: 'Founders' }
+    ];
+    mobileBar.innerHTML = `
+      <a class="mobile-brand-logo" href="${isHome ? '#top' : './index.html'}" aria-label="${isHome ? 'Back to top — Duffs on the Bluffs' : 'Duffs on the Bluffs home'}">
+        <img src="./images/duffs-logo-440.webp" width="440" height="250" alt="">
+      </a>
+      <nav class="mobile-brand-links" aria-label="Quick navigation">
+        ${mobilePages.map((p) => `<a href="./${p.file}"${p.file === currentPage ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}
+      </nav>
+    `;
+    document.body.appendChild(mobileBar);
+    const mobileLogoLink = mobileBar.querySelector('.mobile-brand-logo');
+    const mobileLogoImg = mobileBar.querySelector('.mobile-brand-logo img');
+
     if (isHome) {
-      brandLink.addEventListener('click', (e) => {
+      const scrollTop = (e) => {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      };
+      brandLink.addEventListener('click', scrollTop);
+      if (mobileLogoLink) mobileLogoLink.addEventListener('click', scrollTop);
     }
 
     const flyer = document.createElement('img');
@@ -899,59 +925,117 @@
       heroLogo.style.visibility = '';
       brandLink.style.setProperty('--brand-p', '0');
       brandLink.classList.remove('is-docked');
+      mobileBar.style.setProperty('--mbar-p', '0');
+      mobileBar.classList.remove('is-active');
+      if (mobileLogoLink) mobileLogoLink.classList.remove('is-docked');
       flyer.classList.remove('is-flying');
     }
 
     function update() {
       rafId = 0;
-      if (!desktopMql.matches) {
-        resetAll();
-        return;
-      }
-
+      const isDesktop = desktopMql.matches;
       const heroRect = heroSection.getBoundingClientRect();
       const endY = Math.max(120, heroRect.bottom + window.scrollY);
       const y = Math.max(0, window.scrollY);
       const rawP = Math.max(0, Math.min(1, y / endY));
 
-      // Reduced motion: simple dock toggle without flight animation
+      if (isDesktop) {
+        // Ensure mobile bar is cleared on desktop
+        mobileBar.style.setProperty('--mbar-p', '0');
+        mobileBar.classList.remove('is-active');
+        if (mobileLogoLink) mobileLogoLink.classList.remove('is-docked');
+
+        if (reducedMql.matches) {
+          flyer.classList.remove('is-flying');
+          heroLogo.style.visibility = '';
+          const docked = rawP >= 0.85;
+          brandLink.style.setProperty('--brand-p', docked ? '1' : '0');
+          brandLink.classList.toggle('is-docked', docked);
+          return;
+        }
+
+        if (rawP <= 0.002) {
+          resetAll();
+          return;
+        }
+
+        const t = rawP * rawP * (3 - 2 * rawP);
+        brandLink.style.setProperty('--brand-p', t.toFixed(4));
+
+        if (rawP >= 0.998) {
+          heroLogo.style.visibility = 'hidden';
+          flyer.classList.remove('is-flying');
+          brandLink.classList.add('is-docked');
+          return;
+        }
+
+        brandLink.classList.remove('is-docked');
+        const hRect = heroLogo.getBoundingClientRect();
+        if (!hRect.width || !hRect.height) return;
+
+        const dockRect = brandLink.getBoundingClientRect();
+        const navRect = siteNav.getBoundingClientRect();
+        const targetW = parseFloat(window.getComputedStyle(brandImg).width) || 72;
+        const aspect = hRect.height / hRect.width;
+        const targetH = targetW * aspect;
+        const targetLeft = dockRect.left;
+        const targetTop = navRect.top + (navRect.height - targetH) / 2;
+
+        const curLeft = hRect.left + (targetLeft - hRect.left) * t;
+        const curTop = hRect.top + (targetTop - hRect.top) * t;
+        const scale = (hRect.width + (targetW - hRect.width) * t) / hRect.width;
+
+        heroLogo.style.visibility = 'hidden';
+        flyer.style.width = `${hRect.width}px`;
+        flyer.style.height = `${hRect.height}px`;
+        flyer.style.transform = `translate3d(${curLeft.toFixed(2)}px, ${curTop.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        flyer.classList.add('is-flying');
+        return;
+      }
+
+      // Mobile (< 960px): glide hero logo smoothly into the compact sticky mobile brand bar
+      brandLink.style.setProperty('--brand-p', '0');
+      brandLink.classList.remove('is-docked');
+
       if (reducedMql.matches) {
         flyer.classList.remove('is-flying');
         heroLogo.style.visibility = '';
         const docked = rawP >= 0.85;
-        brandLink.style.setProperty('--brand-p', docked ? '1' : '0');
-        brandLink.classList.toggle('is-docked', docked);
+        mobileBar.style.setProperty('--mbar-p', docked ? '1' : '0');
+        mobileBar.classList.toggle('is-active', docked);
+        if (mobileLogoLink) mobileLogoLink.classList.toggle('is-docked', docked);
         return;
       }
 
-      if (rawP <= 0.002) {
+      if (rawP <= 0.005) {
         resetAll();
         return;
       }
 
-      // Smooth cubic ease for width expansion & flight interpolation
       const t = rawP * rawP * (3 - 2 * rawP);
-      brandLink.style.setProperty('--brand-p', t.toFixed(4));
+      // Slide mobile bar down gently during the second half of the hero scroll
+      const barP = Math.max(0, Math.min(1, (rawP - 0.3) / 0.7));
+      const barEase = barP * barP * (3 - 2 * barP);
+      mobileBar.style.setProperty('--mbar-p', barEase.toFixed(4));
+      mobileBar.classList.toggle('is-active', barEase > 0.6);
 
-      if (rawP >= 0.998) {
+      if (rawP >= 0.995) {
         heroLogo.style.visibility = 'hidden';
         flyer.classList.remove('is-flying');
-        brandLink.classList.add('is-docked');
+        if (mobileLogoLink) mobileLogoLink.classList.add('is-docked');
         return;
       }
 
-      // Mid-flight: hide original hero logo & docked img, glide GPU flyer smoothly between exact rects
-      brandLink.classList.remove('is-docked');
+      if (mobileLogoLink) mobileLogoLink.classList.remove('is-docked');
       const hRect = heroLogo.getBoundingClientRect();
-      if (!hRect.width || !hRect.height) return;
+      if (!hRect.width || !hRect.height || !mobileLogoLink || !mobileLogoImg) return;
 
-      const dockRect = brandLink.getBoundingClientRect();
-      const navRect = siteNav.getBoundingClientRect();
-      const targetW = parseFloat(window.getComputedStyle(brandImg).width) || 72;
+      const barH = mobileBar.offsetHeight || 50;
+      const targetW = parseFloat(window.getComputedStyle(mobileLogoImg).width) || 56;
       const aspect = hRect.height / hRect.width;
       const targetH = targetW * aspect;
-      const targetLeft = dockRect.left;
-      const targetTop = navRect.top + (navRect.height - targetH) / 2;
+      const targetLeft = mobileLogoLink.offsetLeft;
+      const targetTop = (barH - targetH) / 2;
 
       const curLeft = hRect.left + (targetLeft - hRect.left) * t;
       const curTop = hRect.top + (targetTop - hRect.top) * t;

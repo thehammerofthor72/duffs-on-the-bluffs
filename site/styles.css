@@ -1888,13 +1888,91 @@ a:hover { text-decoration-color: var(--accent); }
   .main-event-flow > *::before { inset-inline-start: -2.2rem; }
 }
 
-/* Scroll-shrinking Duffs logo flight clone (desktop sticky header) */
-.nav-brand-logo { display: none; }
+/* Scroll-shrinking Duffs logo flight clone + mobile compact sticky bar */
+@media (max-width: 959px) {
+  .site-nav a.nav-brand-logo { display: none; }
+}
+
+.mobile-brand-bar {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 24;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem;
+  height: 3.15rem;
+  padding: .3rem max(.65rem, env(safe-area-inset-right)) .3rem max(.65rem, env(safe-area-inset-left));
+  background: rgb(239 231 211 / .94);
+  border-block-end: 1px solid var(--line-2);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  box-shadow: 0 4px 18px -10px rgb(12 36 28 / .35);
+  transform: translate3d(0, calc((1 - var(--mbar-p, 0)) * -105%), 0);
+  opacity: var(--mbar-p, 0);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.mobile-brand-bar.is-active { pointer-events: auto; }
+.mobile-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 3.5rem;
+  opacity: 0;
+  pointer-events: none;
+  text-decoration: none;
+}
+.mobile-brand-logo.is-docked {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mobile-brand-logo img {
+  display: block;
+  width: 3.5rem;
+  height: auto;
+  filter: drop-shadow(0 1px 3px rgb(12 36 28 / .32));
+}
+.mobile-brand-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .28rem;
+  min-width: 0;
+}
+.mobile-brand-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.9rem;
+  padding: .2rem .5rem;
+  border-radius: 999px;
+  border: 1px solid rgb(18 56 43 / .14);
+  background: rgb(18 56 43 / .06);
+  color: var(--pine);
+  font: 800 .72rem/1 var(--sans);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.mobile-brand-links a[aria-current="page"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--gold);
+}
+@media (max-width: 959px) {
+  [id] { scroll-margin-block-start: 4rem; }
+}
+@media (min-width: 960px) {
+  .mobile-brand-bar { display: none; }
+}
+
 .scroll-brand-flyer {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 25;
+  z-index: 26;
   margin: 0;
   padding: 0;
   pointer-events: none;
@@ -2565,6 +2643,21 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .sc-blowup { background: rgb(232 114 92 / .24); color: #ffb3a6; }
 
   .activities li { color: var(--ink); }
+  .mobile-brand-bar {
+    background: rgb(12 36 28 / .94);
+    border-block-end-color: var(--line-2);
+    box-shadow: 0 6px 22px -8px rgb(0 0 0 / .6);
+  }
+  .mobile-brand-links a {
+    background: rgb(255 255 255 / .08);
+    border-color: rgb(242 211 147 / .2);
+    color: var(--ink);
+  }
+  .mobile-brand-links a[aria-current="page"] {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--pine-2);
+  }
   .banquet-col-head h4,
   .banquet-rest-copy strong,
   .banquet-potluck-points strong,
