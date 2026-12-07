@@ -1,6 +1,6 @@
 # Duffs on the Bluffs
 
-A static website for the Duffs on the Bluffs Invitational. The HTML, CSS, and images are in [`site/`](site/).
+Static web app (PWA) for the **Duffs on the Bluffs Invitational**, hosted at [duffs.app](https://duffs.app/) via Cloudflare Pages. All site files live in [`site/`](site/).
 
 ## Preview locally
 
