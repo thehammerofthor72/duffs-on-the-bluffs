@@ -538,8 +538,10 @@
 
   function getCurrentPageFile() {
     const path = window.location.pathname || '';
-    const last = path.split('/').pop();
-    return last && last.endsWith('.html') ? last.toLowerCase() : 'index.html';
+    const last = path.replace(/\/+$/, '').split('/').pop();
+    if (!last) return 'index.html';
+    const lower = last.toLowerCase();
+    return lower.endsWith('.html') ? lower : `${lower}.html`;
   }
 
   function flashTarget(el) {
