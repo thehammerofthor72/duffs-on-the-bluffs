@@ -851,6 +851,128 @@
     if (window.DUFFS_HISTORY) {
       buildPlayerItems();
     }
+
+    initStickyBrandMorph();
+  }
+
+  // Smoothly shrink & glide the hero Duffs logo into the sticky desktop header nav on scroll
+  function initStickyBrandMorph() {
+    const heroLogo = document.querySelector('.duffs-logo, .subpage-logo');
+    const heroSection = document.querySelector('.hero, .subpage-hero');
+    const navStack = document.querySelector('.nav-stack');
+    const navInner = document.querySelector('.site-nav-inner');
+    const siteNav = document.querySelector('.site-nav');
+    if (!heroLogo || !heroSection || !navStack || !navInner || !siteNav) return;
+
+    const brandLink = document.createElement('a');
+    brandLink.className = 'nav-brand-logo';
+    const isHome = getCurrentPageFile() === 'index.html';
+    brandLink.href = isHome ? '#top' : './index.html';
+    brandLink.setAttribute('aria-label', isHome ? 'Back to top — Duffs on the Bluffs' : 'Duffs on the Bluffs home');
+    const brandImg = document.createElement('img');
+    brandImg.src = './images/duffs-logo-440.webp';
+    brandImg.width = 440;
+    brandImg.height = 250;
+    brandImg.alt = '';
+    brandLink.appendChild(brandImg);
+    navInner.insertBefore(brandLink, navInner.firstChild);
+
+    if (isHome) {
+      brandLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    const flyer = document.createElement('img');
+    flyer.className = 'scroll-brand-flyer';
+    flyer.src = './images/duffs-logo-440.webp';
+    flyer.alt = '';
+    flyer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(flyer);
+
+    const desktopMql = window.matchMedia('(min-width: 960px)');
+    const reducedMql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rafId = 0;
+
+    function resetAll() {
+      heroLogo.style.visibility = '';
+      brandLink.style.setProperty('--brand-p', '0');
+      brandLink.classList.remove('is-docked');
+      flyer.classList.remove('is-flying');
+    }
+
+    function update() {
+      rafId = 0;
+      if (!desktopMql.matches) {
+        resetAll();
+        return;
+      }
+
+      const heroRect = heroSection.getBoundingClientRect();
+      const endY = Math.max(120, heroRect.bottom + window.scrollY);
+      const y = Math.max(0, window.scrollY);
+      const rawP = Math.max(0, Math.min(1, y / endY));
+
+      // Reduced motion: simple dock toggle without flight animation
+      if (reducedMql.matches) {
+        flyer.classList.remove('is-flying');
+        heroLogo.style.visibility = '';
+        const docked = rawP >= 0.85;
+        brandLink.style.setProperty('--brand-p', docked ? '1' : '0');
+        brandLink.classList.toggle('is-docked', docked);
+        return;
+      }
+
+      if (rawP <= 0.002) {
+        resetAll();
+        return;
+      }
+
+      // Smooth cubic ease for width expansion & flight interpolation
+      const t = rawP * rawP * (3 - 2 * rawP);
+      brandLink.style.setProperty('--brand-p', t.toFixed(4));
+
+      if (rawP >= 0.998) {
+        heroLogo.style.visibility = 'hidden';
+        flyer.classList.remove('is-flying');
+        brandLink.classList.add('is-docked');
+        return;
+      }
+
+      // Mid-flight: hide original hero logo & docked img, glide GPU flyer smoothly between exact rects
+      brandLink.classList.remove('is-docked');
+      const hRect = heroLogo.getBoundingClientRect();
+      if (!hRect.width || !hRect.height) return;
+
+      const dockRect = brandLink.getBoundingClientRect();
+      const navRect = siteNav.getBoundingClientRect();
+      const targetW = parseFloat(window.getComputedStyle(brandImg).width) || 72;
+      const aspect = hRect.height / hRect.width;
+      const targetH = targetW * aspect;
+      const targetLeft = dockRect.left;
+      const targetTop = navRect.top + (navRect.height - targetH) / 2;
+
+      const curLeft = hRect.left + (targetLeft - hRect.left) * t;
+      const curTop = hRect.top + (targetTop - hRect.top) * t;
+      const scale = (hRect.width + (targetW - hRect.width) * t) / hRect.width;
+
+      heroLogo.style.visibility = 'hidden';
+      flyer.style.width = `${hRect.width}px`;
+      flyer.style.height = `${hRect.height}px`;
+      flyer.style.transform = `translate3d(${curLeft.toFixed(2)}px, ${curTop.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      flyer.classList.add('is-flying');
+    }
+
+    function schedule() {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    if (heroLogo.complete) schedule();
+    else heroLogo.addEventListener('load', schedule, { once: true });
+    schedule();
   }
 
   if (document.readyState === 'loading') {
