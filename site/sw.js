@@ -1,11 +1,10 @@
-const CACHE_NAME = 'duffs-pwa-v37';
+const CACHE_NAME = 'duffs-pwa-v38';
 
 const APP_SHELL = [
   './',
-  './index.html',
-  './attendees.html',
-  './history.html',
-  './founders.html',
+  './attendees',
+  './history',
+  './founders',
   './styles.css?v=38',
   './search.js?v=16',
   './tour.js?v=3',
@@ -81,7 +80,7 @@ self.addEventListener('fetch', (event) => {
       .catch(() =>
         caches.match(request).then((cached) => {
           if (cached) return cached;
-          if (request.mode === 'navigate') return caches.match('./index.html');
+          if (request.mode === 'navigate') return caches.match('./');
           return new Response('', { status: 503, statusText: 'Offline' });
         })
       )
