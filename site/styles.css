@@ -1187,18 +1187,40 @@ a:hover { text-decoration-color: var(--accent); }
   border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden;
   background: var(--line-2); box-shadow: var(--shadow);
 }
-.roster-stats > div { padding: .95rem .65rem; background: var(--panel); text-align: center; }
-.roster-stats dt { color: var(--muted); font-size: .64rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.roster-stats > div {
+  display: grid;
+  grid-template-rows: 2.35em auto 1fr;
+  align-items: start;
+  justify-items: center;
+  padding: .9rem .55rem;
+  background: var(--panel);
+  text-align: center;
+}
+.roster-stats dt {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: var(--muted);
+  font-size: .64rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
 .roster-stats dd {
-  margin-block-start: .2rem;
+  margin-block-start: .28rem;
   color: var(--pine); font-family: var(--serif);
-  font-size: clamp(1.75rem, 4.5vw, 2.5rem); font-weight: 700; line-height: 1.05;
+  font-size: clamp(1.55rem, 5.2vw, 2.5rem); font-weight: 700; line-height: 1.05;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .roster-stats dd.roster-stat-sub {
   margin-block-start: .3rem;
   color: var(--muted); font-family: var(--sans);
   font-size: .74rem; font-weight: 600; line-height: 1.3;
+  white-space: normal;
+  text-wrap: balance;
 }
 
 .roster-stack { display: grid; gap: 1.25rem; }
@@ -1261,8 +1283,12 @@ a:hover { text-decoration-color: var(--accent); }
 .exhib-maybe { background: var(--paper-2); border: 1px solid var(--line-2); color: var(--ink); }
 
 @media (max-width: 479px) {
-  .roster-stats > div { padding: .75rem .4rem; }
-  .roster-stats dt { font-size: .56rem; letter-spacing: .07em; }
+  .roster-stats > div {
+    grid-template-rows: 2.55em auto 1fr;
+    padding: .75rem .35rem;
+  }
+  .roster-stats dt { font-size: .56rem; letter-spacing: .05em; }
+  .roster-stats dd { font-size: clamp(1.4rem, 5.6vw, 1.8rem); }
   .roster-stats dd.roster-stat-sub { font-size: .66rem; }
 }
 
