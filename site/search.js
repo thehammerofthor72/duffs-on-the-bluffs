@@ -238,9 +238,11 @@
       category: 'Scoring',
       pageLabel: 'Charter',
       href: './index.html#squabbit',
-      summary: 'Built-in in-app live scoring, 54-hole golf GPS, live leaderboards, and tee-time selection will launch right here prior to the 2027 event (replacing Squabbit).',
+      summary: 'Built-in in-app live scoring, 54-hole interactive Golf GPS, live leaderboards, Bluffs Wire alerts, and tee-time selection — right here in the Duffs app (replacing Squabbit).',
       keywords: 'squabbit app live scoring leaderboard scorecard gps yardage ios android iphone phone select tee time',
-      actions: []
+      actions: [
+        { label: 'Open Live Scoring', href: './play.html' }
+      ]
     },
     {
       id: 'scoring-rules',
