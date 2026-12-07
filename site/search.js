@@ -184,11 +184,12 @@
       category: 'Food & Fun',
       pageLabel: 'Charter',
       href: './index.html#breakfast',
-      summary: 'Pack food for the cabin, Caribou Coffee (opens 6 AM), or Bev’s Cafe (opens 5 AM, classic greasy spoon).',
-      keywords: 'breakfast morning coffee food eat caribou coffee bevs bev cafe greasy spoon 5 am 6 am cabin',
+      summary: 'Pack food for the cabin, or stop in Red Wing: Caribou Coffee, Bev’s Cafe, Mandy’s Coffee & Café, Perkins, or Kwik Trip (24 hrs).',
+      keywords: 'breakfast morning coffee food eat caribou coffee bevs bev cafe greasy spoon mandys perkins kwik trip glazers donuts 5 am 6 am 7 am cabin',
       actions: [
-        { label: "Bev's Cafe Map", href: 'https://www.google.com/maps/search/?api=1&query=Bev%27s%20Cafe%2C%20Red%20Wing%20MN', external: true },
-        { label: 'Caribou Map', href: 'https://www.google.com/maps/search/?api=1&query=Caribou%20Coffee%2C%20Red%20Wing%20MN', external: true }
+        { label: 'Caribou Map', href: 'https://www.google.com/maps/search/?api=1&query=Caribou+Coffee+Red+Wing+MN', external: true },
+        { label: "Mandy's Map", href: 'https://www.google.com/maps/search/?api=1&query=Mandy%27s+Coffee+%26+Cafe+419+W+3rd+St+Red+Wing+MN', external: true },
+        { label: 'Perkins Map', href: 'https://www.google.com/maps/search/?api=1&query=Perkins+812+Withers+Harbor+Dr+Red+Wing+MN', external: true }
       ]
     },
     {
@@ -197,8 +198,8 @@
       category: 'Food & Fun',
       pageLabel: 'Charter',
       href: './index.html#lunch',
-      summary: 'Quick clubhouse lunch special between Round 1 & Round 2 at Mississippi National; optional beers/dinner on the way home.',
-      keywords: 'lunch clubhouse food eat between rounds break special monday night dinner beer optional drive home',
+      summary: 'Quick clubhouse lunch special between Round 1 & Round 2 at Mississippi National (usually a burger with fries for $10); optional dinner on the way home.',
+      keywords: 'lunch clubhouse food eat between rounds break special burger fries 10 dollars monday night dinner beer optional drive home',
       actions: []
     },
     {
