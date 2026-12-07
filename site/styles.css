@@ -1105,10 +1105,10 @@ a:hover { text-decoration-color: var(--accent); }
   display: flex; align-items: center; justify-content: space-between; gap: .5rem;
 }
 .milestone-year {
-  display: inline-flex; align-items: center;
-  padding: .16rem .62rem; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .24rem .64rem; border-radius: 999px;
   background: var(--pine); color: var(--gold);
-  font-family: var(--serif); font-size: .95rem; font-weight: 700;
+  font-family: var(--serif); font-size: .95rem; font-weight: 700; line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 .milestone-edition {
@@ -1117,6 +1117,39 @@ a:hover { text-decoration-color: var(--accent); }
 }
 .milestone-card h3 { font-size: 1.22rem; line-height: 1.15; }
 .milestone-card p { color: var(--muted); font-size: .88rem; line-height: 1.48; }
+.milestone-cinco {
+  position: relative;
+  overflow: hidden;
+  border-color: rgb(196 68 44 / .36);
+  border-top: 0;
+  padding-block-start: calc(1.15rem + 4px);
+  background: linear-gradient(180deg, rgb(196 68 44 / .09) 0%, rgb(242 211 147 / .16) 36%, var(--panel) 72%);
+  box-shadow: 0 2px 6px rgb(18 56 43 / .06), 0 12px 28px -16px rgb(196 68 44 / .32);
+}
+.milestone-cinco::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, #166534 0%, #166534 32%, #e6bd6a 32%, #e6bd6a 68%, #c4442c 68%, #c4442c 100%);
+}
+.milestone-cinco .milestone-year {
+  background: linear-gradient(135deg, #a63420, #c84b31);
+  color: #fffdf8;
+  box-shadow: 0 2px 8px -2px rgb(166 52 32 / .45);
+}
+.milestone-cinco .milestone-edition {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .22rem .58rem;
+  border-radius: 999px;
+  border: 1px solid rgb(196 68 44 / .34);
+  background: rgb(196 68 44 / .1);
+  color: #a63420;
+  line-height: 1.1;
+}
+.milestone-cinco .milestone-bar span {
+  background: linear-gradient(90deg, #166534 0%, #d4a346 52%, #c4442c 100%);
+}
 .milestone-upcoming {
   border-top-color: var(--gold-2);
   background: linear-gradient(180deg, rgb(242 211 147 / .18), var(--panel) 55%);
@@ -2584,6 +2617,26 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .honor-lord {
     background: linear-gradient(180deg, rgb(242 211 147 / .18), rgb(242 211 147 / .06));
     border-color: rgb(230 189 106 / .48);
+  }
+  .milestone-cinco {
+    border-color: rgb(232 114 92 / .42);
+    background: linear-gradient(180deg, rgb(232 114 92 / .15) 0%, rgb(242 211 147 / .1) 38%, var(--panel) 74%);
+    box-shadow: 0 4px 18px -6px rgb(0 0 0 / .5), 0 0 0 1px rgb(232 114 92 / .14);
+  }
+  .milestone-cinco::before {
+    background: linear-gradient(90deg, #2f855a 0%, #2f855a 32%, #f2d393 32%, #f2d393 68%, #e8725c 68%, #e8725c 100%);
+  }
+  .milestone-cinco .milestone-year {
+    background: linear-gradient(135deg, #c4442c, #e8725c);
+    color: var(--white);
+  }
+  .milestone-cinco .milestone-edition {
+    border-color: rgb(232 114 92 / .48);
+    background: rgb(232 114 92 / .18);
+    color: #ffb8ab;
+  }
+  .milestone-cinco .milestone-bar span {
+    background: linear-gradient(90deg, #34d399 0%, #f2d393 52%, #e8725c 100%);
   }
   .milestone-upcoming {
     border-top-color: var(--gold);
