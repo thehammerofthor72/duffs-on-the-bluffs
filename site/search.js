@@ -8,7 +8,7 @@
     { label: 'Schedule', query: 'schedule' },
     { label: 'Tee Times', query: 'tee times' },
     { label: 'Packing List', query: 'packing' },
-    { label: 'Squabbit', query: 'squabbit' },
+    { label: 'Live Scoring', query: 'live scoring' },
     { label: 'Past Winners', query: 'lord of the duffs' },
     { label: 'Photos', query: 'photos' }
   ];
@@ -223,15 +223,13 @@
     },
     {
       id: 'squabbit',
-      title: 'Squabbit App & Live Leaderboard',
+      title: '2027 Live Scoring, Golf GPS & Leaderboard',
       category: 'Scoring',
       pageLabel: 'Charter',
       href: './index.html#squabbit',
-      summary: 'Live scorecards, leaderboard, and tee-time selection run through the free Squabbit app (iOS & Android).',
-      keywords: 'squabbit app live scoring leaderboard scorecard ios android iphone phone download select tee time',
-      actions: [
-        { label: 'Squabbit Site', href: 'https://squabbitgolf.com/', external: true }
-      ]
+      summary: 'Launching prior to the 2027 event: built-in in-app live scoring, Golf GPS, live leaderboards, and tee-time selection — right here in the Duffs app (replacing Squabbit)!',
+      keywords: 'squabbit app live scoring leaderboard scorecard gps yardage ios android iphone phone select tee time',
+      actions: []
     },
     {
       id: 'scoring-rules',
