@@ -420,8 +420,185 @@ a:hover { text-decoration-color: var(--accent); }
 .banquet-facts > div { display: grid; grid-template-columns: 4.2rem 1fr; align-items: baseline; gap: .5rem; }
 .banquet-facts dd { font-weight: 650; }
 
+.banquet-intro {
+  margin-block-start: .45rem;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.5;
+  max-width: 68ch;
+}
+.banquet-split {
+  display: grid;
+  gap: 1.15rem;
+  margin-block-start: 1.1rem;
+  padding-block-start: 1.05rem;
+  border-block-start: 1px solid var(--line);
+}
+@media (min-width: 760px) {
+  .banquet-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+  }
+  .banquet-col-restaurants { padding-inline-end: 1.35rem; }
+  .banquet-col-potluck {
+    padding-inline-start: 1.35rem;
+    border-inline-start: 1px solid var(--line);
+  }
+}
+.banquet-col {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.banquet-col-head {
+  display: grid;
+  gap: .35rem;
+  justify-items: start;
+}
+.banquet-col-head h4 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--pine);
+  line-height: 1.2;
+}
+.banquet-opt-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .24rem .62rem;
+  border-radius: 999px;
+  background: rgb(18 56 43 / .09);
+  border: 1px solid rgb(18 56 43 / .22);
+  color: var(--pine);
+  font-size: .68rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.banquet-opt-pill.is-gold {
+  background: #fdf3dc;
+  border-color: var(--gold-2);
+  color: #78551a;
+}
+.banquet-rest-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .48rem;
+}
+.banquet-rest-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  padding: .58rem .75rem;
+  border-radius: .68rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.banquet-rest-copy {
+  display: grid;
+  gap: .12rem;
+  min-width: 0;
+}
+.banquet-rest-copy strong {
+  color: var(--pine);
+  font-size: .9rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.banquet-rest-copy span {
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.3;
+}
+.banquet-rest-links {
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  flex: none;
+}
+.banquet-rest-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.75rem;
+  padding: .2rem .56rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  color: var(--pine);
+  font-size: .72rem;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  transition: border-color .14s ease, background-color .14s ease, color .14s ease;
+}
+.banquet-rest-links a:hover {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--gold);
+}
+.banquet-col-potluck > p {
+  margin: 0;
+  color: var(--ink);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.banquet-potluck-points {
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  display: grid;
+  gap: .38rem;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.42;
+}
+.banquet-potluck-points strong { color: var(--pine); }
+.banquet-potluck-note {
+  margin-block-start: auto;
+  display: grid;
+  gap: .4rem;
+  justify-items: start;
+  padding: .8rem .92rem;
+  border-radius: .75rem;
+  border: 1px solid var(--gold-2);
+  background: rgb(242 211 147 / .18);
+}
+.banquet-potluck-note p {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.banquet-potluck-note strong { color: var(--pine); }
+.banquet-feature-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .22rem .58rem;
+  border-radius: 999px;
+  background: var(--pine);
+  color: var(--gold);
+  font-size: .66rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
 .activities-panel { align-self: start; }
 .activities-panel h3 { line-height: 1.15; }
+.festivities-sub {
+  margin-block-start: .22rem;
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
 .activities { display: flex; flex-wrap: wrap; gap: .4rem; margin-block-start: .9rem; padding: 0; list-style: none; }
 .activities li { padding: .3rem .75rem; border-radius: 999px; background: var(--paper-2); color: var(--forest); font-size: .86rem; font-weight: 600; }
 .meal .activities li { background: var(--panel); border: 1px solid var(--line); }
@@ -2309,6 +2486,17 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .sc-blowup { background: rgb(232 114 92 / .24); color: #ffb3a6; }
 
   .activities li { color: var(--ink); }
+  .banquet-col-head h4,
+  .banquet-rest-copy strong,
+  .banquet-potluck-points strong,
+  .banquet-potluck-note strong { color: var(--white); }
+  .banquet-opt-pill { background: rgb(143 212 176 / .12); border-color: rgb(143 212 176 / .32); color: #a6e3c2; }
+  .banquet-opt-pill.is-gold { background: rgb(242 211 147 / .16); border-color: rgb(230 189 106 / .48); color: var(--gold); }
+  .banquet-rest-item { background: #13261f; border-color: var(--line); }
+  .banquet-rest-links a { background: #1b342a; border-color: var(--line-2); color: var(--gold); }
+  .banquet-rest-links a:hover { background: var(--gold); border-color: var(--gold); color: var(--pine-2); }
+  .banquet-potluck-note { background: rgb(242 211 147 / .12); border-color: rgb(230 189 106 / .42); }
+  .banquet-feature-tag { background: var(--gold); color: var(--pine-2); }
   .packing-reset:hover { border-color: var(--gold); color: var(--gold); }
   .pack-check input[type="checkbox"] { accent-color: var(--gold); }
 

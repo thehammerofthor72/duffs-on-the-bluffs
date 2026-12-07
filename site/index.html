@@ -21,7 +21,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=33">
+  <link rel="stylesheet" href="./styles.css?v=34">
 </head>
 <body id="top">
   <a class="skip-link" href="#itinerary">Skip to itinerary</a>
@@ -103,6 +103,7 @@
             <ol class="agenda">
               <li><span class="agenda-time">Afternoon</span><a href="#exhibition">Exhibition Round</a></li>
               <li><span class="agenda-time">Evening</span><a href="#banquet">The Duffs Banquet</a></li>
+              <li><span class="agenda-time">After Dinner</span><a href="#festivities">Duffs After Dark</a></li>
             </ol>
           </article>
           <article class="day">
@@ -112,7 +113,7 @@
             </header>
             <ol class="agenda">
               <li><span class="agenda-time">Morning</span><a href="#lowlands">Round 1 · The Lowlands</a></li>
-              <li><span class="agenda-time">Between rounds</span><a href="#lunch">Clubhouse lunch</a></li>
+              <li><span class="agenda-time">Between rounds</span><a href="#lunch">Clubhouse Lunch</a></li>
               <li><span class="agenda-time">Afternoon</span><a href="#highlands">Round 2 · The Highlands</a></li>
               <li><span class="agenda-time">Evening</span><a href="#monday-dinner">Monday Night Dinner (Optional)</a></li>
             </ol>
@@ -190,19 +191,103 @@
             </div>
           </article>
 
-          <section class="meal" id="banquet">
-            <p class="eyebrow">Evening</p>
+          <section class="meal banquet-card" id="banquet">
+            <p class="eyebrow">Evening · Venue TBD (Depends on Lodging)</p>
             <h3>The Duffs Banquet</h3>
-            <dl class="banquet-facts">
-              <div><dt>When</dt><dd>Sunday evening following the Exhibition Rounds</dd></div>
-              <div><dt>Venue</dt><dd>Depends on lodging</dd></div>
-            </dl>
-            <p>We will either do a potluck-style meal or go to a restaurant, depending on where we stay and how many Duffs are staying the night.</p>
+            <p class="banquet-intro">Sunday evening following the Exhibition Round — we’ll either head out to a Red Wing restaurant or host a cabin potluck depending on where we stay and final overnight headcount.</p>
+
+            <div class="banquet-split">
+              <div class="banquet-col banquet-col-restaurants">
+                <div class="banquet-col-head">
+                  <span class="banquet-opt-pill">Option A · Dining Out</span>
+                  <h4>Red Wing Restaurant Contenders</h4>
+                </div>
+                <ul class="banquet-rest-list" role="list">
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Kelly’s Taphouse Bar &amp; Grill</strong>
+                      <span>Sports bar &amp; grill · burgers, wings &amp; pizzas</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://kellystaphouse.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Kelly%27s+Taphouse+Bar+%26+Grill+1530+Old+W+Main+St+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Red Wing Barrel House</strong>
+                      <span>Historic downtown 21+ spot · specialty pizzas &amp; paninis</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://redwingbarrelhouse.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Red+Wing+Barrel+House+223+Main+St+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>The Smokin’ Oak Rotisserie &amp; Grill</strong>
+                      <span>Wood-fired steaks, BBQ ribs, brisket &amp; rotisserie</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://thesmokinoak.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Smokin%27+Oak+Rotisserie+%26+Grill+4243+Hwy+61+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Bayside Saloon &amp; Grill</strong>
+                      <span>Steaks, burgers, fried walleye &amp; cocktails</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Bayside+Saloon+%26+Grill+1516+Old+W+Main+St+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Rancho Loco Grill &amp; Bar</strong>
+                      <span>Mexican grill · fajitas, nachos &amp; margaritas</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://rancholocorestaurant.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Rancho+Loco+Grill+%26+Bar+240+Harrison+St+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Fiesta Mexicana</strong>
+                      <span>Classic Mexican platters, burritos &amp; tacos</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://fiestamexrest.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Fiesta+Mexicana+2918+N+Service+Dr+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="banquet-col banquet-col-potluck">
+                <div class="banquet-col-head">
+                  <span class="banquet-opt-pill is-gold">Option B · Staying In</span>
+                  <h4>Cabin Potluck Feast</h4>
+                </div>
+                <p>If we lock in River Pools Cabin or Birchwood Acres, we can fire up the kitchen and outdoor grill for a laid-back Sunday night feast right at the lodge.</p>
+                <ul class="banquet-potluck-points">
+                  <li>Everyone staying overnight claims a category: main dish, side, appetizer, drinks, dessert, or supplies</li>
+                  <li>Coordinated ahead of time so we don’t accidentally end up with eight bags of tortilla chips</li>
+                  <li>Easy transition straight into <strong>Duffs After Dark</strong> without anyone needing to drive</li>
+                </ul>
+                <div class="banquet-potluck-note">
+                  <span class="banquet-feature-tag">In-App Signup Ready</span>
+                  <p>If we choose the potluck route, a live <strong>Banquet Potluck Signup</strong> tab will activate right here in the Duffs app (on <strong>The Field</strong> page) so overnight Duffs can claim dishes and see the menu update in real time.</p>
+                </div>
+              </div>
+            </div>
           </section>
 
           <section class="meal activities-panel" id="festivities">
             <p class="eyebrow">After Dinner</p>
-            <h3>Sunday Evening After-Dinner Festivities</h3>
+            <h3>Duffs After Dark</h3>
+            <p class="festivities-sub">Sunday Evening Festivities</p>
             <ul class="activities">
               <li>Libations and victuals</li>
               <li>Video games</li>
@@ -364,7 +449,7 @@
             <article>
               <h3>The Lord of the Duffs Trophy</h3>
               <p>Traveling trophy awarded to the individual with the <strong>highest cumulative score</strong> between both rounds.</p>
-              <p>Coupled with the Lord of the Duffs trophy is a booby prize furnished by our fellow Duff and Czar of Booby Prizes, Kurt Bonham. Last year’s prize was a funky hinged golf club and a vintage Taco Bell headcover.</p>
+              <p>Coupled with the Lord of the Duffs trophy is a booby prize furnished by our fellow Duff and El Zar del Premio al Bobo, Kurt Bonham. Last year’s prize was a funky hinged golf club and a vintage Taco Bell headcover.</p>
             </article>
             <article>
               <h3>The Duffle Pig</h3>
@@ -577,7 +662,7 @@
   <script src="./weather.js" defer></script>
   <script src="./charter.js?v=4" defer></script>
   <script src="./pwa.js?v=2" defer></script>
-  <script src="./search.js?v=11" defer></script>
+  <script src="./search.js?v=12" defer></script>
   <script src="./tour.js?v=3" defer></script>
 </body>
 </html>

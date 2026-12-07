@@ -174,8 +174,8 @@
       category: 'Food & Fun',
       pageLabel: 'Charter',
       href: './index.html#banquet',
-      summary: 'Sunday evening after the Exhibition Round — potluck or restaurant depending on lodging, plus games, pool/hot tub, and tomfoolery.',
-      keywords: 'banquet dinner sunday night food eat potluck restaurant festivities drinks beer video games swimming pool hot tub hooliganry tomfoolery',
+      summary: 'Sunday evening after the Exhibition Round — Red Wing restaurant contenders (Kelly’s, Barrel House, Smokin’ Oak, Bayside, Rancho Loco, Fiesta Mexicana) or cabin potluck, followed by Duffs After Dark.',
+      keywords: 'banquet dinner sunday night food eat potluck restaurant kellys taphouse barrel house smokin oak bayside saloon rancho loco fiesta mexicana duffs after dark festivities drinks beer video games swimming pool hot tub hooliganry tomfoolery',
       actions: []
     },
     {
@@ -322,8 +322,8 @@
       category: 'Founders',
       pageLabel: 'Founders',
       href: './founders.html#founders',
-      summary: 'Jeff Helget (Chairman), Peter Griffin (Czar of Suspicious Score Improvement on the Back 18), Doug Moll (Czar of Exotic Libations), Justin “Jutty” Skyberg (Czar of Performance Altering Substances), Peter Larson (Poet Laureate), & Kurt Bonham (Czar of Booby Prizes).',
-      keywords: 'founding members founders portraits hall of founders jeff helget chairman peter griffin czar suspicious score improvement back 18 doug moll czar exotic libations justin jutty skyberg performance altering substances peter larson poet laureate swing below the balls kurt bonham czar booby prizes',
+      summary: 'Jeff Helget (Chairman), Peter Griffin (Czar of Suspicious Score Improvement on the Back 18), Doug Moll (Czar of Exotic Libations), Justin “Jutty” Skyberg (Czar of Performance Altering Substances), Peter Larson (Poet Laureate), & Kurt Bonham (El Zar del Premio al Bobo).',
+      keywords: 'founding members founders portraits hall of founders jeff helget chairman peter griffin czar suspicious score improvement back 18 doug moll czar exotic libations justin jutty skyberg performance altering substances peter larson poet laureate swing below the balls kurt bonham el zar del premio al bobo czar booby prizes',
       actions: []
     },
     {
@@ -354,7 +354,7 @@
     'doug moll': 'Founding Member and Czar of Exotic Libations',
     'justin skyberg': 'Founding Member and Czar of Performance Altering Substances',
     'peter larson': 'Founding Member and Poet Laureate · Coined "SWING BELOW THE BALLS!"',
-    'kurt bonham': 'Founding Member and Czar of Booby Prizes'
+    'kurt bonham': 'Founding Member and El Zar del Premio al Bobo'
   };
 
   const LORD_YEARS = {
