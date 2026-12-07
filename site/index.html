@@ -4,23 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The Sixth Annual Duffs on the Bluffs Invitational trip charter for May 23–24, 2027, in Red Wing, Minnesota.">
-  <meta name="theme-color" content="#12382b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Duffs on the Bluffs Invitational">
+  <meta property="og:title" content="Duffs on the Bluffs Invitational | 2027 Trip Charter">
+  <meta property="og:description" content="Sixth Annual trip charter for May 23–24, 2027 in Red Wing, Minnesota — itinerary, courses, live weather, and essentials.">
+  <meta property="og:url" content="https://duffs.apperly.dev/">
+  <meta property="og:image" content="https://duffs.apperly.dev/images/duffs-header-1120.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12382b" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c241c" media="(prefers-color-scheme: dark)">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Duffs 2027">
-  <title>Duffs on the Bluffs Invitational | 2027 Trip Charter</title>
+  <title>The Charter | Duffs on the Bluffs Invitational</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=11">
+  <link rel="stylesheet" href="./styles.css?v=34">
 </head>
 <body id="top">
   <a class="skip-link" href="#itinerary">Skip to itinerary</a>
 
   <header class="masthead">
     <div class="container masthead-inner">
-      <span>Trip Charter</span>
+      <span>The Charter</span>
       <span>Red Wing, Minnesota</span>
     </div>
   </header>
@@ -28,20 +36,23 @@
   <main>
     <section class="hero" aria-labelledby="page-title">
       <figure class="hero-art">
-        <img src="./images/duffs-header-640.jpg"
+        <img class="hero-photo" src="./images/duffs-header-640.jpg"
              srcset="./images/duffs-header-640.jpg 640w, ./images/duffs-header-800.jpg 800w, ./images/duffs-header-1120.jpg 1120w"
              sizes="(min-width: 960px) 50vw, 100vw"
              width="1120" height="761" alt="Duffs on the Bluffs golfers gathered outside the clubhouse with the Lord of the Duffs Trophy."
              fetchpriority="high">
-      </figure>
-      <div class="hero-copy">
         <img class="duffs-logo" src="./images/duffs-logo-440.webp"
              srcset="./images/duffs-logo-440.webp 440w, ./images/duffs-logo-560.webp 560w, ./images/duffs-logo-1000.webp 1000w"
-             sizes="(min-width: 960px) 360px, 210px" width="560" height="318" alt="">
+             sizes="(min-width: 960px) 420px, 280px" width="560" height="318" alt="">
+      </figure>
+      <div class="hero-copy">
         <div class="hero-title">
           <p class="eyebrow">Sixth Annual</p>
           <h1 id="page-title">Duffs on the Bluffs <span>Invitational</span></h1>
-          <p class="hero-date"><time datetime="2027-05-23">May 23</time>–<time datetime="2027-05-24">24, 2027</time></p>
+          <div class="hero-date-row">
+            <p class="hero-date"><time datetime="2027-05-23">May 23</time>–<time datetime="2027-05-24">24, 2027</time></p>
+            <span id="hero-countdown" class="hero-countdown" hidden></span>
+          </div>
         </div>
       </div>
     </section>
@@ -49,16 +60,22 @@
     <div class="nav-stack">
       <nav class="site-nav" aria-label="Main site navigation">
         <div class="site-nav-inner">
-          <a href="./index.html" aria-current="page">Charter</a>
-          <a href="./attendees.html">2027 Attendees</a>
-          <a href="./history.html">Tournament History</a>
-          <a href="./founders.html">Founding Members</a>
+          <a href="./index.html" aria-current="page">The Charter</a>
+          <a href="./attendees.html">The Field</a>
+          <a href="./history.html">The History</a>
+          <a href="./founders.html">The Founders</a>
+          <button type="button" class="nav-search-btn" data-search-open aria-label="Search site">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="16.65" y1="16.65" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span class="nav-search-label-full">Search courses, lodging, fees, players…</span>
+            <span class="nav-search-label-short">Search</span>
+            <kbd class="nav-search-kbd">/</kbd>
+          </button>
         </div>
       </nav>
       <nav class="jump-nav" aria-label="Trip charter sections">
         <div class="jump-nav-inner">
           <a href="#itinerary">Trip Itinerary</a>
-          <a href="#exhibition">Exhibition Round</a>
+          <a href="#pre-game">The Pre-Game</a>
           <a href="#main-event">The Main Event</a>
           <a href="#stakes">What’s at Stake</a>
           <a href="#packing">Essentials to Pack</a>
@@ -70,7 +87,13 @@
 
     <section class="itinerary-band">
       <div class="container section-pad" id="itinerary">
-        <h2>Trip Itinerary</h2>
+        <div class="itinerary-head">
+          <h2>Trip Itinerary</h2>
+          <a class="cal-btn" href="./duffs-2027.ics" download="duffs-on-the-bluffs-2027.ics">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="3" x2="16" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="3" x2="8" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
+            Add to Calendar
+          </a>
+        </div>
         <div class="day-grid">
           <article class="day">
             <header>
@@ -78,7 +101,7 @@
               <h3>The Pre-Game</h3>
             </header>
             <ol class="agenda">
-              <li><span class="agenda-time">2:03 PM</span><a href="#exhibition">Exhibition Round</a></li>
+              <li><span class="agenda-time">Afternoon</span><a href="#exhibition">Exhibition Round</a></li>
               <li><span class="agenda-time">Evening</span><a href="#banquet">The Duffs Banquet</a></li>
             </ol>
           </article>
@@ -88,9 +111,9 @@
               <h3>The Main Event</h3>
             </header>
             <ol class="agenda">
-              <li><span class="agenda-time">8:20 AM</span><a href="#lowlands">Round 1 · The Lowlands</a></li>
+              <li><span class="agenda-time">Morning</span><a href="#lowlands">Round 1 · The Lowlands</a></li>
               <li><span class="agenda-time">Between rounds</span><a href="#lunch">Clubhouse lunch</a></li>
-              <li><span class="agenda-time">1:40 PM</span><a href="#highlands">Round 2 · The Highlands</a></li>
+              <li><span class="agenda-time">Afternoon</span><a href="#highlands">Round 2 · The Highlands</a></li>
               <li><span class="agenda-time">Evening</span><a href="#monday-dinner">Monday Night Dinner (Optional)</a></li>
             </ol>
           </article>
@@ -99,59 +122,86 @@
     </section>
 
     <div class="container charter">
-      <section class="charter-section" id="exhibition">
+      <section class="charter-section" id="pre-game">
         <div class="section-heading">
           <div>
             <p class="eyebrow"><time datetime="2027-05-23">Sunday, May 23, 2027</time></p>
-            <h2>Exhibition Round</h2>
+            <h2>The Pre-Game</h2>
           </div>
         </div>
 
-        <p class="intro">An opportunity to hone your game, or just squeeze more golf into the trip! This is a fun, challenging course.</p>
-        <div class="detail-grid exhibition-grid">
-          <article class="panel course-panel">
-            <div class="panel-head">
-              <h3>Red Wing Golf Course</h3>
-            <img class="course-logo red-wing-logo" src="./images/red-wing-golf-course-400.webp" width="400" height="222" alt="" loading="lazy">
-            </div>
-            <div class="facts">
-              <p><strong>$34</strong> to ride 18 holes</p>
-              <div class="fact-label weather-slot" data-weather-date="2027-05-23" data-weather-typical="Typical late May: ~71° / 50°F"><strong>Forecast</strong> <span class="weather-compact">Typical late May: ~71° / 50°F · Live forecast opens May 8</span></div>
-            </div>
-            <dl class="course-stats">
-              <div><dt>Par</dt><dd>71</dd></div>
-              <div><dt>Tees</dt><dd>White</dd></div>
-              <div><dt>Length</dt><dd>5,848 yd</dd></div>
-              <div><dt>Rating</dt><dd>71.7</dd></div>
-              <div><dt>Slope</dt><dd>132</dd></div>
-            </dl>
-            <ul class="link-list">
-              <li><a href="https://www.redwinggolfcourse.com/">Website</a></li>
-              <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Red%20Wing%20Golf%20Course%2C%20Red%20Wing%20MN">Directions</a></li>
-              <li><a href="https://www.redwinggolfcourse.com/scorecard">Scorecard</a></li>
-            </ul>
-            <div class="times-panel">
-              <h3>Tee times</h3>
-              <ul class="tee-times">
-                <li><time datetime="2027-05-23T14:03:00-05:00">2:03 PM</time></li>
-                <li><time datetime="2027-05-23T14:10:00-05:00">2:10 PM</time></li>
-                <li><time datetime="2027-05-23T14:17:00-05:00">2:17 PM</time></li>
-                <li><time datetime="2027-05-23T14:24:00-05:00">2:24 PM</time> <small>if needed</small></li>
+        <div class="main-event-flow pre-game-flow">
+          <article class="panel round-panel exhibition-combined" id="exhibition">
+            <div class="exhibition-main">
+              <p class="eyebrow">Afternoon · Red Wing Golf Course</p>
+              <h3>Exhibition Round</h3>
+              <p class="round-intro">An opportunity to hone your game, or just squeeze more golf into the trip! This is a fun, challenging course.</p>
+              <dl class="course-stats">
+                <div><dt>Par</dt><dd>71</dd></div>
+                <div><dt>Tees</dt><dd>White</dd></div>
+                <div><dt>Length</dt><dd>5,848 yd</dd></div>
+                <div><dt>Rating</dt><dd>71.7</dd></div>
+                <div><dt>Slope</dt><dd>132</dd></div>
+              </dl>
+              <div class="facts">
+                <p><strong>$34</strong> 18-hole Greens Fee (including cart!)</p>
+                <div class="fact-label weather-slot" data-weather-date="2027-05-23" data-weather-typical="Typical late May: ~71° / 50°F"><strong>Forecast</strong> <span class="weather-compact">Typical late May: ~71° / 50°F · Live forecast opens May 8</span></div>
+              </div>
+              <ul class="link-list">
+                <li><a href="https://www.redwinggolfcourse.com/">Website</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Red%20Wing%20Golf%20Course%2C%20Red%20Wing%20MN">Directions</a></li>
+                <li><a href="https://www.redwinggolfcourse.com/scorecard">Scorecard</a></li>
               </ul>
+              <div class="round-tee-times">
+                <h4>Tee times</h4>
+                <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+              </div>
+            </div>
+            <div class="exhibition-side">
+              <a class="course-logo-link" href="https://www.redwinggolfcourse.com/" target="_blank" rel="noopener" aria-label="Visit Red Wing Golf Course website">
+                <img class="course-logo red-wing-logo" src="./images/red-wing-golf-course-400.webp" width="400" height="222" alt="Red Wing Golf Course" loading="lazy">
+              </a>
+              <div class="exhibition-video">
+                <div class="round-video-head">
+                  <h4>Course Tour</h4>
+                  <a href="https://www.youtube.com/watch?v=N9If3J0Dwm8" target="_blank" rel="noopener">YouTube &nearr;</a>
+                </div>
+                <div class="yt-embed" data-yt-id="N9If3J0Dwm8" data-yt-title="Red Wing Golf Course Tour">
+                  <a class="yt-facade" href="https://www.youtube.com/watch?v=N9If3J0Dwm8" target="_blank" rel="noopener" aria-label="Play Red Wing Golf Course Tour video">
+                    <img src="https://i.ytimg.com/vi/N9If3J0Dwm8/hqdefault.jpg" width="480" height="360" alt="Red Wing Golf Course tour video thumbnail" loading="lazy">
+                    <span class="yt-play" aria-hidden="true">
+                      <svg viewBox="0 0 68 48"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="exhibition-roster" id="exhibition-roster" aria-live="polite">
+              <div class="exhibition-roster-head">
+                <div class="exhibition-roster-title">
+                  <h4>Planned Exhibitionists</h4>
+                  <span class="exhibition-roster-count" id="exhibition-roster-count" hidden></span>
+                </div>
+                <a class="exhibition-roster-link" href="./attendees.html">Full 2027 Field &rarr;</a>
+              </div>
+              <div id="exhibition-roster-body">
+                <p class="exhibition-roster-msg">Loading live participant list&hellip;</p>
+              </div>
             </div>
           </article>
-          <article class="panel" id="banquet">
+
+          <section class="meal" id="banquet">
+            <p class="eyebrow">Evening</p>
             <h3>The Duffs Banquet</h3>
             <dl class="banquet-facts">
               <div><dt>When</dt><dd>Sunday evening following the Exhibition Rounds</dd></div>
               <div><dt>Venue</dt><dd>Depends on lodging</dd></div>
             </dl>
             <p>We will either do a potluck-style meal or go to a restaurant, depending on where we stay and how many Duffs are staying the night.</p>
-            <ul class="link-list banquet-links">
-              <li><a href="./attendees.html#potluck">Banquet Potluck Signup</a></li>
-            </ul>
-          </article>
-          <article class="panel activities-panel">
+          </section>
+
+          <section class="meal activities-panel" id="festivities">
+            <p class="eyebrow">After Dinner</p>
             <h3>Sunday Evening After-Dinner Festivities</h3>
             <ul class="activities">
               <li>Libations and victuals</li>
@@ -169,7 +219,7 @@
               <li>Razzmatazz</li>
               <li>General tomfoolery</li>
             </ul>
-          </article>
+          </section>
         </div>
       </section>
 
@@ -184,11 +234,13 @@
         <article class="panel main-course">
           <div class="panel-head">
             <h3>Mississippi National Golf Links</h3>
-          <img class="course-logo mn-logo" src="./images/mississippi-national-175.webp" width="175" height="175" alt="" loading="lazy">
+            <a class="course-logo-link" href="https://www.golfredwing.com/" target="_blank" rel="noopener" aria-label="Visit Mississippi National Golf Links website">
+              <img class="course-logo mn-logo" src="./images/mississippi-national-175.webp" width="175" height="175" alt="Mississippi National Golf Links" loading="lazy">
+            </a>
           </div>
           <div class="facts">
-            <p><strong>$10</strong> entry fee</p>
-            <p><strong>$70</strong> greens fees (both courses including cart)</p>
+            <p><strong>$10</strong> Entry Fee</p>
+            <p><strong>$70</strong> 36-hole Greens Fees (including cart!)</p>
             <div class="fact-label weather-slot" data-weather-date="2027-05-24" data-weather-typical="Typical late May: ~71° / 50°F"><strong>Forecast</strong> <span class="weather-compact">Typical late May: ~71° / 50°F · Live forecast opens May 9</span></div>
           </div>
           <ul class="link-list">
@@ -220,24 +272,31 @@
                 <div><dt>Slope</dt><dd>130</dd></div>
               </dl>
               <ul class="link-list">
-                <li><a href="https://youtu.be/19GAvJvCjAQ">Course Tour</a></li>
                 <li><a href="https://course.bluegolf.com/bluegolf/course/course/mississippinatlglink/holemap.htm">Hole map</a></li>
               </ul>
+              <div class="round-tee-times">
+                <h4>Tee times</h4>
+                <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+              </div>
             </div>
-            <div class="round-tee-times">
-              <h4>Tee times</h4>
-              <ul class="tee-times">
-                <li><time datetime="2027-05-24T08:20:00-05:00">8:20 AM</time></li>
-                <li><time datetime="2027-05-24T08:30:00-05:00">8:30 AM</time></li>
-                <li><time datetime="2027-05-24T08:40:00-05:00">8:40 AM</time></li>
-                <li><time datetime="2027-05-24T08:50:00-05:00">8:50 AM</time></li>
-                <li><time datetime="2027-05-24T09:00:00-05:00">9:00 AM</time></li>
-              </ul>
+            <div class="round-video">
+              <div class="round-video-head">
+                <h4>Course Tour</h4>
+                <a href="https://youtu.be/19GAvJvCjAQ" target="_blank" rel="noopener">YouTube &nearr;</a>
+              </div>
+              <div class="yt-embed" data-yt-id="19GAvJvCjAQ" data-yt-title="The Lowlands Course Tour">
+                <a class="yt-facade" href="https://youtu.be/19GAvJvCjAQ" target="_blank" rel="noopener" aria-label="Play The Lowlands Course Tour video">
+                  <img src="https://i.ytimg.com/vi/19GAvJvCjAQ/hqdefault.jpg" width="480" height="360" alt="The Lowlands course tour video thumbnail" loading="lazy">
+                  <span class="yt-play" aria-hidden="true">
+                    <svg viewBox="0 0 68 48"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </span>
+                </a>
+              </div>
             </div>
           </article>
 
           <section class="meal" id="lunch">
-            <h3>Clubhouse lunch</h3>
+            <h3>Clubhouse Lunch</h3>
             <p>Between rounds, we will break for quick clubhouse lunch. There will be a lunch special again this year!</p>
           </section>
 
@@ -253,19 +312,26 @@
                 <div><dt>Slope</dt><dd>126</dd></div>
               </dl>
               <ul class="link-list">
-                <li><a href="https://youtu.be/-VO8SmEn73g">Course Tour</a></li>
                 <li><a href="https://course.bluegolf.com/bluegolf/course/course/mississippinatlglhighland/holemap.htm">Hole map</a></li>
               </ul>
+              <div class="round-tee-times">
+                <h4>Tee times</h4>
+                <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+              </div>
             </div>
-            <div class="round-tee-times">
-              <h4>Tee times</h4>
-              <ul class="tee-times">
-                <li><time datetime="2027-05-24T13:40:00-05:00">1:40 PM</time></li>
-                <li><time datetime="2027-05-24T13:50:00-05:00">1:50 PM</time></li>
-                <li><time datetime="2027-05-24T14:00:00-05:00">2:00 PM</time></li>
-                <li><time datetime="2027-05-24T14:10:00-05:00">2:10 PM</time></li>
-                <li><time datetime="2027-05-24T14:20:00-05:00">2:20 PM</time></li>
-              </ul>
+            <div class="round-video">
+              <div class="round-video-head">
+                <h4>Course Tour</h4>
+                <a href="https://youtu.be/-VO8SmEn73g" target="_blank" rel="noopener">YouTube &nearr;</a>
+              </div>
+              <div class="yt-embed" data-yt-id="-VO8SmEn73g" data-yt-title="The Highlands Course Tour">
+                <a class="yt-facade" href="https://youtu.be/-VO8SmEn73g" target="_blank" rel="noopener" aria-label="Play The Highlands Course Tour video">
+                  <img src="https://i.ytimg.com/vi/-VO8SmEn73g/hqdefault.jpg" width="480" height="360" alt="The Highlands course tour video thumbnail" loading="lazy">
+                  <span class="yt-play" aria-hidden="true">
+                    <svg viewBox="0 0 68 48"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </span>
+                </a>
+              </div>
             </div>
           </article>
 
@@ -281,9 +347,9 @@
             <p>Stroke play; all players should track their scores, regardless of how bad they are. This is “Duffs on the Bluffs” after all; there is no shame in a high score, only GLORY. As always, <strong>SWING BELOW THE BALLS!</strong></p>
           </section>
           <section class="panel" id="squabbit">
-            <h3>Live Scoring and Leaderboard</h3>
-            <p>Scorecard and live leaderboard will be available again this year via the <a href="https://squabbitgolf.com/">Squabbit app</a>, available for both Android and iOS. The new event instance will be created ahead of the event and linked here.</p>
-            <p>You will be able to select a tee time directly in the Squabbit app!</p>
+            <h3>Live Scoring, Golf GPS &amp; Leaderboard</h3>
+            <p>New for 2027: built-in <strong>in-app live scoring</strong>, interactive Golf GPS, live leaderboards, and real-time scoring alerts will launch right here prior to the event — no separate Squabbit app required. <strong>You heard that right: live scoring, right here, in the Duffs app!</strong></p>
+            <p>You will also be able to select your tee time directly in the app once pairings open.</p>
           </section>
         </div>
       </section>
@@ -292,7 +358,7 @@
         <div class="section-heading"><h2>What’s at Stake</h2></div>
         <div class="stakes-grid">
           <figure class="trophy-photo">
-            <img src="./images/lord-of-the-duffs-crop-450.webp" width="450" height="416" alt="The traveling Lord of the Duffs Trophy and its booby prizes." loading="lazy">
+            <img src="./images/lord-of-the-duffs-trophy.jpg" width="760" height="760" alt="The traveling Lord of the Duffs Trophy: a vintage iron buried in rough grass behind a golf ball atop a live-edge birch slice." loading="lazy">
           </figure>
           <div class="stakes-copy">
             <article>
@@ -310,16 +376,40 @@
 
       <div class="detail-grid trip-details">
         <section class="charter-section" id="packing">
-          <div class="section-heading"><h2>Essentials to Pack</h2></div>
-          <ul class="packing-list" role="list">
-            <li>Golf clubs, balls, tees, glove, shoes</li>
+          <div class="section-heading packing-heading">
+            <h2>Essentials to Pack</h2>
+            <div id="packing-meta" class="packing-meta"></div>
+          </div>
+          <ul class="packing-list" id="packing-list" role="list">
+            <li class="packing-group">
+              <div class="packing-group-head">
+                <span class="packing-group-title">Golf Stuff:</span>
+                <span class="packing-group-count" data-group-count></span>
+              </div>
+              <ul class="packing-sublist" role="list">
+                <li>Golf clubs</li>
+                <li>Golf balls</li>
+                <li>Tees</li>
+                <li>Glove</li>
+                <li>Golf shoes</li>
+                <li>Rangefinder</li>
+                <li>Ball marker</li>
+                <li>Divot tool</li>
+              </ul>
+            </li>
             <li>Golf apparel (the more eclectic the better!)</li>
+            <li>Casual evening/cabin clothes &amp; extra socks</li>
             <li>Rain gear</li>
-            <li>Hat/sunglasses/sunscreen</li>
+            <li>Hat, sunglasses &amp; sunscreen</li>
+            <li>Bug spray</li>
             <li>Swimsuit (for pool/hot tub)</li>
+            <li>Toiletries (plus Advil/ibuprofen)</li>
+            <li>Cell phone charger (plus portable power bank for live scoring &amp; GPS)</li>
+            <li>Cash / card (greens fees, lunch &amp; breakfast)</li>
+            <li>Small cooler</li>
             <li>Water (hydration is important)</li>
             <li>Edibles &amp; snacks</li>
-            <li>Cold beers/seltzers</li>
+            <li>Cold beers / seltzers</li>
             <li>Cigars</li>
           </ul>
         </section>
@@ -327,30 +417,148 @@
         <section class="charter-section" id="swag">
           <div class="section-heading"><h2>SWAG <span class="heading-note">(Stuff We All Get)</span></h2></div>
           <p>Included SWAG for 2027 (the $10 entry fee helps cover these items)</p>
-          <ul class="swag-list">
-            <li>1 commemorative golf ball
-              <p>You have the option to pay an extra $6 for a sleeve of 3 balls instead of 1.</p>
+          <ul class="swag-grid" role="list">
+            <li class="panel swag-card">
+              <div class="swag-thumb">
+                <img src="./images/swag-balls.jpg?v=2" width="800" height="600" alt="Commemorative white golf balls printed with the 2027 Duffs on the Bluffs 6 logo." loading="lazy">
+              </div>
+              <div class="swag-copy">
+                <strong>1 commemorative golf ball</strong>
+                <p>Optional extra $6 for a sleeve of 3 balls instead of 1.</p>
+              </div>
             </li>
-            <li>1 “Duffs on the Bluffs” logo sticker</li>
-            <li>~25 “Duffs on the Bluffs” logo wooden golf tees</li>
-            <li>1 metal ball marker with Duffs on the Bluffs 6 logo</li>
+            <li class="panel swag-card">
+              <div class="swag-thumb">
+                <img src="./images/swag-sticker.jpg?v=2" width="800" height="600" alt="Die-cut vinyl sticker contoured around the 2027 Duffs on the Bluffs 6 logo." loading="lazy">
+              </div>
+              <div class="swag-copy">
+                <strong>1 “Duffs on the Bluffs” logo sticker</strong>
+                <p>Die-cut vinyl contoured around the 2027 logo.</p>
+              </div>
+            </li>
+            <li class="panel swag-card">
+              <div class="swag-thumb">
+                <img src="./images/swag-tees.jpg?v=2" width="800" height="600" alt="Two-color forest-green wooden golf tees printed with gold Duffs on the Bluffs '27 lettering." loading="lazy">
+              </div>
+              <div class="swag-copy">
+                <strong>~25 logo wooden golf tees</strong>
+                <p>Two-color forest green &amp; gold print matching the 2027 crest.</p>
+              </div>
+            </li>
+            <li class="panel swag-card">
+              <div class="swag-thumb">
+                <img src="./images/swag-marker.jpg?v=2" width="800" height="600" alt="Round antique-gold enameled metal ball marker featuring the 2027 Duffs on the Bluffs 6 logo." loading="lazy">
+              </div>
+              <div class="swag-copy">
+                <strong>1 metal ball marker</strong>
+                <p>Round metal marker featuring the Duffs on the Bluffs 6 logo.</p>
+              </div>
+            </li>
           </ul>
-          <p>Optional SWAG options are currently in R&amp;D in the Order of the Duffs Skunkworks division.</p>
+          <p class="swag-footnote">Concept previews &mdash; final production items may vary slightly. Optional SWAG options are currently in R&amp;D in the Order of the Duffs Skunkworks division.</p>
         </section>
       </div>
 
       <section class="charter-section" id="lodging">
-        <div class="section-heading"><h2>Lodging</h2></div>
-        <div class="detail-grid">
-          <article class="panel">
-            <h3>Overnight Lodging</h3>
-            <p>TBD</p>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Overnight Options · Pending 2027 Headcount</p>
+            <h2>Lodging</h2>
+          </div>
+        </div>
+
+        <p class="intro">Final lodging is TBD and depends on how many Duffs stay overnight in Red Wing. Here are the three options we’re weighing once headcount locks in:</p>
+
+        <div class="lodging-grid">
+          <article class="panel lodging-card">
+            <div class="lodging-photo">
+              <img src="./images/lodging-riverpools.jpg" width="800" height="533" alt="Indoor heated pool, 16-foot theater screen, and lounge inside River Pools Cabin in Maiden Rock, Wisconsin." loading="lazy">
+              <span class="lodging-cap-badge">Sleeps up to 16</span>
+            </div>
+            <div class="lodging-body">
+              <div class="lodging-meta">
+                <span class="eyebrow">Maiden Rock, WI · ~15–20 min to course</span>
+                <span class="lodging-history-tag">Stayed 2025 &amp; 2026</span>
+              </div>
+              <h3>River Pools Cabin</h3>
+              <p class="lodging-desc">Our home the last two years and an absolute blast. Top contender to run it back if our overnight crew fits within 16.</p>
+              <ul class="lodging-amenities" role="list">
+                <li>Private indoor pool &amp; hot tub</li>
+                <li>16-ft theater screen &amp; arcade</li>
+                <li>Sport court &amp; putting green</li>
+                <li>Fire pit &amp; outdoor BBQ kitchen</li>
+                <li>5 sleeping spaces (all queen beds)</li>
+                <li>2 outdoor A-frame suites</li>
+              </ul>
+              <ul class="link-list lodging-links">
+                <li><a href="https://rushriverresorts.com/riverpoolscabin/" target="_blank" rel="noopener">Website</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&amp;query=River%20Pools%20Cabin%2C%20Maiden%20Rock%2C%20WI" target="_blank" rel="noopener">Directions</a></li>
+              </ul>
+            </div>
           </article>
-          <article class="panel">
-            <h3>Transportation to/from Red Wing</h3>
-            <p>Carpools TBD</p>
+
+          <article class="panel lodging-card">
+            <div class="lodging-photo">
+              <img src="./images/lodging-birchwood.jpg" width="800" height="533" alt="Sun-filled great room overlooking Lake Pepin at Birchwood Acres in Stockholm, Wisconsin." loading="lazy">
+              <span class="lodging-cap-badge">Sleeps up to 20</span>
+            </div>
+            <div class="lodging-body">
+              <div class="lodging-meta">
+                <span class="eyebrow">Stockholm, WI · ~22–28 min to course</span>
+                <span class="lodging-history-tag is-new">New Option</span>
+              </div>
+              <h3>Birchwood Acres on Lake Pepin</h3>
+              <p class="lodging-desc">We haven’t stayed here yet &mdash; a 5,500 sq ft bluff-top estate on 12 private acres that expands cabin capacity up to 20 Duffs.</p>
+              <ul class="lodging-amenities" role="list">
+                <li>5 king rooms + 10-bed bunkhouse</li>
+                <li>5 bathrooms &amp; Lake Pepin views</li>
+                <li>Commercial chef’s kitchen</li>
+                <li>Lower-level wet bar &amp; game room</li>
+                <li>Ping-pong &amp; shuffleboard</li>
+                <li>Screened fireplace porch &amp; fire pit</li>
+              </ul>
+              <ul class="link-list lodging-links">
+                <li><a href="https://birchwoodacresonlakepepin.com/" target="_blank" rel="noopener">Website</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Birchwood%20Acres%20on%20Lake%20Pepin%2C%20Stockholm%2C%20WI" target="_blank" rel="noopener">Directions</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="panel lodging-card">
+            <div class="lodging-photo">
+              <img src="./images/lodging-countryinn.jpg" width="800" height="533" alt="Exterior sunset view of Country Inn &amp; Suites by Radisson in Red Wing, Minnesota." loading="lazy">
+              <span class="lodging-cap-badge">20+ Guests · Room Block</span>
+            </div>
+            <div class="lodging-body">
+              <div class="lodging-meta">
+                <span class="eyebrow">Red Wing, MN · ~10 min to course</span>
+                <span class="lodging-history-tag">Stayed 2022 &amp; 2024</span>
+              </div>
+              <h3>Country Inn &amp; Suites of Red Wing</h3>
+              <p class="lodging-desc">The hallowed halls of 2022 &amp; 2024 &mdash; best option if more than 20 Duffs stay overnight and we reserve a full block of rooms.</p>
+              <ul class="lodging-amenities" role="list">
+                <li>Group room block (61 rooms)</li>
+                <li>Indoor heated pool &amp; hot tub</li>
+                <li>Free hot breakfast</li>
+                <li>Smokin’ Oak Bar &amp; Grill next door</li>
+                <li>In-room fridge &amp; microwave</li>
+                <li>Meeting space &amp; Hwy 61 access</li>
+              </ul>
+              <ul class="link-list lodging-links">
+                <li><a href="https://www.choicehotels.com/minnesota/red-wing/country-inn-suites-hotels/mn274" target="_blank" rel="noopener">Website</a></li>
+                <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Country%20Inn%20%26%20Suites%2C%204275%20US-61%2C%20Red%20Wing%2C%20MN" target="_blank" rel="noopener">Directions</a></li>
+              </ul>
+            </div>
           </article>
         </div>
+
+        <article class="panel carpool-panel">
+          <div>
+            <h3>Transportation to/from Red Wing</h3>
+            <p class="carpool-note">Carpool groupings will be coordinated once overnight lodging and headcount are finalized.</p>
+          </div>
+          <span class="carpool-tbd">Carpools TBD</span>
+        </article>
       </section>
     </div>
   </main>
@@ -359,14 +567,17 @@
     <div class="container">
       <span>Duffs on the Bluffs Invitational</span>
       <div class="footer-links">
-        <a href="./attendees.html">2027 Attendees</a>
-        <a href="./history.html">Tournament History</a>
-        <a href="./founders.html">Founding Members</a>
+        <a href="./attendees.html">The Field</a>
+        <a href="./history.html">The History</a>
+        <a href="./founders.html">The Founders</a>
         <a href="#top">Back to top</a>
       </div>
     </div>
   </footer>
   <script src="./weather.js" defer></script>
-  <script src="./pwa.js" defer></script>
+  <script src="./charter.js?v=4" defer></script>
+  <script src="./pwa.js?v=2" defer></script>
+  <script src="./search.js?v=12" defer></script>
+  <script src="./tour.js?v=3" defer></script>
 </body>
 </html>

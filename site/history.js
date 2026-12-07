@@ -12,6 +12,7 @@
   ];
 
   const isFounder = (name) => FOUNDER_MATCHERS.some((rx) => rx.test(name));
+  const getFounderLabel = (name) => (/jeff\s+helget/i.test(name) ? 'Founder and Chairman' : 'Founder');
 
   const YEAR_LOGOS = {
     2023: { src: './images/duffs-2-logo.jpg', alt: '2nd Annual Duffs on the Bluffs 2023 logo' },
@@ -19,6 +20,120 @@
     2025: { src: './images/duffs-4-logo.png', alt: '4th Annual Duffs on the Bluffs 2025 logo' },
     2026: { src: './images/duffs-5-logo.png', alt: '5th Annual Duffs on the Bluffs 2026 Cinco De Fore logo' }
   };
+
+  const YEAR_ALBUMS = {
+    2026: { url: 'https://photos.app.goo.gl/CycRHceCBTLnv2Uh9', label: '2026 · 5th Annual' },
+    2025: { url: 'https://photos.app.goo.gl/cgMkdLTLKmCVAgjj7', label: '2025 · 4th Annual' },
+    2024: { url: 'https://photos.app.goo.gl/vRLLmWnazUrNFFx59', label: '2024 · 3rd Annual' },
+    2023: { url: 'https://photos.app.goo.gl/rMxcTCGfTciP74gm9', label: '2023 · 2nd Annual' }
+  };
+
+  const YEAR_BOOBY_PRIZES = {
+    2026: 'Taco Bell driver cover & hinged golf club',
+    2025: '90 Nitro golf balls',
+    2024: 'Portable ball washer',
+    2023: 'Collapsible ball retriever'
+  };
+
+  const HIGHLIGHT_PHOTOS = [
+    {
+      src: './images/duffs-header-1120.jpg',
+      thumb: './images/duffs-header-800.jpg',
+      year: 2026,
+      caption: '2026 clubhouse group photo with the Lord of the Duffs Trophy.',
+      pos: '46% 38%'
+    },
+    {
+      src: './images/gallery/2026-hole-10-teebox.jpg',
+      year: 2026,
+      caption: 'Overlooking the valley from the Hole 10 tee box.',
+      pos: '50% 42%'
+    },
+    {
+      src: './images/gallery/2026-sticker-collage.jpg',
+      year: 2026,
+      caption: 'Three years of Duffs stickers leaving their mark on the course.',
+      pos: '50% 48%'
+    },
+    {
+      src: './images/lord-of-the-duffs-crop-450.webp',
+      year: 2026,
+      caption: 'The traveling Lord of the Duffs Trophy and its coveted booby prizes.',
+      pos: '50% 45%'
+    },
+    {
+      src: './images/gallery/2025-group-photo.jpg',
+      year: 2025,
+      caption: 'The 4th Annual crew gathered outside Mississippi National.',
+      pos: '50% 42%'
+    },
+    {
+      src: './images/gallery/2025-exhibition-pre-round.jpg',
+      year: 2025,
+      caption: 'Blue skies and carts lined up before the Exhibition Round.',
+      pos: '50% 52%'
+    },
+    {
+      src: './images/gallery/2025-duffguys.jpg',
+      year: 2025,
+      caption: 'Smiles on the green during the 4th Annual.',
+      pos: '50% 32%'
+    },
+    {
+      src: './images/gallery/2025-bunker-troubles.jpg',
+      year: 2025,
+      caption: 'Deep in the beach — classic Duffs bunker troubles.',
+      pos: '55% 38%'
+    },
+    {
+      src: './images/gallery/2025-at-the-cabin.jpg',
+      year: 2025,
+      caption: 'Sunday evening festivities, firepit, and cornhole back at the cabin.',
+      pos: '50% 45%'
+    },
+    {
+      src: './images/gallery/2024-group-with-towel.jpg',
+      year: 2024,
+      caption: '3rd Annual Duffs showing off the custom logo golf towels.',
+      pos: '50% 45%'
+    },
+    {
+      src: './images/gallery/2024-kellys-bar.jpg',
+      year: 2024,
+      caption: "Burgers, cold beers, and watching the Timberwolves beat the Nuggets in Game 7 at Kelly's.",
+      pos: '50% 48%'
+    },
+    {
+      src: './images/gallery/2024-on-seventeen-green.jpg',
+      year: 2024,
+      caption: 'Golden-hour putting on the 17th green beneath the bluffs.',
+      pos: '50% 62%'
+    },
+    {
+      src: './images/gallery/2023-duffs-pose.jpg',
+      year: 2023,
+      caption: 'Checking the scorecard while the gallery approves in the background.',
+      pos: '50% 35%'
+    },
+    {
+      src: './images/gallery/2023-exhibition-sights.jpg',
+      year: 2023,
+      caption: 'Taking in the bluffs during the 2nd Annual Exhibition Round.',
+      pos: '50% 48%'
+    },
+    {
+      src: './images/gallery/2023-highlands-tee-off.jpg',
+      year: 2023,
+      caption: 'Stepping up to the Highlands tee box with the whole crew watching.',
+      pos: '50% 46%'
+    },
+    {
+      src: './images/original-duffs.jpg',
+      year: 2022,
+      caption: 'From the inaugural May 23, 2022 outing — the golf was bad, the times were great.',
+      pos: '50% 56%'
+    }
+  ];
 
   // Pre-Squabbit events where full scorecards weren't digitally archived
   const LEGACY_EVENTS = [
@@ -70,7 +185,7 @@
           ${logo ? `<div class="honor-crest"><img src="${logo.src}" alt="${escapeHtml(logo.alt)}" loading="lazy"></div>` : ''}
           <header class="honor-head">
             <p class="eyebrow">${escapeHtml(ev.edition)} · ${escapeHtml(ev.date)}</p>
-            <h3>${ev.year}${ev.subtitle && ev.year === 2026 ? ` <span class="honor-sub">${escapeHtml(ev.subtitle)}</span>` : ''}</h3>
+            <h3><span>${ev.year}</span>${ev.subtitle && ev.year === 2026 ? `<span class="honor-sub">${escapeHtml(ev.subtitle)}</span>` : ''}</h3>
           </header>
           <div class="honor-prizes">
             ${high ? `
@@ -78,6 +193,7 @@
                 <span class="honor-label">Lord of the Duffs</span>
                 <span class="honor-name">${escapeHtml(high.name)}</span>
                 <span class="honor-score">${high.gross} <small>(${fmtToPar(high.toPar)})</small></span>
+                ${YEAR_BOOBY_PRIZES[ev.year] ? `<span class="honor-booby"><strong>Booby Prize:</strong> ${escapeHtml(YEAR_BOOBY_PRIZES[ev.year])}</span>` : ''}
               </div>
             ` : ''}
             ${low ? `
@@ -88,13 +204,17 @@
               </div>
             ` : ''}
           </div>
-          <button type="button" class="honor-jump" data-select-year="${ev.year}">View ${ev.year} scoreboard &darr;</button>
+          <div class="honor-actions">
+            <button type="button" class="honor-jump" data-select-year="${ev.year}">Scoreboard &darr;</button>
+            ${YEAR_ALBUMS[ev.year] ? `<a class="honor-photos" href="${YEAR_ALBUMS[ev.year].url}" target="_blank" rel="noopener">Photos &nearr;</a>` : ''}
+          </div>
         </article>
       `;
     });
 
     const legacyCards = LEGACY_EVENTS.map((ev) => {
       const logo = YEAR_LOGOS[ev.year];
+      const album = YEAR_ALBUMS[ev.year];
       return `
         <article class="panel honor-card honor-legacy" data-year="${ev.year}">
           ${logo ? `<div class="honor-crest"><img src="${logo.src}" alt="${escapeHtml(logo.alt)}" loading="lazy"></div>` : ''}
@@ -107,13 +227,16 @@
               <span class="honor-label">Lord of the Duffs</span>
               <span class="honor-name">${escapeHtml(ev.lordOfTheDuffs)}</span>
               <span class="honor-score"><small>Score lost to history</small></span>
+              ${YEAR_BOOBY_PRIZES[ev.year] ? `<span class="honor-booby"><strong>Booby Prize:</strong> ${escapeHtml(YEAR_BOOBY_PRIZES[ev.year])}</span>` : ''}
             </div>
             <div class="honor-row honor-low">
               <span class="honor-label">Pre-Squabbit Era</span>
               <p class="honor-legacy-note">${escapeHtml(ev.note)}</p>
             </div>
           </div>
-          <span class="honor-archive-pill">Paper scorecards · Pre-Squabbit</span>
+          <div class="honor-actions">
+            ${album ? `<a class="honor-photos honor-photos-full" href="${album.url}" target="_blank" rel="noopener">View ${ev.year} Photos &nearr;</a>` : '<span class="honor-archive-pill">Paper scorecards · Pre-Squabbit</span>'}
+          </div>
         </article>
       `;
     });
@@ -211,11 +334,19 @@
     const boardEl = document.getElementById('scoreboard-app');
     if (!tabsEl || !boardEl) return;
 
-    tabsEl.innerHTML = data.events.map((ev) => `
+    const activeTabsHtml = data.events.map((ev) => `
       <button type="button" class="year-tab${ev.year === activeYear ? ' is-active' : ''}" data-year-tab="${ev.year}" aria-pressed="${ev.year === activeYear}">
         ${ev.year} <small>${escapeHtml(ev.edition)}</small>
       </button>
     `).join('');
+
+    const preSquabbitHtml = [2023, 2022].map((yr) => `
+      <span class="year-tab is-archived" aria-disabled="true" title="Pre-Squabbit era — no digital scorebook on file">
+        ${yr} <small>Pre-Squabbit</small>
+      </span>
+    `).join('');
+
+    tabsEl.innerHTML = activeTabsHtml + preSquabbitHtml;
 
     tabsEl.querySelectorAll('[data-year-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -272,7 +403,7 @@
       if (isLord) badges.push('<span class="hist-badge hist-badge-lord">Lord of the Duffs</span>');
       if (isLow) badges.push('<span class="hist-badge hist-badge-low">Low Gross</span>');
       if (!p.complete) badges.push(`<span class="hist-badge hist-badge-partial">${p.holesPlayed} holes</span>`);
-      if (isFounder(p.name)) badges.push('<a class="founder-tag" href="./founders.html">Founder</a>');
+      if (isFounder(p.name)) badges.push(`<a class="founder-tag" href="./founders.html">${getFounderLabel(p.name)}</a>`);
 
       const r1Text = p.r1 ? `${p.r1.gross} <small>(${fmtToPar(p.r1.toPar)})</small>` : '&mdash;';
       const r2Text = p.r2
@@ -535,7 +666,7 @@
           badges.push(`<span class="hist-badge hist-badge-lord">Lord &times;${c.lordTitles}</span>`);
         }
         if (isFounder(c.name)) {
-          badges.push('<a class="founder-tag" href="./founders.html">Founder</a>');
+          badges.push(`<a class="founder-tag" href="./founders.html">${getFounderLabel(c.name)}</a>`);
         }
         return `
           <tr>
@@ -582,6 +713,199 @@
     }
   }
 
+  // ---------- 5. Photo Archive & Lightbox ----------
+  function renderPhotoArchive() {
+    const albumsEl = document.getElementById('album-links');
+    const filtersEl = document.getElementById('photo-filters');
+    const galleryEl = document.getElementById('photo-gallery');
+    const dialog = document.getElementById('photo-lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    const lbAlbum = document.getElementById('lightbox-album');
+    const lbClose = document.getElementById('lightbox-close');
+    const lbPrev = document.getElementById('lightbox-prev');
+    const lbNext = document.getElementById('lightbox-next');
+
+    if (albumsEl) {
+      const years = Object.keys(YEAR_ALBUMS).map(Number).sort((a, b) => b - a);
+      albumsEl.innerHTML = years.map((yr) => {
+        const album = YEAR_ALBUMS[yr];
+        return `
+          <a class="album-card" href="${album.url}" target="_blank" rel="noopener">
+            <span class="album-year">${yr}</span>
+            <span class="album-meta">
+              <strong>${escapeHtml(album.label)}</strong>
+              <small>Google Photos Album &nearr;</small>
+            </span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    if (!galleryEl) return;
+
+    const photoYears = Array.from(new Set(HIGHLIGHT_PHOTOS.map((p) => p.year))).sort((a, b) => b - a);
+    let activeFilter = 'all';
+    let visiblePhotos = HIGHLIGHT_PHOTOS;
+    let currentIdx = 0;
+
+    function showPhoto(idx) {
+      if (!visiblePhotos.length || !lbImg || !lbCap) return;
+      currentIdx = (idx + visiblePhotos.length) % visiblePhotos.length;
+      const item = visiblePhotos[currentIdx];
+      lbImg.src = item.src;
+      lbImg.alt = item.caption;
+      lbCap.textContent = `${item.year} — ${item.caption}`;
+      const album = YEAR_ALBUMS[item.year];
+      if (lbAlbum) {
+        if (album) {
+          lbAlbum.href = album.url;
+          lbAlbum.textContent = `Open ${item.year} Album \u2197`;
+          lbAlbum.hidden = false;
+        } else {
+          lbAlbum.hidden = true;
+        }
+      }
+    }
+
+    function drawGallery() {
+      visiblePhotos = activeFilter === 'all'
+        ? HIGHLIGHT_PHOTOS
+        : HIGHLIGHT_PHOTOS.filter((p) => String(p.year) === String(activeFilter));
+
+      const filterAlbumLink = document.getElementById('photo-filter-album');
+      if (filterAlbumLink) {
+        const album = activeFilter !== 'all' ? YEAR_ALBUMS[Number(activeFilter)] : null;
+        if (album) {
+          filterAlbumLink.href = album.url;
+          filterAlbumLink.textContent = `Open full ${activeFilter} album \u2197`;
+          filterAlbumLink.hidden = false;
+        } else {
+          filterAlbumLink.hidden = true;
+        }
+      }
+
+      if (filtersEl) {
+        const buttons = [
+          `<button type="button" class="sort-btn${activeFilter === 'all' ? ' is-active' : ''}" data-photo-year="all" aria-pressed="${activeFilter === 'all'}">All Highlights (${HIGHLIGHT_PHOTOS.length})</button>`,
+          ...photoYears.map((yr) => {
+            const count = HIGHLIGHT_PHOTOS.filter((p) => p.year === yr).length;
+            const active = String(activeFilter) === String(yr);
+            return `<button type="button" class="sort-btn${active ? ' is-active' : ''}" data-photo-year="${yr}" aria-pressed="${active}">${yr} (${count})</button>`;
+          })
+        ];
+        filtersEl.innerHTML = buttons.join('');
+        filtersEl.querySelectorAll('[data-photo-year]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeFilter = btn.dataset.photoYear;
+            drawGallery();
+          });
+        });
+      }
+
+      galleryEl.innerHTML = visiblePhotos.map((photo, idx) => `
+        <figure class="panel photo-card" data-photo-idx="${idx}" tabindex="0" role="button" aria-label="View photo: ${escapeHtml(photo.caption)}">
+          <div class="photo-thumb">
+            <img src="${photo.thumb || photo.src}" alt="${escapeHtml(photo.caption)}" style="object-position: ${photo.pos || '50% 50%'}" loading="lazy">
+            <span class="photo-year-badge">${photo.year}</span>
+          </div>
+          <figcaption>${escapeHtml(photo.caption)}</figcaption>
+        </figure>
+      `).join('');
+
+      galleryEl.querySelectorAll('[data-photo-idx]').forEach((card) => {
+        const open = () => {
+          showPhoto(Number(card.dataset.photoIdx));
+          if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+        };
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    drawGallery();
+
+    if (!dialog) return;
+    if (lbClose) lbClose.addEventListener('click', () => dialog.close());
+    if (lbPrev) lbPrev.addEventListener('click', () => showPhoto(currentIdx - 1));
+    if (lbNext) lbNext.addEventListener('click', () => showPhoto(currentIdx + 1));
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') showPhoto(currentIdx - 1);
+      else if (e.key === 'ArrowRight') showPhoto(currentIdx + 1);
+    });
+  }
+
+  function hydrateEvolutionCounts() {
+    const counts = { 2022: 6, 2023: 12 };
+    data.events.forEach((ev) => {
+      if (Array.isArray(ev.players)) counts[ev.year] = ev.players.length;
+    });
+
+    const maxCount = Math.max(...Object.values(counts), 1);
+
+    Object.entries(counts).forEach(([year, count]) => {
+      const pill = document.querySelector(`[data-field-count="${year}"]`);
+      if (pill) pill.textContent = `${count} ${count === 1 ? 'Duff' : 'Duffs'}`;
+      const bar = document.querySelector(`[data-milestone-year="${year}"] .milestone-bar span`);
+      if (bar) bar.style.setProperty('--pct', `${Math.round((count / maxCount) * 100)}%`);
+    });
+
+    // Live 2027 confirmed count from the Public Roster CSV (gracefully keeps "RSVP Open" offline / on file://)
+    const pill2027 = document.querySelector('[data-field-count="2027"]');
+    if (!pill2027 || window.location.protocol === 'file:') return;
+
+    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXcYZODAzOATS36jlPWGQGB6TVGTPRQTlWqbLIBe9VNq-qEX_K4JY-dv0LUft3fRfrY2uaRSVDinNN/pub?gid=1446350301&single=true&output=csv';
+    fetch(CSV_URL)
+      .then((res) => (res.ok ? res.text() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((text) => {
+        const parseRow = (line) => {
+          const cols = [];
+          let field = '';
+          let inQ = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (inQ) {
+              if (ch === '"' && line[i + 1] === '"') { field += '"'; i++; }
+              else if (ch === '"') inQ = false;
+              else field += ch;
+            } else if (ch === '"') {
+              inQ = true;
+            } else if (ch === ',') {
+              cols.push(field.trim());
+              field = '';
+            } else {
+              field += ch;
+            }
+          }
+          cols.push(field.trim());
+          return cols;
+        };
+        const lines = text.split(/\r?\n/).slice(1).filter((l) => l.trim());
+        const latest = new Map();
+        lines.forEach((line) => {
+          const cols = parseRow(line);
+          const name = cols[0] || '';
+          const attending = cols[1] || '';
+          const key = name.toLowerCase().replace(/\s+/g, ' ');
+          if (key) latest.set(key, /^yes\b/i.test(attending));
+        });
+        const confirmed = Array.from(latest.values()).filter(Boolean).length;
+        if (confirmed > 0) {
+          pill2027.textContent = `${confirmed} Confirmed`;
+        }
+      })
+      .catch(() => {});
+  }
+
   function renderAll() {
     renderRollOfHonor(activeYear, (y) => {
       activeYear = y;
@@ -590,6 +914,8 @@
     renderScoreboard();
   }
 
+  hydrateEvolutionCounts();
   renderAll();
   renderRecordsAndCareer();
+  renderPhotoArchive();
 })();

@@ -3,24 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Live roster of confirmed attendees for the 2027 Duffs on the Bluffs Invitational in Red Wing, Minnesota.">
-  <meta name="theme-color" content="#12382b">
+  <meta name="description" content="Live roster of confirmed attendees and payment tracker for the 2027 Duffs on the Bluffs Invitational in Red Wing, Minnesota.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Duffs on the Bluffs Invitational">
+  <meta property="og:title" content="2027 Attendees &amp; Payment Tracker | Duffs on the Bluffs">
+  <meta property="og:description" content="Live 2027 confirmed roster, exhibition round list, and payment tracker for Duffs on the Bluffs in Red Wing, Minnesota.">
+  <meta property="og:url" content="https://duffs.apperly.dev/attendees.html">
+  <meta property="og:image" content="https://duffs.apperly.dev/images/duffs-header-1120.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#12382b" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c241c" media="(prefers-color-scheme: dark)">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Duffs 2027">
-  <title>2027 Attendees | Duffs on the Bluffs Invitational</title>
+  <title>The Field | Duffs on the Bluffs Invitational</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=11">
+  <link rel="stylesheet" href="./styles.css?v=34">
 </head>
 <body id="top" class="subpage">
   <a class="skip-link" href="#roster">Skip to roster</a>
 
   <header class="masthead">
     <div class="container masthead-inner">
-      <a class="masthead-link" href="./index.html">&larr; 2027 Trip Charter</a>
+      <a class="masthead-link" href="./index.html">&larr; The Charter</a>
       <span>Red Wing, Minnesota</span>
     </div>
   </header>
@@ -30,8 +38,8 @@
       <div class="container subpage-hero-inner">
         <a class="subpage-logo-link" href="./index.html" aria-label="Back to Duffs on the Bluffs homepage">
           <img class="subpage-logo" src="./images/duffs-logo-440.webp"
-               srcset="./images/duffs-logo-440.webp 440w, ./images/duffs-logo-560.webp 560w"
-               sizes="(min-width: 960px) 180px, 130px" width="560" height="318" alt="Duffs on the Bluffs logo">
+               srcset="./images/duffs-logo-440.webp 440w, ./images/duffs-logo-560.webp 560w, ./images/duffs-logo-1000.webp 1000w"
+               sizes="(min-width: 960px) 230px, 190px" width="560" height="318" alt="Duffs on the Bluffs logo">
         </a>
         <div class="subpage-hero-copy">
           <p class="eyebrow">Sixth Annual · May 23–24, 2027</p>
@@ -45,10 +53,16 @@
     <div class="nav-stack">
       <nav class="site-nav" aria-label="Main site navigation">
         <div class="site-nav-inner">
-          <a href="./index.html">Charter</a>
-          <a href="./attendees.html" aria-current="page">2027 Attendees</a>
-          <a href="./history.html">Tournament History</a>
-          <a href="./founders.html">Founding Members</a>
+          <a href="./index.html">The Charter</a>
+          <a href="./attendees.html" aria-current="page">The Field</a>
+          <a href="./history.html">The History</a>
+          <a href="./founders.html">The Founders</a>
+          <button type="button" class="nav-search-btn" data-search-open aria-label="Search site">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="16.65" y1="16.65" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span class="nav-search-label-full">Search courses, lodging, fees, players…</span>
+            <span class="nav-search-label-short">Search</span>
+            <kbd class="nav-search-kbd">/</kbd>
+          </button>
         </div>
       </nav>
     </div>
@@ -98,19 +112,28 @@
         <div id="panel-payments" role="tabpanel" aria-labelledby="tab-payments" hidden>
           <article class="panel pay-card">
             <div class="pay-card-copy">
-              <p class="eyebrow">Send Payment to Jeff Helget</p>
+              <div class="pay-card-eyebrow-row">
+                <p class="eyebrow">Send Payment to Jeff Helget</p>
+                <span class="pay-prelim-badge">Preliminary · Updating Regularly</span>
+              </div>
               <h3>PayPal &amp; Cash App</h3>
-              <p>Entry fee is <strong>$10</strong> (covers included SWAG). Lodging and optional extra SWAG will populate automatically once finalized&mdash;please include your name in the payment note.</p>
+              <p>Dues and balances shown below are <strong>non-final and updated regularly</strong> as 2027 lodging and optional SWAG are locked in. The base entry fee is <strong>$10</strong> (covers included SWAG)&mdash;no need to send money yet; payment links will activate once final dues are set.</p>
             </div>
-            <div class="pay-actions">
-              <a class="pay-btn pay-btn-paypal" href="https://paypal.me/jeffhelget" target="_blank" rel="noopener">
-                <span class="pay-btn-label">Pay with PayPal</span>
-                <small>paypal.me/jeffhelget</small>
-              </a>
-              <a class="pay-btn pay-btn-cashapp" href="https://cash.app/$JeffHelget" target="_blank" rel="noopener">
-                <span class="pay-btn-label">Pay with Cash App</span>
-                <small>$JeffHelget</small>
-              </a>
+            <div class="pay-actions-locked">
+              <div class="pay-actions" aria-hidden="true">
+                <span class="pay-btn pay-btn-paypal is-disabled" data-href="https://paypal.me/jeffhelget">
+                  <span class="pay-btn-label">Pay with PayPal</span>
+                  <small>paypal.me/jeffhelget</small>
+                </span>
+                <span class="pay-btn pay-btn-cashapp is-disabled" data-href="https://cash.app/$JeffHelget">
+                  <span class="pay-btn-label">Pay with Cash App</span>
+                  <small>$JeffHelget</small>
+                </span>
+              </div>
+              <div class="pay-lock-overlay" role="status">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>Payment buttons will activate once 2027 dues are finalized</span>
+              </div>
             </div>
           </article>
 
@@ -138,7 +161,7 @@
             </article>
           </div>
 
-          <p class="roster-footnote">Payments are updated manually by Jeff as received and sync here within a few minutes.</p>
+          <p class="roster-footnote">Preliminary tracker &mdash; amounts are non-final and updated regularly by Jeff as lodging, SWAG, and payments are finalized.</p>
         </div>
 
         <div id="panel-potluck" role="tabpanel" aria-labelledby="tab-potluck" hidden>
@@ -146,7 +169,10 @@
 
           <article class="panel potluck-form-card" id="potluck-form-card">
             <div class="potluck-form-head">
-              <p class="eyebrow">Sunday Evening · The Duffs Banquet</p>
+              <div class="potluck-eyebrow-row">
+                <p class="eyebrow">Sunday Evening · The Duffs Banquet</p>
+                <span id="potluck-sync-pill" class="potluck-sync-pill">Connecting&hellip;</span>
+              </div>
               <h3>Claim Your Potluck Dish</h3>
               <p>Staying the night in Red Wing? Pick your name from the overnight lodging list below and let everyone know what you&rsquo;re bringing so we don&rsquo;t end up with eight bags of tortilla chips.</p>
             </div>
@@ -172,11 +198,11 @@
                 </label>
                 <label class="potluck-field potluck-field-wide">
                   <span>What are you bringing?</span>
-                  <input id="potluck-dish" type="text" maxlength="140" placeholder="e.g., Smoked pulled pork &amp; buns" required>
+                  <input id="potluck-dish" type="text" maxlength="120" placeholder="e.g., Smoked pulled pork &amp; buns" required>
                 </label>
                 <label class="potluck-field potluck-field-wide">
                   <span>Notes <small>(optional)</small></span>
-                  <input id="potluck-notes" type="text" maxlength="180" placeholder="e.g., Bringing a crockpot, gluten-free option, etc.">
+                  <input id="potluck-notes" type="text" maxlength="200" placeholder="e.g., Bringing a crockpot, gluten-free option, etc.">
                 </label>
               </div>
 
@@ -222,16 +248,21 @@
     <div class="container">
       <span>Duffs on the Bluffs Invitational</span>
       <div class="footer-links">
-        <a href="./index.html">2027 Trip Charter</a>
-        <a href="./history.html">Tournament History</a>
-        <a href="./founders.html">Founding Members</a>
+        <a href="./index.html">The Charter</a>
+        <a href="./history.html">The History</a>
+        <a href="./founders.html">The Founders</a>
         <a href="#top">Back to top</a>
       </div>
     </div>
   </footer>
 
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" crossorigin=""></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" crossorigin=""></script>
+  <script src="./data/firebase-config.js?v=2"></script>
   <script src="./data/history-data.js" defer></script>
-  <script src="./attendees.js?v=5" defer></script>
-  <script src="./pwa.js" defer></script>
+  <script src="./attendees.js?v=6" defer></script>
+  <script src="./pwa.js?v=2" defer></script>
+  <script src="./search.js?v=12" defer></script>
+  <script src="./tour.js?v=3" defer></script>
 </body>
 </html>

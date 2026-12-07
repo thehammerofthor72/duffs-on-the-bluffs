@@ -1,8 +1,6 @@
 (() => {
   const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXcYZODAzOATS36jlPWGQGB6TVGTPRQTlWqbLIBe9VNq-qEX_K4JY-dv0LUft3fRfrY2uaRSVDinNN/pub?gid=1446350301&single=true&output=csv';
   const PAYMENTS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXcYZODAzOATS36jlPWGQGB6TVGTPRQTlWqbLIBe9VNq-qEX_K4JY-dv0LUft3fRfrY2uaRSVDinNN/pub?gid=551871353&single=true&output=csv';
-  // Deployed Google Apps Script Web App URL for live Potluck Sheet sync
-  const POTLUCK_API_URL = 'https://script.google.com/macros/s/AKfycbz8m-JeZdFlUd8-zbSnWIMKsrWFTk_Meg1lrLaoK73jofJLDjRcaydjhi3ymwwFvOJ6/exec';
 
   // Match any of the six Founding Members for a subtle badge linking to the Founders page
   const FOUNDER_MATCHERS = [
@@ -24,6 +22,10 @@
 
   function isFounder(name) {
     return FOUNDER_MATCHERS.some((rx) => rx.test(name));
+  }
+
+  function getFounderLabel(name) {
+    return /jeff\s+helget/i.test(name) ? 'Founder and Chairman' : 'Founder';
   }
 
   // Build map of past participants from Squabbit history (plus any 2022–2023-only alumni if added)
@@ -160,7 +162,7 @@
     if (confirmed.length) {
       const items = confirmed.map((entry) => {
         const founderPill = isFounder(entry.name)
-          ? '<a class="founder-tag" href="./founders.html">Founder</a>'
+          ? `<a class="founder-tag" href="./founders.html">${getFounderLabel(entry.name)}</a>`
           : '';
         const alumYears = getAlumYears(entry.name);
         const alumTitle = alumYears && alumYears.length
@@ -337,6 +339,15 @@
     });
 
     const entries = Array.from(latestByName.values());
+    // Feed live overnight attendees (anyone with a non-zero/TBD Lodging entry) directly into Potluck
+    const overnightFromSheet = entries
+      .filter((e) => parseMoney(e.lodgingOwed).kind !== 'none' || isTruthyPaid(e.lodgingPaid))
+      .map((e) => String(e.name || '').trim())
+      .filter(Boolean);
+    if (overnightFromSheet.length) {
+      updatePotluckOvernightRoster(overnightFromSheet);
+    }
+
     let paidUpCount = 0;
     let dueCount = 0;
     let entryPaidCount = 0;
@@ -436,7 +447,7 @@
     }
   }
 
-  // ---------- Banquet Potluck Signup ----------
+  // ---------- Banquet Potluck Signup (Firebase Realtime Database) ----------
   const POTLUCK_CATEGORIES = [
     'Main Dish',
     'Side Dish',
@@ -446,8 +457,8 @@
     'Plates & Supplies'
   ];
 
-  // Current overnight attendees from Form 1 (used in Local Test Mode before Apps Script is connected)
-  const DEMO_OVERNIGHT_NAMES = [
+  // Fallback overnight attendees if the live Google Sheet hasn't loaded yet
+  const FALLBACK_OVERNIGHT_NAMES = [
     'Jeff Helget',
     'Luke Buer',
     "Josh O'Connor",
@@ -455,46 +466,93 @@
     'Jutty Skyberg',
     'Luke Sullivan',
     'Adam Feuring',
-    'Peter Griffin'
+    'Peter Griffin',
+    'Peter Larson'
   ];
-  const DEMO_STORAGE_KEY = 'duffs-potluck-demo-v1';
+  const POTLUCK_CLAIMS_CACHE_KEY = 'duffs-potluck-claims-cache-v2';
+  const POTLUCK_ROSTER_CACHE_KEY = 'duffs-potluck-overnight-cache-v1';
 
+  let potluckOvernightNames = loadCachedOvernightNames();
+  let potluckClaimsByKey = loadCachedPotluckClaims();
   let potluckAttendees = [];
+  let potluckRef = null;
+  let potluckFirebaseReady = false;
 
-  function loadDemoPotluck() {
-    let saved = {};
-    try {
-      saved = JSON.parse(localStorage.getItem(DEMO_STORAGE_KEY) || '{}') || {};
-    } catch (_) {
-      saved = {};
-    }
-    return DEMO_OVERNIGHT_NAMES.map((name) => {
-      const item = saved[normalizeName(name)] || {};
-      return {
-        name,
-        category: item.category || '',
-        dish: item.dish || '',
-        notes: item.notes || '',
-        updated: item.updated || ''
-      };
-    });
+  function encodeFirebaseKey(name) {
+    return normalizeName(name)
+      .replace(/[.#$\[\]\/]/g, '_')
+      .replace(/\s+/g, '_');
   }
 
-  function saveDemoPotluck(name, category, dish, notes) {
-    let saved = {};
+  function loadCachedOvernightNames() {
     try {
-      saved = JSON.parse(localStorage.getItem(DEMO_STORAGE_KEY) || '{}') || {};
-    } catch (_) {
-      saved = {};
-    }
-    const key = normalizeName(name);
-    if (!dish) {
-      delete saved[key];
-    } else {
-      saved[key] = { category, dish, notes, updated: new Date().toISOString() };
-    }
-    localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(saved));
-    return loadDemoPotluck();
+      const raw = JSON.parse(localStorage.getItem(POTLUCK_ROSTER_CACHE_KEY) || '[]');
+      if (Array.isArray(raw) && raw.length) return raw;
+    } catch (_) {}
+    return [...FALLBACK_OVERNIGHT_NAMES];
+  }
+
+  function loadCachedPotluckClaims() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(POTLUCK_CLAIMS_CACHE_KEY) || '{}');
+      if (raw && typeof raw === 'object') return raw;
+    } catch (_) {}
+    return {};
+  }
+
+  function saveCachedPotluckClaims(claims) {
+    try {
+      localStorage.setItem(POTLUCK_CLAIMS_CACHE_KEY, JSON.stringify(claims || {}));
+    } catch (_) {}
+  }
+
+  function updatePotluckOvernightRoster(names) {
+    if (!Array.isArray(names) || !names.length) return;
+    potluckOvernightNames = names;
+    try {
+      localStorage.setItem(POTLUCK_ROSTER_CACHE_KEY, JSON.stringify(names));
+    } catch (_) {}
+    rebuildAndRenderPotluck();
+  }
+
+  function rebuildAndRenderPotluck() {
+    const byKey = new Map();
+    potluckOvernightNames.forEach((rawName) => {
+      const name = String(rawName || '').trim();
+      if (!name) return;
+      const key = encodeFirebaseKey(name);
+      const claim = potluckClaimsByKey[key] || {};
+      byKey.set(key, {
+        name,
+        category: claim.category || '',
+        dish: claim.dish || '',
+        notes: claim.notes || '',
+        createdAt: claim.createdAt || 0
+      });
+    });
+
+    // Include any claimed dish from Firebase even if the person isn't in the overnight list yet
+    Object.entries(potluckClaimsByKey).forEach(([key, claim]) => {
+      if (!claim || !claim.dish || byKey.has(key)) return;
+      byKey.set(key, {
+        name: claim.name || key,
+        category: claim.category || '',
+        dish: claim.dish || '',
+        notes: claim.notes || '',
+        createdAt: claim.createdAt || 0
+      });
+    });
+
+    renderPotluck(Array.from(byKey.values()));
+  }
+
+  function setPotluckSyncBadge(state, label) {
+    const pill = document.getElementById('potluck-sync-pill');
+    if (!pill) return;
+    pill.classList.remove('is-live', 'is-offline');
+    if (state === 'live') pill.classList.add('is-live');
+    else if (state === 'offline') pill.classList.add('is-offline');
+    pill.textContent = label;
   }
 
   function syncPotluckFormForSelected(selectedName) {
@@ -641,28 +699,62 @@
     });
   }
 
-  async function initPotluck() {
+  function initPotluckFirebase() {
+    const cfg = window.DUFFS_LIVE_CONFIG || {};
+    const fbCfg = cfg.firebase || {};
+    if (!fbCfg.databaseURL || !window.firebase || !window.firebase.database) {
+      setPotluckSyncBadge('offline', 'Offline · Local');
+      return false;
+    }
+
+    try {
+      if (!window.firebase.apps || !window.firebase.apps.length) {
+        window.firebase.initializeApp(fbCfg);
+      }
+      const db = window.firebase.database();
+      const room = String(cfg.potluckEventId || 'duffs2027').replace(/[^a-zA-Z0-9_-]/g, '');
+      potluckRef = db.ref(`potluck/${room}`);
+      potluckFirebaseReady = true;
+
+      db.ref('.info/connected').on('value', (snap) => {
+        if (snap.val()) setPotluckSyncBadge('live', 'Live Sync');
+        else setPotluckSyncBadge('offline', 'Reconnecting…');
+      });
+
+      potluckRef.on('value', (snap) => {
+        const raw = snap.val() || {};
+        const nextClaims = {};
+        Object.entries(raw).forEach(([key, val]) => {
+          if (val && typeof val === 'object' && val.dish) {
+            nextClaims[key] = {
+              name: String(val.name || '').trim(),
+              category: String(val.category || '').trim(),
+              dish: String(val.dish || '').trim(),
+              notes: String(val.notes || '').trim(),
+              createdAt: Number(val.createdAt) || 0
+            };
+          }
+        });
+        potluckClaimsByKey = nextClaims;
+        saveCachedPotluckClaims(nextClaims);
+        rebuildAndRenderPotluck();
+      });
+
+      return true;
+    } catch (err) {
+      console.warn('Potluck Firebase init failed:', err);
+      setPotluckSyncBadge('offline', 'Offline · Local');
+      return false;
+    }
+  }
+
+  function initPotluck() {
     const form = document.getElementById('potluck-form');
     const nameSelect = document.getElementById('potluck-name');
     const clearBtn = document.getElementById('potluck-clear');
     const statusEl = document.getElementById('potluck-status');
     const banner = document.getElementById('potluck-mode-banner');
     if (!form) return;
-
-    const isDemo = !POTLUCK_API_URL;
-
-    if (isDemo && banner) {
-      banner.hidden = false;
-      banner.innerHTML = '<span><strong>Local Test Mode:</strong> Signups save in this browser until your Google Apps Script URL is connected.</span><button type="button" id="potluck-reset-demo" class="potluck-reset-btn">Reset Demo</button>';
-      const resetBtn = document.getElementById('potluck-reset-demo');
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          localStorage.removeItem(DEMO_STORAGE_KEY);
-          renderPotluck(loadDemoPotluck());
-          if (statusEl) statusEl.textContent = 'Demo entries cleared.';
-        });
-      }
-    }
 
     if (nameSelect) {
       nameSelect.addEventListener('change', () => {
@@ -691,28 +783,37 @@
       if (clearBtn) clearBtn.disabled = true;
       if (statusEl) statusEl.textContent = action === 'clear' ? 'Clearing…' : 'Saving…';
 
+      const key = encodeFirebaseKey(name);
       try {
-        if (isDemo) {
-          const updated = saveDemoPotluck(name, category, action === 'clear' ? '' : dish, action === 'clear' ? '' : notes);
-          renderPotluck(updated);
+        if (potluckFirebaseReady && potluckRef) {
+          if (action === 'clear') {
+            await potluckRef.child(key).remove();
+          } else {
+            await potluckRef.child(key).set({
+              name: name.slice(0, 60),
+              category: category.slice(0, 40),
+              dish: dish.slice(0, 120),
+              notes: notes.slice(0, 200),
+              createdAt: Date.now()
+            });
+          }
           if (statusEl) {
             statusEl.textContent = action === 'clear'
               ? `Cleared entry for ${name}.`
-              : `Saved! ${name} is bringing ${dish}.`;
+              : `Saved live! ${name} is bringing ${dish}.`;
           }
         } else {
-          const res = await fetch(POTLUCK_API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action, name, category, dish, notes })
-          });
-          const payload = await res.json();
-          if (!payload.ok) throw new Error(payload.error || 'Save failed');
-          renderPotluck(payload.attendees || []);
+          if (action === 'clear') {
+            delete potluckClaimsByKey[key];
+          } else {
+            potluckClaimsByKey[key] = { name, category, dish, notes, createdAt: Date.now() };
+          }
+          saveCachedPotluckClaims(potluckClaimsByKey);
+          rebuildAndRenderPotluck();
           if (statusEl) {
             statusEl.textContent = action === 'clear'
-              ? `Cleared entry for ${name}.`
-              : `Saved! ${name} is bringing ${dish}.`;
+              ? `Cleared locally for ${name}.`
+              : `Saved locally! Reconnect to sync across devices.`;
           }
         }
       } catch (err) {
@@ -733,22 +834,12 @@
       clearBtn.addEventListener('click', () => submitPotluck('clear'));
     }
 
-    if (isDemo) {
-      renderPotluck(loadDemoPotluck());
-    } else {
-      try {
-        const res = await fetch(POTLUCK_API_URL);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const payload = await res.json();
-        if (!payload.ok) throw new Error(payload.error || 'Invalid response');
-        renderPotluck(payload.attendees || []);
-      } catch (err) {
-        console.warn('Could not load potluck signup:', err);
-        const root = document.getElementById('potluck-app');
-        if (root) {
-          root.innerHTML = '<article class="panel roster-panel"><p class="roster-empty">Unable to load the potluck signup sheet right now. Try refreshing in a moment.</p></article>';
-        }
-      }
+    // Render cached data immediately, then attach live Firebase listener
+    rebuildAndRenderPotluck();
+    const ok = initPotluckFirebase();
+    if (!ok && banner) {
+      banner.hidden = false;
+      banner.innerHTML = '<span><strong>Offline Mode:</strong> Live sync is unavailable right now. Changes save locally in this browser.</span>';
     }
   }
 
