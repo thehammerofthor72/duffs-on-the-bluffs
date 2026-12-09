@@ -5,23 +5,15 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Duffs on the Bluffs 2027
 BEGIN:VEVENT
-UID:duffs-2027-day1@duffs.apperly.dev
-DTSTAMP:20261206T000000Z
+UID:duffs-2027-invitational@duffs.app
+DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270523
-DTEND;VALUE=DATE:20270524
-SUMMARY:Duffs on the Bluffs — Pre-Game & Exhibition Round
-LOCATION:Red Wing Golf Course, Red Wing, MN
-DESCRIPTION:Optional 18-hole Exhibition Round at Red Wing Golf Course followed by The Duffs Banquet.\n\nExact tee times TBD (booked in early spring). Check https://duffs.apperly.dev for latest details and live weather.
-URL:https://duffs.apperly.dev/#exhibition
-END:VEVENT
-BEGIN:VEVENT
-UID:duffs-2027-day2@duffs.apperly.dev
-DTSTAMP:20261206T000000Z
-DTSTART;VALUE=DATE:20270524
 DTEND;VALUE=DATE:20270525
-SUMMARY:Duffs on the Bluffs Invitational — The Main Event
-LOCATION:Mississippi National Golf Links, Red Wing, MN
-DESCRIPTION:Sixth Annual Duffs on the Bluffs Invitational! 36 holes at Mississippi National Golf Links (Round 1: The Lowlands, Clubhouse Lunch, Round 2: The Highlands).\n\nExact tee times TBD (booked in early spring). Check https://duffs.apperly.dev for tee times, live scoring, and weather.
-URL:https://duffs.apperly.dev/#main-event
+TRANSP:OPAQUE
+SUMMARY:6th Annual Duffs on the Bluffs Invitational
+LOCATION:Red Wing\, MN
+URL:https://duffs.app/
+DESCRIPTION:6th Annual Duffs on the Bluffs Invitational in Red Wing\, MN.\n
+ \nEvent details & updates: https://duffs.app\n\nSWING BELOW THE BALLS!
 END:VEVENT
 END:VCALENDAR

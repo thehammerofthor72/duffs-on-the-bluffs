@@ -270,7 +270,7 @@
       console.warn('Could not load Red Wing exhibition participants:', err);
       const isFile = window.location.protocol === 'file:';
       body.innerHTML = isFile
-        ? '<p class="exhibition-roster-msg">Live participant list syncs automatically on <strong>duffs.apperly.dev</strong> (browser blocks Google Sheets on local file preview) &mdash; see <a href="./attendees.html">The Field</a>.</p>'
+        ? '<p class="exhibition-roster-msg">Live participant list syncs automatically on <strong>duffs.app</strong> (browser blocks Google Sheets on local file preview) &mdash; see <a href="./attendees.html">The Field</a>.</p>'
         : '<p class="exhibition-roster-msg">Unable to load the live list right now &mdash; check <a href="./attendees.html">The Field</a>.</p>';
     }
   }

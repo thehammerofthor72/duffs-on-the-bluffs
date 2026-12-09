@@ -214,7 +214,7 @@
       } else if (manualPlatform === 'browser') {
         helperHtml = `<div class="tour-install-tip"><p>Use your browser’s <strong>Install</strong> icon in the address bar (or menu → <strong>Install app / Add to Home screen</strong>).</p></div>`;
       } else if (manualPlatform === 'local') {
-        helperHtml = `<div class="tour-install-tip"><p>One-tap install activates automatically on the live site (<strong>duffs.apperly.dev</strong>) in Chrome or Edge, and shows iOS steps on iPhone.</p></div>`;
+        helperHtml = `<div class="tour-install-tip"><p>One-tap install activates automatically on the live site (<strong>duffs.app</strong>) in Chrome or Edge, and shows iOS steps on iPhone.</p></div>`;
       }
 
       wrap.innerHTML = `

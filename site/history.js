@@ -22,10 +22,10 @@
   };
 
   const YEAR_ALBUMS = {
-    2026: { url: 'https://photos.app.goo.gl/CycRHceCBTLnv2Uh9', label: '2026 · 5th Annual' },
-    2025: { url: 'https://photos.app.goo.gl/cgMkdLTLKmCVAgjj7', label: '2025 · 4th Annual' },
-    2024: { url: 'https://photos.app.goo.gl/vRLLmWnazUrNFFx59', label: '2024 · 3rd Annual' },
-    2023: { url: 'https://photos.app.goo.gl/rMxcTCGfTciP74gm9', label: '2023 · 2nd Annual' }
+    2026: { url: 'https://photos.app.goo.gl/CycRHceCBTLnv2Uh9', label: '5th Annual' },
+    2025: { url: 'https://photos.app.goo.gl/cgMkdLTLKmCVAgjj7', label: '4th Annual' },
+    2024: { url: 'https://photos.app.goo.gl/vRLLmWnazUrNFFx59', label: '3rd Annual' },
+    2023: { url: 'https://photos.app.goo.gl/rMxcTCGfTciP74gm9', label: '2nd Annual' }
   };
 
   const YEAR_BOOBY_PRIZES = {

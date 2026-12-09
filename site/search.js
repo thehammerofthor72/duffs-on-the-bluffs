@@ -118,9 +118,9 @@
       href: './index.html#itinerary',
       featured: true,
       summary: 'May 23–24, 2027 in Red Wing, MN · Sunday Pre-Game (Exhibition + Banquet) & Monday Main Event (36 holes).',
-      keywords: 'dates when schedule itinerary calendar sunday monday may 23 24 2027 pre-game main event timeline agenda weekend add to calendar ics',
+      keywords: 'dates when schedule itinerary calendar sunday monday may 23 24 2027 pre-game main event timeline agenda weekend mark your calendar add to calendar ics',
       actions: [
-        { label: 'Add to Calendar', href: './duffs-2027.ics', download: 'duffs-on-the-bluffs-2027.ics' }
+        { label: 'Mark Your Calendar', href: './duffs-2027.ics?v=2', download: 'duffs-on-the-bluffs-2027.ics' }
       ]
     },
     {
@@ -129,7 +129,7 @@
       category: 'Schedule',
       pageLabel: 'Charter',
       href: './index.html#main-event',
-      summary: 'Tee times are TBD (booked in early spring). Once live, you can select your tee time directly in the Squabbit app.',
+      summary: 'Tee times are TBD (booked in early spring). Once live, tee-time selection will open right here in the Duffs app.',
       keywords: 'tee time times start morning afternoon when do we tee off groupings pairings foursomes squabbit',
       actions: []
     },
