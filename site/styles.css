@@ -843,6 +843,74 @@ a:hover { text-decoration-color: var(--accent); }
 }
 .swag-footnote { font-size: .85rem; }
 
+.lodging-heading {
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.lodging-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .48rem .95rem .48rem .52rem;
+  border-radius: .85rem;
+  border: 1px solid var(--line-2);
+  border-inline-start: 4px solid var(--navy);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.lodging-counter:hover {
+  transform: translateY(-1px);
+  border-color: var(--navy);
+  box-shadow: 0 12px 24px -16px rgb(15 31 56 / .42);
+}
+.lodging-counter-num {
+  flex: 0 0 auto;
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3rem;
+  min-height: 2.85rem;
+  padding-inline: .55rem;
+  border-radius: .6rem;
+  border: 1px solid var(--navy);
+  background: var(--gold);
+  color: var(--navy-2);
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.lodging-counter-copy {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  min-width: 0;
+}
+.lodging-counter-eyebrow {
+  color: var(--accent);
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.lodging-counter-label {
+  color: var(--pine);
+  font-size: .88rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.lodging-counter-sub {
+  color: var(--muted);
+  font-size: .74rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
 .lodging-grid {
   display: grid; gap: 1.15rem;
 }
@@ -2697,6 +2765,19 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
     color: var(--gold);
   }
   .lodging-amenities li { background: #13261f; border-color: var(--line-2); color: var(--ink); }
+  .lodging-counter {
+    background: var(--panel);
+    border-color: var(--line-2);
+    border-inline-start-color: var(--navy-soft);
+  }
+  .lodging-counter:hover { border-color: var(--gold); }
+  .lodging-counter-num {
+    background: var(--gold);
+    border-color: var(--navy-soft);
+    color: var(--navy-2);
+  }
+  .lodging-counter-eyebrow { color: var(--gold); }
+  .lodging-counter-label { color: var(--white); }
   .pay-lock-overlay {
     background: rgb(22 44 35 / .82);
     border-color: rgb(230 189 106 / .42);

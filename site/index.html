@@ -21,7 +21,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=39">
+  <link rel="stylesheet" href="./styles.css?v=40">
 </head>
 <body id="top">
   <a class="skip-link" href="#itinerary">Skip to itinerary</a>
@@ -619,11 +619,19 @@
       </div>
 
       <section class="charter-section" id="lodging">
-        <div class="section-heading">
+        <div class="section-heading lodging-heading">
           <div>
             <p class="eyebrow">Overnight Options · Pending 2027 Headcount</p>
             <h2>Lodging</h2>
           </div>
+          <a class="lodging-counter" id="lodging-counter" href="./attendees.html#payments" aria-live="polite">
+            <span class="lodging-counter-num" id="lodging-counter-num">&mdash;</span>
+            <span class="lodging-counter-copy">
+              <span class="lodging-counter-eyebrow">Current Count</span>
+              <strong class="lodging-counter-label" id="lodging-counter-label">Duffs Staying Overnight</strong>
+              <span class="lodging-counter-sub" id="lodging-counter-sub">Loading headcount&hellip;</span>
+            </span>
+          </a>
         </div>
 
         <p class="intro">Final lodging is TBD and depends on how many Duffs stay overnight in Red Wing. Here are the three options we’re weighing once headcount locks in:</p>
@@ -734,7 +742,7 @@
     </div>
   </footer>
   <script src="./weather.js" defer></script>
-  <script src="./charter.js?v=5" defer></script>
+  <script src="./charter.js?v=6" defer></script>
   <script src="./pwa.js?v=2" defer></script>
   <script src="./search.js?v=17" defer></script>
   <script src="./tour.js?v=4" defer></script>

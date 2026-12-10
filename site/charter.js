@@ -275,8 +275,64 @@
     }
   }
 
+  // ---------- 5. Live Overnight Lodging Headcount ----------
+  function needsLodging(owedRaw, paidRaw) {
+    if (/^(true|yes|paid|x|1)$/i.test(String(paidRaw || '').trim())) return true;
+    const str = String(owedRaw || '').trim();
+    if (!str || /^(-|n\/?a|no|none|false)$/i.test(str)) return false;
+    if (/^tbd$/i.test(str)) return true;
+    const cleaned = str.replace(/[$,\s]/g, '');
+    const num = Number(cleaned);
+    if (!Number.isNaN(num)) return num > 0;
+    return true;
+  }
+
+  async function initLodgingCounter() {
+    const numEl = document.getElementById('lodging-counter-num');
+    const labelEl = document.getElementById('lodging-counter-label');
+    const subEl = document.getElementById('lodging-counter-sub');
+    if (!numEl || !labelEl || !subEl) return;
+
+    const PAYMENTS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXcYZODAzOATS36jlPWGQGB6TVGTPRQTlWqbLIBe9VNq-qEX_K4JY-dv0LUft3fRfrY2uaRSVDinNN/pub?gid=551871353&single=true&output=csv';
+
+    try {
+      const res = await fetch(PAYMENTS_CSV_URL);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const rows = parseCSV(text).slice(1).filter((r) => r[0]);
+
+      const latest = new Map();
+      rows.forEach((r) => {
+        const key = String(r[0]).replace(/[\u2018\u2019]/g, "'").toLowerCase().replace(/\s+/g, ' ').trim();
+        if (!key) return;
+        latest.set(key, {
+          name: r[0],
+          lodging: needsLodging(r[3], r[4])
+        });
+      });
+
+      const entries = Array.from(latest.values());
+      const overnightCount = entries.filter((e) => e.lodging).length;
+
+      numEl.textContent = String(overnightCount);
+      labelEl.textContent = overnightCount === 1 ? 'Duff Staying Overnight' : 'Duffs Staying Overnight';
+      subEl.textContent = entries.length
+        ? `of ${entries.length} confirmed · Needs lodging`
+        : 'Confirmed needing lodging';
+    } catch (err) {
+      console.warn('Could not load overnight lodging headcount:', err);
+      const isFile = window.location.protocol === 'file:';
+      numEl.textContent = '—';
+      labelEl.textContent = 'Duffs Staying Overnight';
+      subEl.textContent = isFile
+        ? 'Syncs live on duffs.app'
+        : 'View current count on The Field';
+    }
+  }
+
   initCountdown();
   initPackingChecklist();
   initCourseTourEmbeds();
   initExhibitionRoster();
+  initLodgingCounter();
 })();
