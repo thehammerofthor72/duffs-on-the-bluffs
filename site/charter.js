@@ -319,6 +319,8 @@
       subEl.textContent = entries.length
         ? `of ${entries.length} confirmed · Needs lodging`
         : 'Confirmed needing lodging';
+
+      updateLodgingCapacityPills(overnightCount);
     } catch (err) {
       console.warn('Could not load overnight lodging headcount:', err);
       const isFile = window.location.protocol === 'file:';
@@ -328,6 +330,43 @@
         ? 'Syncs live on duffs.app'
         : 'View current count on The Field';
     }
+  }
+
+  function updateLodgingCapacityPills(overnightCount) {
+    document.querySelectorAll('[data-lodging-cap]').forEach((pill) => {
+      const cap = Number(pill.dataset.lodgingCap);
+      if (!cap || Number.isNaN(cap)) return;
+
+      const ratio = overnightCount / cap;
+      const pct = Math.max(0, Math.min(100, ratio * 100));
+      const pctRound = Math.round(ratio * 100);
+      const remaining = cap - overnightCount;
+
+      pill.style.setProperty('--cap-pct', `${pct.toFixed(1)}%`);
+      pill.classList.remove('is-roomy', 'is-near', 'is-full', 'is-over');
+
+      let stateClass = 'is-roomy';
+      let label = `Sleeps up to ${cap} · ${overnightCount}/${cap}`;
+      let tip = `${overnightCount} of ${cap} spots filled (${pctRound}% capacity · ${remaining} ${remaining === 1 ? 'spot' : 'spots'} open)`;
+
+      if (overnightCount > cap) {
+        stateClass = 'is-over';
+        label = `Over Capacity · ${overnightCount}/${cap}`;
+        tip = `${overnightCount} overnight Duffs exceeds the ${cap}-person capacity by ${overnightCount - cap}`;
+      } else if (overnightCount === cap) {
+        stateClass = 'is-full';
+        label = `At Capacity · ${overnightCount}/${cap}`;
+        tip = `At full capacity (${overnightCount} of ${cap} spots filled)`;
+      } else if (ratio >= 0.75) {
+        stateClass = 'is-near';
+      }
+
+      pill.classList.add(stateClass);
+      const textEl = pill.querySelector('.lodging-cap-text');
+      if (textEl) textEl.textContent = label;
+      pill.title = tip;
+      pill.setAttribute('aria-label', tip);
+    });
   }
 
   initCountdown();

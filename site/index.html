@@ -21,7 +21,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=40">
+  <link rel="stylesheet" href="./styles.css?v=41">
 </head>
 <body id="top">
   <a class="skip-link" href="#itinerary">Skip to itinerary</a>
@@ -640,7 +640,10 @@
           <article class="panel lodging-card">
             <div class="lodging-photo">
               <img src="./images/lodging-riverpools.jpg" width="800" height="533" alt="Indoor heated pool, 16-foot theater screen, and lounge inside River Pools Cabin in Maiden Rock, Wisconsin." loading="lazy">
-              <span class="lodging-cap-badge">Sleeps up to 16</span>
+              <span class="lodging-cap-badge lodging-cap-meter" data-lodging-cap="16">
+                <span class="lodging-cap-fill" aria-hidden="true"></span>
+                <span class="lodging-cap-text">Sleeps up to 16</span>
+              </span>
             </div>
             <div class="lodging-body">
               <div class="lodging-meta">
@@ -667,7 +670,10 @@
           <article class="panel lodging-card">
             <div class="lodging-photo">
               <img src="./images/lodging-birchwood.jpg" width="800" height="533" alt="Sun-filled great room overlooking Lake Pepin at Birchwood Acres in Stockholm, Wisconsin." loading="lazy">
-              <span class="lodging-cap-badge">Sleeps up to 20</span>
+              <span class="lodging-cap-badge lodging-cap-meter" data-lodging-cap="20">
+                <span class="lodging-cap-fill" aria-hidden="true"></span>
+                <span class="lodging-cap-text">Sleeps up to 20</span>
+              </span>
             </div>
             <div class="lodging-body">
               <div class="lodging-meta">
@@ -742,7 +748,7 @@
     </div>
   </footer>
   <script src="./weather.js" defer></script>
-  <script src="./charter.js?v=6" defer></script>
+  <script src="./charter.js?v=7" defer></script>
   <script src="./pwa.js?v=2" defer></script>
   <script src="./search.js?v=17" defer></script>
   <script src="./tour.js?v=4" defer></script>

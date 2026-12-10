@@ -937,6 +937,59 @@ a:hover { text-decoration-color: var(--accent); }
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
+.lodging-cap-meter {
+  overflow: hidden;
+  background: rgb(10 22 18 / .84);
+  font-variant-numeric: tabular-nums;
+  transition: border-color .3s ease, color .3s ease;
+}
+.lodging-cap-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--cap-pct, 0%);
+  z-index: 0;
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / .3);
+  transition: width .65s cubic-bezier(.22, 1, .36, 1), background .3s ease;
+}
+.lodging-cap-text {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 2px rgb(0 0 0 / .48);
+}
+.lodging-cap-meter.is-roomy {
+  border-color: rgb(110 231 168 / .6);
+  color: #fffdf8;
+}
+.lodging-cap-meter.is-roomy .lodging-cap-fill {
+  background: linear-gradient(90deg, #1b6b43, #27945c);
+}
+.lodging-cap-meter.is-near {
+  border-color: rgb(252 211 117 / .78);
+  color: #fffdf8;
+}
+.lodging-cap-meter.is-near .lodging-cap-fill {
+  background: linear-gradient(90deg, #b86a12, #de8e24);
+}
+.lodging-cap-meter.is-full {
+  border-color: rgb(252 165 165 / .8);
+  color: #fffdf8;
+}
+.lodging-cap-meter.is-full .lodging-cap-fill {
+  background: linear-gradient(90deg, #a82820, #cf3c31);
+}
+.lodging-cap-meter.is-over {
+  border-color: rgb(254 178 178 / .9);
+  color: #fffdf8;
+}
+.lodging-cap-meter.is-over .lodging-cap-fill {
+  background: repeating-linear-gradient(
+    -45deg,
+    #9e2019,
+    #9e2019 8px,
+    #bf2e25 8px,
+    #bf2e25 16px
+  );
+}
 .lodging-body {
   flex: 1; display: flex; flex-direction: column; gap: .6rem;
   padding: 1.15rem 1.2rem 1.25rem;
