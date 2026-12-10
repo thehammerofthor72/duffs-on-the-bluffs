@@ -727,6 +727,19 @@ a:hover { text-decoration-color: var(--accent); }
 .meal h3 + p, .meal h3 + ul { margin-block-start: .4rem; color: var(--muted); }
 .meal ul { padding-inline-start: 1.1rem; }
 .meal li::marker { color: var(--accent); }
+.meal-photo {
+  margin: .9rem 0 0;
+  border-radius: .7rem;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  background: var(--pine-2);
+  box-shadow: 0 8px 20px -14px rgb(13 43 33 / .42);
+}
+.meal-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 .round-panel { display: grid; gap: 1.2rem 1.6rem; }
 .round-panel h3 { font-size: clamp(1.7rem, 3.5vw, 2.2rem); }
