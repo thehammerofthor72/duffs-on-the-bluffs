@@ -554,9 +554,23 @@
 
       function syncPanelHeight() {
         if (!specsPanel || specsPanel.hidden) return;
-        const h = Math.round(specsPanel.getBoundingClientRect().height);
-        if (h > 0) {
-          container.style.setProperty('--course-panel-h', `${h}px`);
+        const specsH = Math.round(specsPanel.getBoundingClientRect().height);
+        let targetH = specsH;
+
+        // On desktop two-column cards, align with the neighboring Course Tour column
+        // so secondary tabs don't feel cramped when Tee Times sits below the card.
+        const card = container.closest('.round-panel');
+        const sideEl = card ? card.querySelector('.exhibition-side, .round-video') : null;
+        if (sideEl && window.innerWidth >= 960) {
+          const headerH = specsPanel.offsetTop;
+          const sideH = Math.round(sideEl.getBoundingClientRect().height);
+          const availFromSide = sideH - headerH;
+          if (availFromSide > targetH) targetH = availFromSide;
+        }
+        targetH = Math.max(targetH, 200);
+
+        if (targetH > 0) {
+          container.style.setProperty('--course-panel-h', `${targetH}px`);
           scrollPanels.forEach(updateScrollCue);
         }
       }
@@ -613,10 +627,282 @@
     });
   }
 
+  // ---------- 7. Duffs-Themed Course Scorecards Modal ----------
+  const COURSE_SCORECARDS = {
+    rwgc: {
+      id: 'rwgc',
+      shortName: 'Red Wing GC',
+      name: 'Red Wing Golf Course',
+      eyebrow: 'Sunday Exhibition Round · Official Duffs White Tees',
+      logo: './images/red-wing-golf-course-400.webp',
+      logoAlt: 'Red Wing Golf Course',
+      par: 71,
+      tees: 'White',
+      yardage: 5848,
+      rating: '71.7',
+      slope: '132',
+      officialUrl: 'https://www.redwinggolfcourse.com/scorecard',
+      officialLabel: 'Official Course Site',
+      holes: [
+        { n: 1, par: 4, yds: 415, hcp: 3 },
+        { n: 2, par: 4, yds: 336, hcp: 13 },
+        { n: 3, par: 5, yds: 517, hcp: 11 },
+        { n: 4, par: 3, yds: 171, hcp: 15 },
+        { n: 5, par: 4, yds: 323, hcp: 7 },
+        { n: 6, par: 3, yds: 137, hcp: 17 },
+        { n: 7, par: 4, yds: 359, hcp: 5 },
+        { n: 8, par: 5, yds: 489, hcp: 1 },
+        { n: 9, par: 4, yds: 309, hcp: 9 },
+        { n: 10, par: 3, yds: 163, hcp: 18 },
+        { n: 11, par: 5, yds: 457, hcp: 10 },
+        { n: 12, par: 4, yds: 382, hcp: 2 },
+        { n: 13, par: 3, yds: 160, hcp: 14 },
+        { n: 14, par: 4, yds: 308, hcp: 12 },
+        { n: 15, par: 3, yds: 133, hcp: 16 },
+        { n: 16, par: 4, yds: 379, hcp: 6 },
+        { n: 17, par: 5, yds: 436, hcp: 8 },
+        { n: 18, par: 4, yds: 374, hcp: 4 }
+      ]
+    },
+    lowlands: {
+      id: 'lowlands',
+      shortName: 'The Lowlands',
+      name: 'Mississippi National · The Lowlands',
+      eyebrow: 'Monday Round 1 · Official Duffs White Tees',
+      logo: './images/mississippi-national-175.webp',
+      logoAlt: 'Mississippi National Golf Links',
+      par: 71,
+      tees: 'White',
+      yardage: 6195,
+      rating: '70.2',
+      slope: '130',
+      officialUrl: 'https://course.bluegolf.com/bluegolf/course/course/mississippinatlglink/holemap.htm',
+      officialLabel: 'Interactive Hole Map',
+      holes: [
+        { n: 1, par: 4, yds: 395, hcp: 5 },
+        { n: 2, par: 5, yds: 529, hcp: 1 },
+        { n: 3, par: 4, yds: 379, hcp: 7 },
+        { n: 4, par: 3, yds: 153, hcp: 17 },
+        { n: 5, par: 4, yds: 370, hcp: 9 },
+        { n: 6, par: 3, yds: 180, hcp: 13 },
+        { n: 7, par: 4, yds: 322, hcp: 11 },
+        { n: 8, par: 3, yds: 157, hcp: 15 },
+        { n: 9, par: 5, yds: 501, hcp: 3 },
+        { n: 10, par: 5, yds: 488, hcp: 12 },
+        { n: 11, par: 3, yds: 205, hcp: 16 },
+        { n: 12, par: 5, yds: 496, hcp: 6 },
+        { n: 13, par: 4, yds: 447, hcp: 2 },
+        { n: 14, par: 3, yds: 153, hcp: 18 },
+        { n: 15, par: 4, yds: 337, hcp: 10 },
+        { n: 16, par: 4, yds: 386, hcp: 4 },
+        { n: 17, par: 3, yds: 172, hcp: 14 },
+        { n: 18, par: 5, yds: 525, hcp: 8 }
+      ]
+    },
+    highlands: {
+      id: 'highlands',
+      shortName: 'The Highlands',
+      name: 'Mississippi National · The Highlands',
+      eyebrow: 'Monday Round 2 · Official Duffs White Tees',
+      logo: './images/mississippi-national-175.webp',
+      logoAlt: 'Mississippi National Golf Links',
+      par: 71,
+      tees: 'White',
+      yardage: 5931,
+      rating: '69.1',
+      slope: '126',
+      officialUrl: 'https://course.bluegolf.com/bluegolf/course/course/mississippinatlglhighland/holemap.htm',
+      officialLabel: 'Interactive Hole Map',
+      holes: [
+        { n: 1, par: 4, yds: 286, hcp: 1 },
+        { n: 2, par: 3, yds: 152, hcp: 17 },
+        { n: 3, par: 4, yds: 414, hcp: 3 },
+        { n: 4, par: 3, yds: 150, hcp: 15 },
+        { n: 5, par: 5, yds: 514, hcp: 7 },
+        { n: 6, par: 3, yds: 135, hcp: 13 },
+        { n: 7, par: 5, yds: 540, hcp: 5 },
+        { n: 8, par: 4, yds: 373, hcp: 11 },
+        { n: 9, par: 4, yds: 390, hcp: 9 },
+        { n: 10, par: 5, yds: 637, hcp: 2 },
+        { n: 11, par: 3, yds: 124, hcp: 14 },
+        { n: 12, par: 4, yds: 346, hcp: 10 },
+        { n: 13, par: 3, yds: 84, hcp: 18 },
+        { n: 14, par: 5, yds: 494, hcp: 4 },
+        { n: 15, par: 4, yds: 308, hcp: 12 },
+        { n: 16, par: 4, yds: 360, hcp: 8 },
+        { n: 17, par: 3, yds: 149, hcp: 16 },
+        { n: 18, par: 5, yds: 475, hcp: 6 }
+      ]
+    }
+  };
+
+  function initScorecardModal() {
+    const dialog = document.getElementById('course-scorecard-modal');
+    if (!dialog) return;
+
+    function buildNineTable(holes, nineLabel, showTotal, allHoles) {
+      const sumPar = holes.reduce((a, h) => a + h.par, 0);
+      const sumYds = holes.reduce((a, h) => a + h.yds, 0);
+      const totPar = allHoles.reduce((a, h) => a + h.par, 0);
+      const totYds = allHoles.reduce((a, h) => a + h.yds, 0);
+
+      return `
+        <div class="scm-table-wrap">
+          <table class="scm-table">
+            <thead>
+              <tr>
+                <th scope="col" class="scm-sticky">Hole</th>
+                ${holes.map((h) => `<th scope="col">${h.n}</th>`).join('')}
+                <th scope="col" class="scm-sum">${nineLabel}</th>
+                ${showTotal ? '<th scope="col" class="scm-tot">TOT</th>' : ''}
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="scm-row-tee">
+                <th scope="row" class="scm-sticky"><span class="scm-tee-dot" aria-hidden="true"></span>White</th>
+                ${holes.map((h) => `<td>${h.yds}</td>`).join('')}
+                <td class="scm-sum">${sumYds.toLocaleString()}</td>
+                ${showTotal ? `<td class="scm-tot">${totYds.toLocaleString()}</td>` : ''}
+              </tr>
+              <tr class="scm-row-par">
+                <th scope="row" class="scm-sticky">Par</th>
+                ${holes.map((h) => `<td><span class="scm-par scm-par-${h.par}">${h.par}</span></td>`).join('')}
+                <td class="scm-sum">${sumPar}</td>
+                ${showTotal ? `<td class="scm-tot">${totPar}</td>` : ''}
+              </tr>
+              <tr class="scm-row-hcp">
+                <th scope="row" class="scm-sticky">Hcp</th>
+                ${holes.map((h) => `<td>${h.hcp === 1 ? '<span class="scm-hcp-1" title="#1 Handicap (toughest hole)">1</span>' : h.hcp}</td>`).join('')}
+                <td class="scm-sum">&mdash;</td>
+                ${showTotal ? '<td class="scm-tot">&mdash;</td>' : ''}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderCourse(courseId) {
+      const c = COURSE_SCORECARDS[courseId] || COURSE_SCORECARDS.lowlands;
+      const front = c.holes.slice(0, 9);
+      const back = c.holes.slice(9, 18);
+      const par3s = c.holes.filter((h) => h.par === 3).length;
+      const par4s = c.holes.filter((h) => h.par === 4).length;
+      const par5s = c.holes.filter((h) => h.par === 5).length;
+
+      const toughest = c.holes.find((h) => h.hcp === 1) || c.holes[0];
+      const easiest = c.holes.find((h) => h.hcp === 18) || c.holes[0];
+      const longest = c.holes.reduce((best, h) => (h.yds > best.yds ? h : best), c.holes[0]);
+      const shortest = c.holes.reduce((best, h) => (h.yds < best.yds ? h : best), c.holes[0]);
+
+      const switcherHtml = Object.values(COURSE_SCORECARDS).map((item) => `
+        <button type="button" class="scm-switch-btn${item.id === c.id ? ' is-active' : ''}" data-scm-course="${item.id}" aria-pressed="${item.id === c.id}">${escapeHtml(item.shortName)}</button>
+      `).join('');
+
+      dialog.innerHTML = `
+        <div class="scm-shell">
+          <header class="scm-head">
+            <div class="scm-head-top">
+              <div class="scm-switcher" role="group" aria-label="Switch course scorecard">
+                ${switcherHtml}
+              </div>
+              <button type="button" class="scm-close" data-scm-close aria-label="Close scorecard">&times;</button>
+            </div>
+            <div class="scm-title-row">
+              <img class="scm-logo" src="${escapeHtml(c.logo)}" alt="${escapeHtml(c.logoAlt)}">
+              <div class="scm-title-copy">
+                <p class="scm-eyebrow">${escapeHtml(c.eyebrow)}</p>
+                <h3>${escapeHtml(c.name)}</h3>
+              </div>
+            </div>
+            <dl class="scm-meta">
+              <div><dt>Par</dt><dd>${c.par}</dd></div>
+              <div><dt>Length</dt><dd>${c.yardage.toLocaleString()} yd</dd></div>
+              <div><dt>Rating / Slope</dt><dd>${c.rating} / ${c.slope}</dd></div>
+              <div><dt>Layout</dt><dd>${par3s} Par 3 · ${par4s} Par 4 · ${par5s} Par 5</dd></div>
+            </dl>
+          </header>
+
+          <div class="scm-body">
+            <section class="scm-nine">
+              <div class="scm-nine-head">
+                <h4>Front Nine</h4>
+                <span>Par ${front.reduce((a, h) => a + h.par, 0)} · ${front.reduce((a, h) => a + h.yds, 0).toLocaleString()} yds</span>
+              </div>
+              ${buildNineTable(front, 'OUT', false, c.holes)}
+            </section>
+
+            <section class="scm-nine">
+              <div class="scm-nine-head">
+                <h4>Back Nine</h4>
+                <span>Par ${back.reduce((a, h) => a + h.par, 0)} · ${back.reduce((a, h) => a + h.yds, 0).toLocaleString()} yds</span>
+              </div>
+              ${buildNineTable(back, 'IN', true, c.holes)}
+            </section>
+
+            <dl class="scm-highlights" aria-label="Course hole highlights">
+              <div>
+                <dt>#1 Handicap</dt>
+                <dd>Hole ${toughest.n} <small>Par ${toughest.par} · ${toughest.yds} yd</small></dd>
+              </div>
+              <div>
+                <dt>Longest Hole</dt>
+                <dd>Hole ${longest.n} <small>Par ${longest.par} · ${longest.yds} yd</small></dd>
+              </div>
+              <div>
+                <dt>Shortest Hole</dt>
+                <dd>Hole ${shortest.n} <small>Par ${shortest.par} · ${shortest.yds} yd</small></dd>
+              </div>
+              <div>
+                <dt>#18 Handicap</dt>
+                <dd>Hole ${easiest.n} <small>Par ${easiest.par} · ${easiest.yds} yd</small></dd>
+              </div>
+            </dl>
+          </div>
+
+          <footer class="scm-foot">
+            <span class="scm-foot-note">Order of the Duffs · Official 2027 White Tees</span>
+            <a class="scm-foot-link" href="${escapeHtml(c.officialUrl)}" target="_blank" rel="noopener">${escapeHtml(c.officialLabel)} &nearr;</a>
+          </footer>
+        </div>
+      `;
+    }
+
+    function openScorecard(courseId) {
+      renderCourse(courseId);
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+    }
+
+    function closeScorecard() {
+      if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+      else dialog.removeAttribute('open');
+    }
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog || e.target.closest('[data-scm-close]')) {
+        closeScorecard();
+        return;
+      }
+      const sw = e.target.closest('[data-scm-course]');
+      if (sw) renderCourse(sw.dataset.scmCourse);
+    });
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-open-scorecard]');
+      if (!btn) return;
+      openScorecard(btn.dataset.openScorecard);
+    });
+  }
+
   initCountdown();
   initPackingChecklist();
   initCourseTourEmbeds();
   initExhibitionRoster();
   initLodgingCounter();
   initCourseTabsAndPhotos();
+  initScorecardModal();
 })();
