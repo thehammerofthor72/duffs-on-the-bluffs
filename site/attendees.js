@@ -160,7 +160,10 @@
     let html = '';
 
     if (confirmed.length) {
+      const isYou = (name) => Boolean(window.DUFFS_AUTH && window.DUFFS_AUTH.matchesName(name));
       const items = confirmed.map((entry) => {
+        const you = isYou(entry.name);
+        const youPill = you ? '<span class="you-tag">You</span>' : '';
         const founderPill = isFounder(entry.name)
           ? `<a class="founder-tag" href="./founders.html">${getFounderLabel(entry.name)}</a>`
           : '';
@@ -171,12 +174,12 @@
         const alumPill = alumYears
           ? `<a class="alum-tag" href="./history.html" title="${escapeHtml(alumTitle)}">Duffs Alum</a>`
           : '';
-        const tagsHtml = (founderPill || alumPill)
-          ? `<div class="roster-tags">${founderPill}${alumPill}</div>`
+        const tagsHtml = (youPill || founderPill || alumPill)
+          ? `<div class="roster-tags">${youPill}${founderPill}${alumPill}</div>`
           : '';
         const exhibClass = `exhib-pill exhib-${entry.exhibition.key}`;
         return `
-          <li class="roster-row">
+          <li class="roster-row${you ? ' is-you' : ''}">
             <div class="roster-main">
               <span class="roster-name">${escapeHtml(entry.name)}</span>
               ${tagsHtml}
@@ -264,6 +267,7 @@
           exhibition: classifyExhibition(r[2])
         }));
 
+      cachedRosterRecords = records;
       renderRoster(records);
     } catch (err) {
       console.warn('Could not load attendee roster:', err);
@@ -375,14 +379,16 @@
         statusPill = '<span class="exhib-pill pay-status-paid">All Paid &#10003;</span>';
       }
 
+      const you = Boolean(window.DUFFS_AUTH && window.DUFFS_AUTH.matchesName(e.name));
       const detailPills = [
+        you ? '<span class="you-tag">You</span>' : '',
         buildItemPill('Entry', e.entryOwed, e.entryPaid, true),
         buildItemPill('Lodging', e.lodgingOwed, e.lodgingPaid, false),
         buildItemPill('SWAG', e.swagOwed, e.swagPaid, false)
       ].filter(Boolean).join('');
 
       return `
-        <li class="roster-row">
+        <li class="roster-row${you ? ' is-you' : ''}">
           <div class="roster-main">
             <span class="roster-name">${escapeHtml(e.name)}</span>
             ${detailPills ? `<div class="roster-tags">${detailPills}</div>` : ''}
@@ -427,6 +433,7 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
       const rows = parseCSV(text).slice(1).filter((r) => r[0]);
+      cachedPaymentRows = rows;
       renderPayments(rows);
     } catch (err) {
       console.warn('Could not load payment tracker:', err);
@@ -478,7 +485,17 @@
     });
   }
 
+  let cachedRosterRecords = null;
+  let cachedPaymentRows = null;
+
   initViewTabs();
   initRoster();
   initPayments();
+
+  if (window.DUFFS_AUTH && window.DUFFS_AUTH.onChange) {
+    window.DUFFS_AUTH.onChange(() => {
+      if (cachedRosterRecords) renderRoster(cachedRosterRecords);
+      if (cachedPaymentRows) renderPayments(cachedPaymentRows);
+    });
+  }
 })();

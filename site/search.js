@@ -338,6 +338,16 @@
       actions: []
     },
     {
+      id: 'attendee-login',
+      title: 'Confirmed Duff Sign In & Account',
+      category: 'Account',
+      pageLabel: 'Account',
+      href: '#open-auth',
+      summary: 'Sign in with Google or a passwordless email link (verified for confirmed 2027 Duffs) to sync your Packing List, highlight your stats, and unlock interactive features.',
+      keywords: 'login sign in signin google email magic link account duff member attendee chairman admin allowlist profile',
+      actions: []
+    },
+    {
       id: 'install-app',
       title: 'Install as Phone / Desktop App (PWA)',
       category: 'App',
@@ -556,6 +566,12 @@
     if (!href) return;
     if (dialog && dialog.open) dialog.close();
 
+    if (href === '#open-auth') {
+      if (window.DUFFS_AUTH && typeof window.DUFFS_AUTH.openModal === 'function') {
+        window.DUFFS_AUTH.openModal();
+      }
+      return;
+    }
     if (href === '#open-tour') {
       if (typeof window.openDuffsTour === 'function') {
         window.openDuffsTour(0);

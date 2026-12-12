@@ -31,111 +31,252 @@
     }
   }
 
-  // ---------- 2. Interactive Packing Checklist (saved on device) ----------
+  // ---------- 2. Interactive Packing Checklist (Attendee-Gated + Firebase Sync) ----------
   function initPackingChecklist() {
     const list = document.getElementById('packing-list');
     const meta = document.getElementById('packing-meta');
     if (!list) return;
 
-    const STORAGE_KEY = 'duffs-packing-2027-v1';
+    const LEGACY_STORAGE_KEY = 'duffs-packing-2027-v1';
     const items = Array.from(list.querySelectorAll('li:not(.packing-group)'));
     const groups = Array.from(list.querySelectorAll('li.packing-group'));
     if (!items.length) return;
 
-    let checkedSet = new Set();
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      if (Array.isArray(saved)) checkedSet = new Set(saved);
-    } catch (_) {
-      checkedSet = new Set();
+    const itemDefs = items.map((li, idx) => ({
+      li,
+      id: `pack-item-${idx}`,
+      label: li.textContent.trim()
+    }));
+    const validLabels = new Set(itemDefs.map((d) => d.label));
+
+    // Create a subtle read-only prompt bar above the list for public visitors
+    let authBar = document.getElementById('packing-auth-bar');
+    if (!authBar) {
+      authBar = document.createElement('div');
+      authBar.id = 'packing-auth-bar';
+      authBar.className = 'packing-auth-bar';
+      authBar.innerHTML = `
+        <span>Public read-only view &middot; Confirmed 2027 Duffs can sign in to check off items &amp; sync across devices.</span>
+        <button type="button" class="packing-auth-btn" data-auth-open data-auth-reason="Sign in as a confirmed Duff to check off your packing list &amp; sync across your phone and computer.">Duff Sign In &rarr;</button>
+      `;
+      list.parentNode.insertBefore(authBar, list);
     }
 
-    // Keep only keys that match current checklist items so count stays accurate
-    const validLabels = new Set(items.map((li) => li.textContent.trim()));
-    checkedSet = new Set(Array.from(checkedSet).filter((k) => validLabels.has(k)));
+    let checkedSet = new Set();
+    let syncState = ''; // '' | 'saving' | 'synced' | 'local'
+    let saveTimer = null;
+    let activeUserKey = null;
 
-    function save() {
+    function getUserStorageKey(userKey) {
+      return `duffs-packing-2027-${userKey}`;
+    }
+
+    function readLocalList(storageKey) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(checkedSet)));
+        const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        if (Array.isArray(saved)) return saved.filter((k) => validLabels.has(k));
+      } catch (_) {}
+      return [];
+    }
+
+    function writeLocalList(userKey, arr) {
+      try {
+        localStorage.setItem(getUserStorageKey(userKey), JSON.stringify(arr));
       } catch (_) {}
     }
 
+    async function pushToCloud(userKey) {
+      const auth = window.DUFFS_AUTH;
+      if (!auth || !auth.dbRequest || !auth.getDbUrl()) {
+        syncState = 'local';
+        updateProgress();
+        return;
+      }
+      const eventId = (window.DUFFS_LIVE_CONFIG && window.DUFFS_LIVE_CONFIG.eventId) || 'duffs2027';
+      const arr = Array.from(checkedSet);
+      syncState = 'saving';
+      updateProgress();
+      try {
+        await auth.dbRequest(`packing/${encodeURIComponent(eventId)}/${encodeURIComponent(userKey)}`, 'PUT', {
+          items: arr,
+          updatedAt: Date.now()
+        });
+        if (activeUserKey === userKey) {
+          syncState = 'synced';
+          updateProgress();
+        }
+      } catch (_) {
+        if (activeUserKey === userKey) {
+          syncState = 'local';
+          updateProgress();
+        }
+      }
+    }
+
+    function scheduleSave() {
+      if (!activeUserKey) return;
+      const userKey = activeUserKey;
+      writeLocalList(userKey, Array.from(checkedSet));
+      if (saveTimer) window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(() => pushToCloud(userKey), 280);
+    }
+
     function updateProgress() {
+      const user = window.DUFFS_AUTH ? window.DUFFS_AUTH.getUser() : null;
+
       groups.forEach((grp) => {
         const subItems = Array.from(grp.querySelectorAll('.packing-sublist > li'));
-        const subDone = subItems.filter((li) => li.classList.contains('is-checked')).length;
         const badge = grp.querySelector('[data-group-count]');
-        if (badge) {
-          badge.textContent = `${subDone}/${subItems.length}`;
-          badge.classList.toggle('is-done', subDone === subItems.length && subItems.length > 0);
+        if (!badge) return;
+        if (!user) {
+          badge.textContent = `${subItems.length} items`;
+          badge.classList.remove('is-done');
+          return;
         }
+        const subDone = subItems.filter((li) => li.classList.contains('is-checked')).length;
+        badge.textContent = `${subDone}/${subItems.length}`;
+        badge.classList.toggle('is-done', subDone === subItems.length && subItems.length > 0);
       });
 
       if (!meta) return;
+
+      if (!user) {
+        meta.innerHTML = `<button type="button" class="packing-signin-pill" data-auth-open data-auth-reason="Sign in as a confirmed Duff to check off your packing list &amp; sync across your phone and computer.">Sign in to check off</button>`;
+        return;
+      }
+
       const done = checkedSet.size;
-      const total = items.length;
+      const total = itemDefs.length;
       const statusText = done === total
         ? `${done} / ${total} packed — ready to roll!`
         : `${done} / ${total} packed`;
+      const syncChip = syncState === 'synced'
+        ? '<span class="packing-sync-chip is-synced" title="Synced to your Duff profile across devices">Synced &#10003;</span>'
+        : syncState === 'saving'
+          ? '<span class="packing-sync-chip">Syncing&hellip;</span>'
+          : '';
       const resetHtml = done > 0
         ? '<button type="button" class="packing-reset" id="packing-reset">Reset</button>'
         : '';
-      meta.innerHTML = `<span class="packing-progress${done === total ? ' is-done' : ''}">${statusText}</span>${resetHtml}`;
+      meta.innerHTML = `<span class="packing-progress${done === total ? ' is-done' : ''}">${statusText}</span>${syncChip}${resetHtml}`;
 
       const resetBtn = document.getElementById('packing-reset');
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
           checkedSet.clear();
-          save();
           list.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
             cb.checked = false;
             cb.closest('li').classList.remove('is-checked');
           });
+          scheduleSave();
           updateProgress();
         });
       }
     }
 
-    list.classList.add('is-interactive');
+    function renderReadOnly() {
+      activeUserKey = null;
+      syncState = '';
+      checkedSet = new Set();
+      list.classList.remove('is-interactive');
+      list.classList.add('is-readonly');
+      if (authBar) authBar.hidden = false;
 
-    items.forEach((li, idx) => {
-      const labelText = li.textContent.trim();
-      const id = `pack-item-${idx}`;
-      const isChecked = checkedSet.has(labelText);
-
-      li.textContent = '';
-      if (isChecked) li.classList.add('is-checked');
-
-      const label = document.createElement('label');
-      label.className = 'pack-check';
-      label.htmlFor = id;
-
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.id = id;
-      cb.checked = isChecked;
-
-      const span = document.createElement('span');
-      span.textContent = labelText;
-
-      cb.addEventListener('change', () => {
-        if (cb.checked) {
-          checkedSet.add(labelText);
-          li.classList.add('is-checked');
-        } else {
-          checkedSet.delete(labelText);
-          li.classList.remove('is-checked');
-        }
-        save();
-        updateProgress();
+      itemDefs.forEach(({ li, label }) => {
+        li.classList.remove('is-checked');
+        li.textContent = label;
       });
+      updateProgress();
+    }
 
-      label.appendChild(cb);
-      label.appendChild(span);
-      li.appendChild(label);
-    });
+    async function renderInteractiveForUser(user) {
+      activeUserKey = user.key;
+      syncState = '';
+      list.classList.remove('is-readonly');
+      list.classList.add('is-interactive');
+      if (authBar) authBar.hidden = true;
 
-    updateProgress();
+      // Immediately hydrate from per-user local cache (or legacy pre-login list on first sign-in)
+      const userLocal = readLocalList(getUserStorageKey(user.key));
+      const legacyLocal = userLocal.length ? [] : readLocalList(LEGACY_STORAGE_KEY);
+      checkedSet = new Set(userLocal.length ? userLocal : legacyLocal);
+
+      function applyCheckboxes() {
+        itemDefs.forEach(({ li, id, label }) => {
+          const isChecked = checkedSet.has(label);
+          li.textContent = '';
+          li.classList.toggle('is-checked', isChecked);
+
+          const labelEl = document.createElement('label');
+          labelEl.className = 'pack-check';
+          labelEl.htmlFor = id;
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.id = id;
+          cb.checked = isChecked;
+
+          const span = document.createElement('span');
+          span.textContent = label;
+
+          cb.addEventListener('change', () => {
+            if (cb.checked) {
+              checkedSet.add(label);
+              li.classList.add('is-checked');
+            } else {
+              checkedSet.delete(label);
+              li.classList.remove('is-checked');
+            }
+            scheduleSave();
+            updateProgress();
+          });
+
+          labelEl.appendChild(cb);
+          labelEl.appendChild(span);
+          li.appendChild(labelEl);
+        });
+        updateProgress();
+      }
+
+      applyCheckboxes();
+
+      // Sync with Firebase RTDB for cross-device persistence
+      const auth = window.DUFFS_AUTH;
+      if (auth && auth.dbRequest && auth.getDbUrl()) {
+        const eventId = (window.DUFFS_LIVE_CONFIG && window.DUFFS_LIVE_CONFIG.eventId) || 'duffs2027';
+        try {
+          const remote = await auth.dbRequest(`packing/${encodeURIComponent(eventId)}/${encodeURIComponent(user.key)}`, 'GET');
+          if (activeUserKey !== user.key) return;
+          if (remote && Array.isArray(remote.items)) {
+            checkedSet = new Set(remote.items.filter((k) => validLabels.has(k)));
+            writeLocalList(user.key, Array.from(checkedSet));
+            syncState = 'synced';
+            applyCheckboxes();
+          } else if (checkedSet.size > 0) {
+            // First sign-in with local/legacy checks -> seed cloud automatically
+            await pushToCloud(user.key);
+          } else {
+            syncState = 'synced';
+            updateProgress();
+          }
+        } catch (_) {
+          if (activeUserKey === user.key) {
+            syncState = 'local';
+            updateProgress();
+          }
+        }
+      }
+    }
+
+    function syncAuthMode(user) {
+      if (user && user.key) renderInteractiveForUser(user);
+      else renderReadOnly();
+    }
+
+    syncAuthMode(window.DUFFS_AUTH ? window.DUFFS_AUTH.getUser() : null);
+    if (window.DUFFS_AUTH && window.DUFFS_AUTH.onChange) {
+      window.DUFFS_AUTH.onChange(syncAuthMode);
+    }
   }
 
   // ---------- 3. Lightweight Inline YouTube Course Tour Embeds ----------
@@ -261,11 +402,19 @@
         return;
       }
 
-      body.innerHTML = `
-        <ul class="exhibition-roster-list" role="list">
-          ${participants.map((name) => `<li>${escapeHtml(name)}</li>`).join('')}
-        </ul>
-      `;
+      const renderExhibitionPills = () => {
+        const isYou = (name) => Boolean(window.DUFFS_AUTH && window.DUFFS_AUTH.matchesName(name));
+        body.innerHTML = `
+          <ul class="exhibition-roster-list" role="list">
+            ${participants.map((name) => `<li${isYou(name) ? ' class="is-you"' : ''}>${escapeHtml(name)}${isYou(name) ? ' <span class="you-pill-mini">You</span>' : ''}</li>`).join('')}
+          </ul>
+        `;
+      };
+
+      renderExhibitionPills();
+      if (window.DUFFS_AUTH && window.DUFFS_AUTH.onChange) {
+        window.DUFFS_AUTH.onChange(renderExhibitionPills);
+      }
     } catch (err) {
       console.warn('Could not load Red Wing exhibition participants:', err);
       const isFile = window.location.protocol === 'file:';
