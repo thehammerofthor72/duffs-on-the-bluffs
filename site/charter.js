@@ -369,9 +369,254 @@
     });
   }
 
+  // ---------- 6. Course Card Tabs & Photo Galleries ----------
+  const COURSE_ALBUM_URLS = {
+    2026: 'https://photos.app.goo.gl/CycRHceCBTLnv2Uh9',
+    2025: 'https://photos.app.goo.gl/cgMkdLTLKmCVAgjj7',
+    2024: 'https://photos.app.goo.gl/vRLLmWnazUrNFFx59',
+    2023: 'https://photos.app.goo.gl/rMxcTCGfTciP74gm9'
+  };
+
+  const COURSE_PHOTOS = {
+    rwgc: [
+      {
+        src: './images/courses/rwgc-1.jpg',
+        year: 2026,
+        caption: 'Downhill bluff-country fairway framed by mature oaks and Red Wing’s ridge (2026 Exhibition).',
+        alt: 'Downhill fairway at Red Wing Golf Course framed by trees, a lone pine, and distant bluffs.'
+      },
+      {
+        src: './images/courses/rwgc-2.jpg',
+        year: 2025,
+        caption: 'Hillside tee box surrounded by tall pines and ferns during the 2025 Exhibition Round.',
+        alt: 'Duffs teeing off from a lush tree-lined hillside tee box at Red Wing Golf Course.'
+      },
+      {
+        src: './images/courses/rwgc-3.jpg',
+        year: 2025,
+        caption: 'Elevated green overlooking the oaks and rolling sandstone bluffs (2025 Exhibition).',
+        alt: 'Two golfers on an elevated Red Wing Golf Course green with wooded bluffs in the background.'
+      },
+      {
+        src: './images/courses/rwgc-4.jpg',
+        year: 2026,
+        caption: 'Club selection out on a wide Red Wing Golf Course fairway (2026 Exhibition).',
+        alt: 'Golfer grabbing a club from a golf cart on a sunlit Red Wing Golf Course fairway.'
+      }
+    ],
+    lowlands: [
+      {
+        src: './images/courses/lowlands-1.jpg',
+        year: 2023,
+        caption: 'Early-morning shadows off an elevated tee looking into the misty valley (2023 Round 1).',
+        alt: 'Golfers on an elevated Lowlands tee box with long morning shadows overlooking a misty fairway.'
+      },
+      {
+        src: './images/courses/lowlands-2.jpg',
+        year: 2026,
+        caption: 'Morning tee shot down a rolling Lowlands fairway beneath the bluffs (2026 Round 1).',
+        alt: 'Golfer mid-swing on a morning Lowlands tee box looking down a tree-lined valley fairway.'
+      },
+      {
+        src: './images/courses/lowlands-3.jpg',
+        year: 2023,
+        caption: 'Traditional large Lowlands green guarded by twin bunkers and tall hardwoods (2023 Round 1).',
+        alt: 'Approach shot view of a wide Lowlands green flanked by sand bunkers and tall trees.'
+      },
+      {
+        src: './images/courses/lowlands-4.jpg',
+        year: 2023,
+        caption: 'Sweeping valley fairway and white split-rail fence framing the approach (2023 Round 1).',
+        alt: 'Lowlands golf hole bordered by a white split-rail fence, bunkered green, and distant bluffs.'
+      }
+    ],
+    highlands: [
+      {
+        src: './images/courses/highlands-1.jpg',
+        year: 2024,
+        caption: 'Blufftop overlook peering across the Mississippi River valley and sandstone cliffs (2024 Round 2).',
+        alt: 'Elevated Highlands overlook peering through trees across the Mississippi River and sandstone bluffs.'
+      },
+      {
+        src: './images/courses/highlands-2.jpg',
+        year: 2025,
+        caption: 'Elevated tee looking past twin evergreens and water toward a tucked Highlands green (2025 Round 2).',
+        alt: 'Sunny Highlands tee box overlooking twin spruce trees, a pond, and a green framed by bluffs.'
+      },
+      {
+        src: './images/courses/highlands-3.jpg',
+        year: 2024,
+        caption: 'Sunlit bluff-country corridor climbing toward the upper ridge (2024 Round 2).',
+        alt: 'Wide sunlit Highlands fairway lined by tall trees with a golf cart winding up the hill.'
+      },
+      {
+        src: './images/courses/highlands-4.jpg',
+        year: 2026,
+        caption: 'Teeing off high above historic Red Wing with sweeping valley views (2026 Round 2).',
+        alt: 'Duffs on a high Highlands blufftop tee box overlooking historic Red Wing in the valley below.'
+      }
+    ]
+  };
+
+  function initCourseTabsAndPhotos() {
+    const dialog = document.getElementById('course-lightbox');
+    const lbImg = document.getElementById('course-lightbox-img');
+    const lbCap = document.getElementById('course-lightbox-caption');
+    const lbAlbum = document.getElementById('course-lightbox-album');
+    const lbClose = document.getElementById('course-lightbox-close');
+    const lbPrev = document.getElementById('course-lightbox-prev');
+    const lbNext = document.getElementById('course-lightbox-next');
+
+    let activePhotos = [];
+    let activeIdx = 0;
+
+    function showLightboxPhoto(idx) {
+      if (!activePhotos.length || !lbImg || !lbCap) return;
+      activeIdx = (idx + activePhotos.length) % activePhotos.length;
+      const item = activePhotos[activeIdx];
+      lbImg.src = item.src;
+      lbImg.alt = item.alt;
+      lbCap.textContent = item.caption;
+      if (lbAlbum) {
+        const albumUrl = COURSE_ALBUM_URLS[item.year];
+        if (albumUrl) {
+          lbAlbum.href = albumUrl;
+          lbAlbum.textContent = `Open ${item.year} Album \u2197`;
+          lbAlbum.hidden = false;
+        } else {
+          lbAlbum.hidden = true;
+        }
+      }
+    }
+
+    function openLightbox(courseKey, idx) {
+      const list = COURSE_PHOTOS[courseKey];
+      if (!dialog || !list || !list.length) return;
+      activePhotos = list;
+      showLightboxPhoto(idx);
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+    }
+
+    function closeLightbox() {
+      if (!dialog) return;
+      if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+      else dialog.removeAttribute('open');
+    }
+
+    if (dialog) {
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      if (lbPrev) lbPrev.addEventListener('click', () => showLightboxPhoto(activeIdx - 1));
+      if (lbNext) lbNext.addEventListener('click', () => showLightboxPhoto(activeIdx + 1));
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) closeLightbox();
+      });
+      dialog.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); showLightboxPhoto(activeIdx - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); showLightboxPhoto(activeIdx + 1); }
+      });
+    }
+
+    // Populate each course card's photo grid
+    document.querySelectorAll('[data-course-gallery]').forEach((grid) => {
+      const courseKey = grid.dataset.courseGallery;
+      const list = COURSE_PHOTOS[courseKey] || [];
+      grid.innerHTML = list.map((p, idx) => `
+        <button type="button" class="course-photo-tile" data-course-photo="${escapeHtml(courseKey)}" data-photo-index="${idx}" aria-label="${escapeHtml(p.caption)}">
+          <img src="${escapeHtml(p.src)}" width="1000" height="750" alt="${escapeHtml(p.alt)}" loading="lazy">
+          <span class="course-photo-year">${p.year}</span>
+        </button>
+      `).join('');
+
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-course-photo]');
+        if (!btn) return;
+        openLightbox(btn.dataset.coursePhoto, Number(btn.dataset.photoIndex || 0));
+      });
+    });
+
+    // Wire up accessible in-card tab switching with static card height & scrollable secondary panels
+    document.querySelectorAll('[data-course-tabs]').forEach((container) => {
+      const tabs = Array.from(container.querySelectorAll('[data-course-tab]'));
+      const panels = Array.from(container.querySelectorAll('[data-course-panel]'));
+      const specsPanel = container.querySelector('[data-course-panel="specs"]');
+      const scrollPanels = panels.filter((p) => p.dataset.coursePanel !== 'specs');
+      if (!tabs.length || !panels.length) return;
+
+      function updateScrollCue(panel) {
+        if (!panel || panel.hidden) return;
+        const hasMore = (panel.scrollHeight - panel.scrollTop - panel.clientHeight) > 8;
+        panel.classList.toggle('has-more-below', hasMore);
+      }
+
+      function syncPanelHeight() {
+        if (!specsPanel || specsPanel.hidden) return;
+        const h = Math.round(specsPanel.getBoundingClientRect().height);
+        if (h > 0) {
+          container.style.setProperty('--course-panel-h', `${h}px`);
+          scrollPanels.forEach(updateScrollCue);
+        }
+      }
+
+      scrollPanels.forEach((panel) => {
+        panel.classList.add('is-scrollable');
+        panel.addEventListener('scroll', () => updateScrollCue(panel), { passive: true });
+      });
+
+      syncPanelHeight();
+      if (specsPanel && typeof ResizeObserver === 'function') {
+        const ro = new ResizeObserver(syncPanelHeight);
+        ro.observe(specsPanel);
+      } else {
+        window.addEventListener('resize', syncPanelHeight, { passive: true });
+      }
+
+      function activate(tabKey) {
+        // Capture current Specs height right before switching away from it
+        if (specsPanel && !specsPanel.hidden && tabKey !== 'specs') {
+          syncPanelHeight();
+        }
+        tabs.forEach((btn) => {
+          const isMatch = btn.dataset.courseTab === tabKey;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-selected', String(isMatch));
+          btn.tabIndex = isMatch ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          const isMatch = panel.dataset.coursePanel === tabKey;
+          panel.hidden = !isMatch;
+          if (isMatch && panel.classList.contains('is-scrollable')) {
+            panel.scrollTop = 0;
+            requestAnimationFrame(() => updateScrollCue(panel));
+          }
+        });
+      }
+
+      tabs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => activate(btn.dataset.courseTab));
+        btn.addEventListener('keydown', (e) => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            activate(tabs[nextIdx].dataset.courseTab);
+            tabs[nextIdx].focus();
+          }
+        });
+      });
+    });
+  }
+
   initCountdown();
   initPackingChecklist();
   initCourseTourEmbeds();
   initExhibitionRoster();
   initLodgingCounter();
+  initCourseTabsAndPhotos();
 })();
