@@ -1,4 +1,4 @@
-const CACHE_NAME = 'duffs-pwa-v49';
+const CACHE_NAME = 'duffs-pwa-v50';
 
 const APP_SHELL = [
   './',
@@ -49,6 +49,9 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   const isSameOrigin = url.origin === self.location.origin;
+
+  // Let the browser handle cross-origin images (YouTube thumbnails, Google profile avatars) natively
+  if (!isSameOrigin && request.destination === 'image') return;
 
   // Never cache authenticated Firebase / Google Auth requests or URLs carrying auth tokens
   const isSensitiveAuthRequest =
