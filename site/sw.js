@@ -1,4 +1,4 @@
-const CACHE_NAME = 'duffs-pwa-v48';
+const CACHE_NAME = 'duffs-pwa-v49';
 
 const APP_SHELL = [
   './',
@@ -7,7 +7,7 @@ const APP_SHELL = [
   './founders',
   './styles.css?v=48',
   './data/firebase-config.js',
-  './auth.js?v=3',
+  './auth.js?v=4',
   './search.js?v=20',
   './tour.js?v=5',
   './weather.js',
@@ -49,6 +49,17 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   const isSameOrigin = url.origin === self.location.origin;
+
+  // Never cache authenticated Firebase / Google Auth requests or URLs carrying auth tokens
+  const isSensitiveAuthRequest =
+    url.searchParams.has('auth') ||
+    url.hostname.endsWith('firebaseio.com') ||
+    url.hostname.endsWith('firebaseapp.com') ||
+    url.hostname.endsWith('googleapis.com');
+  if (isSensitiveAuthRequest) {
+    event.respondWith(fetch(request));
+    return;
+  }
 
   // Same-origin images: stale-while-revalidate for fast loads + offline availability
   if (isSameOrigin && url.pathname.includes('/images/')) {

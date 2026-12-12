@@ -78,6 +78,11 @@
     return toMemberKey(candidateName) === currentUser.key;
   }
 
+  function safePhotoUrl(url) {
+    const str = String(url || '').trim();
+    return /^https:\/\//i.test(str) ? str : '';
+  }
+
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, (ch) => ({
       '&': '&amp;',
@@ -256,6 +261,7 @@
   function loadCachedSession() {
     const saved = readJsonStorage(SESSION_KEY, null);
     if (saved && saved.key && saved.name && saved.email) {
+      saved.photoURL = safePhotoUrl(saved.photoURL);
       currentUser = saved;
     }
   }
@@ -289,9 +295,23 @@
       return;
     }
 
+    // Security guard: require a Firebase-verified email (Google OAuth & Email Magic Link
+    // both set emailVerified === true; unverified Email/Password signups are rejected).
+    if (fbUser.emailVerified !== true) {
+      unverifiedEmail = normalizeEmail(fbUser.email);
+      applyVerifiedUser(null);
+      if (modalEl && modalEl.open) {
+        modalState.view = 'signin';
+        modalState.error = 'Please sign in with Google or an Email Magic Link so your email address is verified.';
+        renderModal();
+      }
+      return;
+    }
+
     const email = normalizeEmail(fbUser.email);
     const emailKey = toEmailKey(email);
     const isChair = isChairmanEmail(email);
+    const verifiedPhoto = safePhotoUrl(fbUser.photoURL);
 
     try {
       let entry = await dbRequest(`auth/allowlist/${encodeURIComponent(emailKey)}`, 'GET');
@@ -313,7 +333,7 @@
           name: entry.name,
           firstName: entry.name.split(/\s+/)[0] || entry.name,
           email,
-          photoURL: fbUser.photoURL || '',
+          photoURL: verifiedPhoto,
           isChairman: isChair,
           signedInAt: Date.now()
         });
@@ -341,7 +361,7 @@
           name: 'Jeff Helget',
           firstName: 'Jeff',
           email,
-          photoURL: fbUser.photoURL || '',
+          photoURL: verifiedPhoto,
           isChairman: true,
           signedInAt: Date.now()
         });
