@@ -28,28 +28,237 @@
     return /jeff\s+helget/i.test(name) ? 'Founder and Chairman' : 'Founder';
   }
 
-  // Build map of past participants from Squabbit history (plus any 2022–2023-only alumni if added)
+  // Build rich career stats map from Squabbit history + pre-Squabbit profile metadata
+  const PROFILES = window.DUFFS_PROFILES || {};
+  const PLAYER_STATS = new Map();
   const ALUM_YEARS = new Map();
+
+  function canonicalKey(name) {
+    const key = normalizeName(name);
+    if (/^(justin|jutty).*skyberg$/i.test(key)) return 'justin skyberg';
+    return key;
+  }
+
+  function getProfile(name) {
+    const key = canonicalKey(name);
+    return PROFILES[key] || null;
+  }
+
+  function getInitials(name) {
+    const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return 'D';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function fmtToPar(n) {
+    if (n === 0) return 'E';
+    return n > 0 ? `+${n}` : `${n}`;
+  }
+
+  function ensurePlayerStat(key) {
+    if (!PLAYER_STATS.has(key)) {
+      PLAYER_STATS.set(key, {
+        years: new Set(),
+        results: [],       // [{ year, gross, toPar, complete, holesPlayed, putts }]
+        complete36: [],
+        rounds18Count: 0,
+        rounds18Strokes: 0,
+        birdiesPlus: 0,
+        totalPutts: 0,
+        puttRounds18: 0,
+        lordYears: [],
+        lowGrossYears: []
+      });
+    }
+    return PLAYER_STATS.get(key);
+  }
+
+  // Seed pre-Squabbit appearances & legacy honors from DUFFS_PROFILES
+  Object.entries(PROFILES).forEach(([key, prof]) => {
+    const stat = ensurePlayerStat(key);
+    (prof.priorYears || []).forEach((y) => stat.years.add(y));
+    (prof.legacyLordYears || []).forEach((y) => {
+      stat.years.add(y);
+      if (!stat.lordYears.includes(y)) stat.lordYears.push(y);
+    });
+  });
+
   if (window.DUFFS_HISTORY && Array.isArray(window.DUFFS_HISTORY.events)) {
     window.DUFFS_HISTORY.events.forEach((ev) => {
+      const complete = (ev.players || []).filter((p) => p.complete);
+      const sortedComplete = [...complete].sort((a, b) => a.gross - b.gross);
+      const lowWinner = sortedComplete[0] || null;
+      const lordWinner = sortedComplete[sortedComplete.length - 1] || null;
+
       (ev.players || []).forEach((p) => {
-        const key = normalizeName(p.name);
+        const key = canonicalKey(p.name);
         if (!key) return;
         if (!ALUM_YEARS.has(key)) ALUM_YEARS.set(key, []);
         ALUM_YEARS.get(key).push(ev.year);
+
+        const stat = ensurePlayerStat(key);
+        stat.years.add(ev.year);
+        stat.results.push({
+          year: ev.year,
+          gross: p.gross,
+          toPar: p.toPar,
+          complete: Boolean(p.complete),
+          holesPlayed: p.holesPlayed || 0,
+          putts: p.putts
+        });
+
+        if (p.complete) {
+          stat.complete36.push({ year: ev.year, gross: p.gross, toPar: p.toPar });
+          if (lordWinner && p.gross === lordWinner.gross && !stat.lordYears.includes(ev.year)) {
+            stat.lordYears.push(ev.year);
+          }
+          if (lowWinner && p.gross === lowWinner.gross && !stat.lowGrossYears.includes(ev.year)) {
+            stat.lowGrossYears.push(ev.year);
+          }
+        }
+
+        const scanRound = (round, pars) => {
+          if (!round || !Array.isArray(round.holes)) return;
+          if (round.holesPlayed === 18) {
+            stat.rounds18Count++;
+            stat.rounds18Strokes += round.gross;
+            if (round.putts != null) {
+              stat.totalPutts += round.putts;
+              stat.puttRounds18++;
+            }
+          }
+          if (Array.isArray(pars)) {
+            round.holes.forEach((score, i) => {
+              if (typeof score === 'number' && typeof pars[i] === 'number' && score - pars[i] <= -1) {
+                stat.birdiesPlus++;
+              }
+            });
+          }
+        };
+
+        scanRound(p.r1, ev.courses && ev.courses.r1 && ev.courses.r1.pars);
+        scanRound(p.r2, ev.courses && ev.courses.r2 && ev.courses.r2.pars);
       });
     });
   }
 
   function getAlumYears(name) {
-    const key = normalizeName(name);
+    const key = canonicalKey(name);
+    const stat = PLAYER_STATS.get(key);
+    if (stat && stat.years.size > 0) return Array.from(stat.years).sort((a, b) => a - b);
     if (ALUM_YEARS.has(key)) return [...ALUM_YEARS.get(key)].sort((a, b) => a - b);
-    // Match Justin "Jutty" Skyberg nickname variant across Form & Squabbit
-    if (/^(justin|jutty).*skyberg$/i.test(key)) {
-      const years = ALUM_YEARS.get('justin skyberg') || [];
-      return [...years].sort((a, b) => a - b);
-    }
     return isFounder(name) ? [2022] : null;
+  }
+
+  function buildPlayerProfileHtml(entry, detailId) {
+    const key = canonicalKey(entry.name);
+    const prof = getProfile(entry.name) || {};
+    const stat = PLAYER_STATS.get(key);
+    const years = stat ? Array.from(stat.years).sort((a, b) => a - b) : [];
+    const duffsCount = years.length;
+    const isRookie = duffsCount === 0;
+    const founder = isFounder(entry.name);
+
+    const portraitHtml = prof.photo
+      ? `<img src="${escapeHtml(prof.photo)}" width="600" height="800" alt="${escapeHtml(entry.name)} portrait" loading="lazy">`
+      : `<div class="profile-portrait-fallback" aria-hidden="true">${escapeHtml(getInitials(entry.name))}</div>`;
+
+    const honors = [];
+    if (stat && stat.lordYears.length) {
+      const yrs = [...stat.lordYears].sort((a, b) => b - a).join(', ');
+      honors.push(`<span class="profile-honor is-lord">${stat.lordYears.length > 1 ? `${stat.lordYears.length}&times; ` : ''}Lord of the Duffs (${yrs})</span>`);
+    }
+    if (stat && stat.lowGrossYears.length) {
+      const yrs = [...stat.lowGrossYears].sort((a, b) => b - a).join(', ');
+      honors.push(`<span class="profile-honor is-low">${stat.lowGrossYears.length > 1 ? `${stat.lowGrossYears.length}&times; ` : ''}Low Gross (${yrs})</span>`);
+    }
+    if (isRookie) {
+      honors.push('<span class="profile-honor is-rookie">2027 Rookie Debut</span>');
+    }
+
+    // Build 4-tile stats grid
+    const yearsLabel = duffsCount
+      ? (duffsCount === 5 ? 'All 5 (2022–2026)' : years.join(', '))
+      : 'First Invitational';
+
+    let statsTilesHtml = '';
+    if (stat && stat.complete36.length > 0) {
+      const best = stat.complete36.reduce((a, b) => (b.gross < a.gross ? b : a));
+      const high = stat.complete36.reduce((a, b) => (b.gross > a.gross ? b : a));
+      const avg18 = stat.rounds18Count > 0 ? (stat.rounds18Strokes / stat.rounds18Count).toFixed(1) : '—';
+      statsTilesHtml = `
+        <dl class="profile-stats">
+          <div><dt>Duffs Played</dt><dd>${duffsCount}</dd><dd class="profile-stat-sub">${escapeHtml(yearsLabel)}</dd></div>
+          <div><dt>Avg / 18</dt><dd>${avg18}</dd><dd class="profile-stat-sub">${stat.rounds18Count} recorded rds</dd></div>
+          <div><dt>Best 36h</dt><dd>${best.gross}</dd><dd class="profile-stat-sub">${best.year} (${fmtToPar(best.toPar)})</dd></div>
+          <div><dt>High 36h</dt><dd>${high.gross}</dd><dd class="profile-stat-sub">${high.year} (${fmtToPar(high.toPar)})</dd></div>
+        </dl>
+      `;
+    } else if (stat && stat.results.length > 0) {
+      const r = stat.results[0];
+      statsTilesHtml = `
+        <dl class="profile-stats profile-stats-compact">
+          <div><dt>Duffs Played</dt><dd>${duffsCount}</dd><dd class="profile-stat-sub">${escapeHtml(yearsLabel)}</dd></div>
+          <div><dt>${r.year} (${r.holesPlayed}h)</dt><dd>${r.gross}</dd><dd class="profile-stat-sub">${fmtToPar(r.toPar)} · Partial</dd></div>
+        </dl>
+      `;
+    } else {
+      statsTilesHtml = `
+        <dl class="profile-stats profile-stats-compact">
+          <div><dt>Duffs Played</dt><dd>${duffsCount}</dd><dd class="profile-stat-sub">${escapeHtml(yearsLabel)}</dd></div>
+          <div><dt>2027 Status</dt><dd>Confirmed</dd><dd class="profile-stat-sub">${escapeHtml(entry.exhibition.label)}</dd></div>
+        </dl>
+      `;
+    }
+
+    // Year-by-year Squabbit chips + career extras
+    let historyChipsHtml = '';
+    if (stat && stat.results.length > 0) {
+      const sortedRes = [...stat.results].sort((a, b) => b.year - a.year);
+      const chips = sortedRes.map((r) => (
+        `<span><strong>${r.year}:</strong> ${r.gross} <small>(${fmtToPar(r.toPar)}${r.complete ? '' : `, ${r.holesPlayed}h`})</small></span>`
+      ));
+      if (stat.birdiesPlus > 0) {
+        chips.push(`<span><strong>Birdies+:</strong> ${stat.birdiesPlus}</span>`);
+      }
+      if (stat.puttRounds18 > 0) {
+        chips.push(`<span><strong>Avg Putts/18:</strong> ${(stat.totalPutts / stat.puttRounds18).toFixed(1)}</span>`);
+      }
+      historyChipsHtml = `<div class="profile-year-chips">${chips.join('')}</div>`;
+    }
+
+    const bioHtml = prof.bio
+      ? `<p class="profile-bio">${escapeHtml(prof.bio)}</p>`
+      : '<p class="profile-bio is-placeholder">Player bio coming soon &mdash; official Duffs scouting report pending.</p>';
+
+    const footerLinks = [];
+    if (founder) footerLinks.push('<a href="./founders.html">Hall of Founders &rarr;</a>');
+    if (stat && stat.results.length > 0) footerLinks.push('<a href="./history.html#scoreboards">Full Scorecards in The History &rarr;</a>');
+
+    return `
+      <div class="roster-profile" id="${detailId}" hidden>
+        <div class="roster-profile-inner">
+          <figure class="profile-portrait">
+            ${portraitHtml}
+          </figure>
+          <div class="profile-details">
+            <div class="profile-head">
+              <h4>${escapeHtml(entry.name)}</h4>
+              ${prof.title ? `<p class="profile-title">${escapeHtml(prof.title)}</p>` : ''}
+              ${honors.length ? `<div class="profile-honors">${honors.join('')}</div>` : ''}
+            </div>
+            ${statsTilesHtml}
+            ${historyChipsHtml}
+            <div class="profile-bio-box">
+              <span class="profile-bio-label">Scouting Report</span>
+              ${bioHtml}
+            </div>
+            ${footerLinks.length ? `<div class="profile-links">${footerLinks.join('')}</div>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
   }
 
   // RFC-4180 compliant CSV parser (handles quoted commas and escaped quotes)
@@ -161,7 +370,11 @@
 
     if (confirmed.length) {
       const isYou = (name) => Boolean(window.DUFFS_AUTH && window.DUFFS_AUTH.matchesName(name));
-      const items = confirmed.map((entry) => {
+      const items = confirmed.map((entry, idx) => {
+        const key = canonicalKey(entry.name);
+        const isOpen = expandedProfiles.has(key);
+        const detailId = `player-profile-${idx}`;
+        const prof = getProfile(entry.name) || {};
         const you = isYou(entry.name);
         const youPill = you ? '<span class="you-tag">You</span>' : '';
         const founderPill = isFounder(entry.name)
@@ -173,18 +386,30 @@
           : 'Previous Duffs participant';
         const alumPill = alumYears
           ? `<a class="alum-tag" href="./history.html" title="${escapeHtml(alumTitle)}">Duffs Alum</a>`
-          : '';
+          : '<span class="rookie-tag">2027 Rookie</span>';
         const tagsHtml = (youPill || founderPill || alumPill)
           ? `<div class="roster-tags">${youPill}${founderPill}${alumPill}</div>`
           : '';
         const exhibClass = `exhib-pill exhib-${entry.exhibition.key}`;
+        const avatarHtml = prof.photo
+          ? `<img class="roster-avatar" src="${escapeHtml(prof.photo)}" width="40" height="40" alt="" loading="lazy">`
+          : `<span class="roster-avatar roster-avatar-initials" aria-hidden="true">${escapeHtml(getInitials(entry.name))}</span>`;
+        const profileHtml = buildPlayerProfileHtml(entry, detailId).replace(' hidden>', isOpen ? '>' : ' hidden>');
+
         return `
-          <li class="roster-row${you ? ' is-you' : ''}">
-            <div class="roster-main">
-              <span class="roster-name">${escapeHtml(entry.name)}</span>
-              ${tagsHtml}
+          <li class="roster-item${you ? ' is-you' : ''}${isOpen ? ' is-expanded' : ''}" data-profile-item="${escapeHtml(key)}">
+            <div class="roster-row roster-row-expandable" data-profile-toggle="${escapeHtml(key)}" role="button" tabindex="0" aria-expanded="${isOpen}" aria-controls="${detailId}">
+              ${avatarHtml}
+              <div class="roster-main">
+                <span class="roster-name">${escapeHtml(entry.name)}</span>
+                ${tagsHtml}
+              </div>
+              <div class="roster-row-right">
+                <span class="${exhibClass}" title="${escapeHtml(entry.exhibition.detail)}">${escapeHtml(entry.exhibition.label)}</span>
+                <span class="roster-chevron" aria-hidden="true"></span>
+              </div>
             </div>
-            <span class="${exhibClass}" title="${escapeHtml(entry.exhibition.detail)}">${escapeHtml(entry.exhibition.label)}</span>
+            ${profileHtml}
           </li>
         `;
       }).join('');
@@ -192,10 +417,13 @@
       html += `
         <article class="panel roster-panel">
           <div class="roster-panel-head">
-            <h3>Confirmed Field</h3>
+            <div>
+              <h3>Confirmed Field</h3>
+              <p class="roster-panel-hint">Tap any Duff to view headshot, past stats &amp; scouting report</p>
+            </div>
             <span class="roster-count">${confirmed.length} ${confirmed.length === 1 ? 'Duff' : 'Duffs'}</span>
           </div>
-          <ul class="roster-list" role="list">${items}</ul>
+          <ul class="roster-list roster-list-profiles" role="list">${items}</ul>
         </article>
       `;
     } else {
@@ -245,6 +473,30 @@
     }
 
     root.innerHTML = html;
+
+    // Bind expandable mini player profile toggles (letting nested links navigate normally)
+    root.querySelectorAll('[data-profile-toggle]').forEach((trigger) => {
+      const toggle = (e) => {
+        if (e.target.closest('a')) return;
+        const key = trigger.dataset.profileToggle;
+        const li = trigger.closest('.roster-item');
+        const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+        if (!li || !panel) return;
+        const nextOpen = panel.hidden;
+        panel.hidden = !nextOpen;
+        li.classList.toggle('is-expanded', nextOpen);
+        trigger.setAttribute('aria-expanded', String(nextOpen));
+        if (nextOpen) expandedProfiles.add(key);
+        else expandedProfiles.delete(key);
+      };
+      trigger.addEventListener('click', toggle);
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle(e);
+        }
+      });
+    });
   }
 
   async function initRoster() {
@@ -490,6 +742,7 @@
     });
   }
 
+  const expandedProfiles = new Set();
   let cachedRosterRecords = null;
   let cachedPaymentRows = null;
 
