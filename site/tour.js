@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'duffs-welcome-tour-v1';
+  const STORAGE_KEY = 'duffs-welcome-tour-v2';
 
   const SLIDES = [
     {
@@ -14,7 +14,7 @@
             <span class="tour-mini-badge">01</span>
             <div>
               <strong>The Charter</strong>
-              <p>Itinerary, course info &amp; directions, live weather, packing list, SWAG, and lodging.</p>
+              <p>Itinerary, course specs, history, photos &amp; scorecards, live weather, packing list, SWAG, and lodging.</p>
             </div>
           </div>
           <div class="tour-mini-card">
@@ -38,6 +38,39 @@
               <p>The May 23, 2022 origin story from Red Wing Brewery and the Hall of Founders.</p>
             </div>
           </div>
+        </div>
+      `
+    },
+    {
+      eyebrow: 'New · Attendee Accounts',
+      title: 'Sign In as a Confirmed Duff',
+      intro: 'Public visitors browse read-only, while confirmed 2027 Duffs can sign in with Google or a one-tap email link (no password needed):',
+      bodyHtml: `
+        <div class="tour-extras">
+          <div class="tour-extra-row">
+            <span class="tour-extra-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong>Cross-Device Packing List</strong>
+              <p>Unlock interactive checkboxes on The Charter and sync your packing progress automatically between your phone and computer.</p>
+            </div>
+          </div>
+          <div class="tour-extra-row">
+            <span class="tour-extra-icon" aria-hidden="true">★</span>
+            <div>
+              <strong>Personalized “You” Highlights</strong>
+              <p>Spot your own row immediately on The Field, Payment Tracker, Exhibition roster, and History leaderboards.</p>
+            </div>
+          </div>
+          <div class="tour-extra-row">
+            <span class="tour-extra-icon" aria-hidden="true">⛳</span>
+            <div>
+              <strong>Ready for Live Scoring &amp; Potluck</strong>
+              <p>Signing in now automatically unlocks interactive scoring and banquet signups as soon as those features go live.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tour-try-row">
+          <button type="button" class="tour-try-btn" data-tour-try-auth>Duff Sign In Now &rarr;</button>
         </div>
       `
     },
@@ -77,8 +110,8 @@
           <div class="tour-extra-row">
             <span class="tour-extra-icon" aria-hidden="true">✓</span>
             <div>
-              <strong>Interactive Packing List &amp; Calendar</strong>
-              <p>Check off essentials right on the Charter (saved automatically on your device) and add May 23–24 to your calendar in one tap.</p>
+              <strong>Synced Packing List &amp; Calendar</strong>
+              <p>Sign in as a confirmed Duff to check off essentials across devices, and tap <strong>Mark Your Calendar</strong> to block out May 23–24 in one click.</p>
             </div>
           </div>
           <div class="tour-extra-row">
@@ -275,6 +308,13 @@
     });
 
     contentEl.addEventListener('click', async (e) => {
+      if (e.target.closest('[data-tour-try-auth]')) {
+        closeTour();
+        if (window.DUFFS_AUTH && typeof window.DUFFS_AUTH.openModal === 'function') {
+          window.DUFFS_AUTH.openModal();
+        }
+        return;
+      }
       if (e.target.closest('[data-tour-try-search]')) {
         closeTour();
         if (typeof window.openDuffsSearch === 'function') {

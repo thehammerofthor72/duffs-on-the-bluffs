@@ -333,7 +333,7 @@
       category: 'Guide',
       pageLabel: 'Guide',
       href: '#open-tour',
-      summary: 'Re-open the 3-step overview of the site, search tips, interactive packing list, and installable phone app.',
+      summary: 'Re-open the 4-step overview of the site, Confirmed Duff Sign In, search tips, synced packing list, and installable phone app.',
       keywords: 'tutorial tour guide help welcome overview how to use site instructions tips',
       actions: []
     },
@@ -582,7 +582,7 @@
       if (window.DUFFS_PWA && window.DUFFS_PWA.canPrompt()) {
         window.DUFFS_PWA.install();
       } else if (typeof window.openDuffsTour === 'function') {
-        window.openDuffsTour(2);
+        window.openDuffsTour(3);
       }
       return;
     }
@@ -915,8 +915,12 @@
       <nav class="mobile-brand-links" aria-label="Quick navigation">
         ${mobilePages.map((p) => `<a href="./${p.file}"${p.file === currentPage ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}
       </nav>
+      <button type="button" class="mobile-brand-auth" data-auth-mobile-btn data-auth-open hidden aria-label="Attendee account"></button>
     `;
     document.body.appendChild(mobileBar);
+    if (window.DUFFS_AUTH && typeof window.DUFFS_AUTH.refreshUI === 'function') {
+      window.DUFFS_AUTH.refreshUI();
+    }
     const mobileLogoLink = mobileBar.querySelector('.mobile-brand-logo');
     const mobileLogoImg = mobileBar.querySelector('.mobile-brand-logo img');
 

@@ -3053,20 +3053,21 @@ a:hover { text-decoration-color: var(--accent); }
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: .28rem;
+  gap: .24rem;
   min-width: 0;
+  margin-inline-start: auto;
 }
 .mobile-brand-links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 1.9rem;
-  padding: .2rem .5rem;
+  padding: .2rem .44rem;
   border-radius: 999px;
   border: 1px solid rgb(22 44 77 / .18);
   background: rgb(22 44 77 / .07);
   color: var(--navy);
-  font: 800 .72rem/1 var(--sans);
+  font: 800 .7rem/1 var(--sans);
   white-space: nowrap;
   text-decoration: none;
 }
@@ -3074,6 +3075,35 @@ a:hover { text-decoration-color: var(--accent); }
   background: var(--gold);
   border-color: var(--navy);
   color: var(--navy-2);
+}
+.mobile-brand-auth {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--navy);
+  background: var(--pine);
+  color: var(--gold);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 2px 6px -2px rgb(15 31 56 / .35);
+}
+.mobile-brand-auth[hidden] { display: none; }
+.mobile-brand-auth.is-chairman { border-color: var(--gold-2); }
+.mobile-brand-auth img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mobile-brand-auth-initials {
+  font: 800 .72rem/1 var(--sans);
+  letter-spacing: .03em;
+  color: var(--gold);
 }
 @media (max-width: 959px) {
   [id] { scroll-margin-block-start: 4rem; }
@@ -3878,6 +3908,10 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
     background: var(--gold);
     border-color: var(--navy-soft);
     color: var(--navy-2);
+  }
+  .mobile-brand-auth {
+    border-color: var(--gold-2);
+    background: var(--navy);
   }
   .banquet-col-head h4,
   .banquet-rest-copy strong,

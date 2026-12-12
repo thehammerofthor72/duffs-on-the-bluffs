@@ -391,12 +391,31 @@
     `;
   }
 
+  function buildMobileAuthMarkup() {
+    if (!currentUser) return '';
+    if (currentUser.photoURL) {
+      return `<img src="${escapeHtml(currentUser.photoURL)}" alt="" referrerpolicy="no-referrer">`;
+    }
+    return `<span class="mobile-brand-auth-initials" aria-hidden="true">${escapeHtml(getInitials(currentUser.name))}</span>`;
+  }
+
   function updateNavButtons() {
     document.querySelectorAll('[data-auth-nav-btn]').forEach((btn) => {
       btn.classList.toggle('is-signed-in', Boolean(currentUser));
       btn.classList.toggle('is-chairman', Boolean(currentUser && currentUser.isChairman));
       btn.innerHTML = buildNavBtnMarkup();
       btn.setAttribute('aria-label', currentUser ? `Signed in as ${currentUser.name} — open attendee account` : 'Confirmed Duff Sign In');
+    });
+
+    document.querySelectorAll('[data-auth-mobile-btn]').forEach((btn) => {
+      const signedIn = Boolean(currentUser);
+      btn.hidden = !signedIn;
+      btn.classList.toggle('is-chairman', Boolean(currentUser && currentUser.isChairman));
+      btn.innerHTML = signedIn ? buildMobileAuthMarkup() : '';
+      if (signedIn) {
+        btn.setAttribute('aria-label', `Signed in as ${currentUser.name} — open attendee account`);
+        btn.title = `${currentUser.name} — Account`;
+      }
     });
   }
 
@@ -927,6 +946,7 @@
     toMemberKey,
     openModal,
     signOut,
+    refreshUI: updateNavButtons,
     getDbUrl,
     dbRequest,
     onChange(fn) {

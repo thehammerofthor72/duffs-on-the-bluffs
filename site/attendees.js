@@ -348,24 +348,29 @@
     let entryPaidCount = 0;
 
     const itemsHtml = entries.map((e) => {
+      const isChairman = /jeff\s+helget/i.test(e.name);
       const entryOwed = parseMoney(e.entryOwed);
       const lodgingOwed = parseMoney(e.lodgingOwed);
       const swagOwed = parseMoney(e.swagOwed);
-      const entryPaid = isTruthyPaid(e.entryPaid);
-      const lodgingPaid = isTruthyPaid(e.lodgingPaid);
-      const swagPaid = isTruthyPaid(e.swagPaid);
+      const entryPaid = isChairman || isTruthyPaid(e.entryPaid);
+      const lodgingPaid = (isChairman && lodgingOwed.kind !== 'none') || isTruthyPaid(e.lodgingPaid);
+      const swagPaid = (isChairman && swagOwed.kind !== 'none') || isTruthyPaid(e.swagPaid);
 
       if (entryPaid) entryPaidCount++;
 
-      // Compute balance cleanly (preferring Balance Due column if numeric, else summing unpaid items)
+      // Compute balance cleanly (Chairman Jeff collects all dues, so always settled)
       const parsedBal = parseMoney(e.balanceRaw);
-      const balance = parsedBal.kind === 'amount'
-        ? parsedBal.amount
-        : (entryPaid ? 0 : entryOwed.amount) + (lodgingPaid ? 0 : lodgingOwed.amount) + (swagPaid ? 0 : swagOwed.amount);
+      const balance = isChairman
+        ? 0
+        : (parsedBal.kind === 'amount'
+          ? parsedBal.amount
+          : (entryPaid ? 0 : entryOwed.amount) + (lodgingPaid ? 0 : lodgingOwed.amount) + (swagPaid ? 0 : swagOwed.amount));
 
-      const hasTbd = (!entryPaid && entryOwed.kind === 'tbd')
+      const hasTbd = !isChairman && (
+        (!entryPaid && entryOwed.kind === 'tbd')
         || (!lodgingPaid && lodgingOwed.kind === 'tbd')
-        || (!swagPaid && swagOwed.kind === 'tbd');
+        || (!swagPaid && swagOwed.kind === 'tbd')
+      );
 
       if (balance > 0) dueCount++;
       else paidUpCount++;
@@ -382,9 +387,9 @@
       const you = Boolean(window.DUFFS_AUTH && window.DUFFS_AUTH.matchesName(e.name));
       const detailPills = [
         you ? '<span class="you-tag">You</span>' : '',
-        buildItemPill('Entry', e.entryOwed, e.entryPaid, true),
-        buildItemPill('Lodging', e.lodgingOwed, e.lodgingPaid, false),
-        buildItemPill('SWAG', e.swagOwed, e.swagPaid, false)
+        buildItemPill('Entry', e.entryOwed, entryPaid ? 'TRUE' : e.entryPaid, true),
+        buildItemPill('Lodging', e.lodgingOwed, lodgingPaid ? 'TRUE' : e.lodgingPaid, false),
+        buildItemPill('SWAG', e.swagOwed, swagPaid ? 'TRUE' : e.swagPaid, false)
       ].filter(Boolean).join('');
 
       return `
