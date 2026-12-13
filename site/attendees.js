@@ -36,6 +36,10 @@
   function canonicalKey(name) {
     const key = normalizeName(name);
     if (/^(justin|jutty).*skyberg$/i.test(key)) return 'justin skyberg';
+    if (key === 'robbie cayton') return 'rob cayton';
+    if (key === 'dave reimer') return 'david reimer';
+    if (key === 'tom cannon') return 'thomas cannon';
+    if (key === 'nate guimont') return 'nathan guimont';
     return key;
   }
 

@@ -48,8 +48,58 @@ window.DUFFS_PROFILES = {
     priorYears: [2023],
     bio: ''
   },
+  'chris thomson': {
+    photo: './images/chris-thomson.jpg',
+    priorYears: [],
+    bio: ''
+  },
+  'david reimer': {
+    photo: './images/david-reimer.jpg',
+    priorYears: [],
+    bio: ''
+  },
+  'dylan osiecki': {
+    photo: './images/dylan-osiecki.jpg',
+    priorYears: [],
+    bio: ''
+  },
+  'dylan sansom': {
+    photo: './images/dylan-sansom.jpg',
+    priorYears: [],
+    bio: ''
+  },
+  'jack hassenstab': {
+    photo: './images/jack-hassenstab.jpg',
+    priorYears: [],
+    bio: ''
+  },
   'jake conklin': {
     photo: './images/jake-conklin.jpg',
+    priorYears: [],
+    bio: ''
+  },
+  'jake edlund': {
+    photo: './images/jake-edlund.jpg',
+    priorYears: [],
+    bio: ''
+  },
+  'jake hoepfner': {
+    photo: './images/jake-hoepfner.jpg',
+    priorYears: [],
+    bio: ''
+  },
+  'jeff meyers': {
+    photo: './images/jeff-meyers.jpg',
+    priorYears: [],
+    bio: ''
+  },
+  'john cayton': {
+    photo: './images/john-cayton.jpg',
+    priorYears: [],
+    bio: ''
+  },
+  'jordan griffin': {
+    photo: './images/jordan-griffin.jpg',
     priorYears: [],
     bio: ''
   },
@@ -64,8 +114,23 @@ window.DUFFS_PROFILES = {
     priorYears: [2023],
     bio: ''
   },
+  'luke dlouhy': {
+    photo: './images/luke-dlouhy.jpg',
+    priorYears: [],
+    bio: ''
+  },
   'luke sullivan': {
     photo: './images/luke-sullivan.jpg',
+    priorYears: [],
+    bio: ''
+  },
+  'mark allen': {
+    photo: './images/mark-allen.jpg',
+    priorYears: [],
+    bio: ''
+  },
+  'micah haworth': {
+    photo: './images/micah-haworth.jpg',
     priorYears: [],
     bio: ''
   },
@@ -74,13 +139,29 @@ window.DUFFS_PROFILES = {
     priorYears: [2023],
     bio: ''
   },
+  'nathan guimont': {
+    photo: './images/nathan-guimont.jpg',
+    priorYears: [],
+    bio: ''
+  },
   'rob cayton': {
     photo: './images/rob-cayton.jpg',
     priorYears: [2023],
     bio: ''
   },
   'ryan corrigan': {
+    photo: './images/ryan-corrigan.jpg',
     priorYears: [2023],
+    bio: ''
+  },
+  'ryan mattson': {
+    photo: './images/ryan-mattson.jpg',
+    priorYears: [],
+    bio: ''
+  },
+  'thomas cannon': {
+    photo: './images/thomas-cannon.jpg',
+    priorYears: [],
     bio: ''
   },
   'vu ha': {
