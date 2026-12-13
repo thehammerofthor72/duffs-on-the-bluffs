@@ -21,6 +21,16 @@
   let confirmedRoster = [];
   let allowlistCache = {};       // Chairman-only full map { emailKey: { memberKey, name, email } }
   let fbReadyPromise = null;
+  let authStateSettled = false;
+  let resolveAuthSettled = null;
+  const authSettledPromise = new Promise((resolve) => {
+    resolveAuthSettled = () => {
+      if (!authStateSettled) {
+        authStateSettled = true;
+        resolve();
+      }
+    };
+  });
   let modalEl = null;
 
   let modalState = {
@@ -231,11 +241,35 @@
     return fbReadyPromise;
   }
 
-  async function getIdToken(forceRefresh) {
-    if (!fbAuthUser) return '';
+  function getActiveFirebaseUser() {
+    if (fbAuthUser) return fbAuthUser;
     try {
-      return await fbAuthUser.getIdToken(Boolean(forceRefresh));
-    } catch (_) {
+      if (window.firebase && typeof window.firebase.auth === 'function' && window.firebase.apps && window.firebase.apps.length) {
+        return window.firebase.auth().currentUser || null;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  async function waitForFirebaseAuthReady(timeoutMs) {
+    if (getActiveFirebaseUser() || authStateSettled) return;
+    if (window.location.protocol === 'file:') return;
+    try {
+      await Promise.race([
+        authSettledPromise,
+        new Promise((resolve) => setTimeout(resolve, timeoutMs || 5000))
+      ]);
+    } catch (_) {}
+  }
+
+  async function getIdToken(forceRefresh) {
+    await waitForFirebaseAuthReady(5000);
+    const user = getActiveFirebaseUser();
+    if (!user) return '';
+    try {
+      return await user.getIdToken(Boolean(forceRefresh));
+    } catch (err) {
+      console.warn('getIdToken failed:', err);
       return '';
     }
   }
@@ -243,17 +277,44 @@
   async function dbRequest(path, method, body) {
     const base = getDbUrl();
     if (!base) throw new Error('Firebase not configured');
-    const token = await getIdToken(false);
     const cleanPath = path.replace(/^\/+/, '');
-    const authParam = token ? `?auth=${encodeURIComponent(token)}` : '';
-    const url = `${base}/${cleanPath}.json${authParam}`;
-    const opts = { method: method || 'GET' };
-    if (body !== undefined) {
-      opts.headers = { 'Content-Type': 'application/json' };
-      opts.body = JSON.stringify(body);
+    const reqMethod = (method || 'GET').toUpperCase();
+
+    const runFetch = async (token) => {
+      const authParam = token ? `?auth=${encodeURIComponent(token)}` : '';
+      const url = `${base}/${cleanPath}.json${authParam}`;
+      const opts = { method: reqMethod };
+      if (body !== undefined) {
+        opts.headers = { 'Content-Type': 'application/json' };
+        opts.body = JSON.stringify(body);
+      }
+      return fetch(url, opts);
+    };
+
+    let token = await getIdToken(false);
+    if (!token && (reqMethod !== 'GET' || cleanPath.startsWith('auth/') || cleanPath.startsWith('packing/'))) {
+      throw new Error('Sign-in session expired — please click Sign Out and sign back in.');
     }
-    const res = await fetch(url, opts);
-    if (!res.ok) throw new Error(`DB HTTP ${res.status}`);
+
+    let res = await runFetch(token);
+
+    // If Firebase returned 401 (e.g. expired 1-hour ID token after resuming a PWA/tab),
+    // force-refresh the token once and retry automatically.
+    if (res.status === 401 && getActiveFirebaseUser()) {
+      const freshToken = await getIdToken(true);
+      if (freshToken && freshToken !== token) {
+        res = await runFetch(freshToken);
+      }
+    }
+
+    if (!res.ok) {
+      let detail = '';
+      try {
+        const errData = await res.json();
+        if (errData && errData.error) detail = ` (${errData.error})`;
+      } catch (_) {}
+      throw new Error(`DB HTTP ${res.status}${detail}`);
+    }
     return res.json();
   }
 
@@ -379,6 +440,10 @@
       }
     } catch (err) {
       console.warn('Failed to load allowlist:', err);
+      if (modalEl && modalEl.open && modalState.view === 'admin' && !modalState.error) {
+        modalState.error = `Could not load allowlist: ${err.message}`;
+        renderModal();
+      }
     }
   }
 
@@ -902,6 +967,8 @@
       const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
       const emailRx = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
       let added = 0;
+      let failed = 0;
+      let lastWriteErr = '';
       const unmatched = [];
 
       for (const line of lines) {
@@ -930,11 +997,17 @@
           await dbRequest(`auth/allowlist/${encodeURIComponent(emailKey)}`, 'PUT', record);
           allowlistCache[emailKey] = record;
           added++;
-        } catch (_) {}
+        } catch (err) {
+          failed++;
+          lastWriteErr = err && err.message ? err.message : 'Write failed';
+        }
       }
 
-      modalState.error = unmatched.length ? `Could not match ${unmatched.length} email(s) to a confirmed name: ${unmatched.join(', ')}` : '';
-      modalState.notice = added ? `Successfully linked ${added} confirmed attendee email${added === 1 ? '' : 's'}!` : (unmatched.length ? '' : 'No email addresses found in the pasted text.');
+      const errs = [];
+      if (failed) errs.push(`Could not save ${failed} email(s): ${lastWriteErr}`);
+      if (unmatched.length) errs.push(`Could not match ${unmatched.length} email(s) to a confirmed name: ${unmatched.join(', ')}`);
+      modalState.error = errs.join(' · ');
+      modalState.notice = added ? `Successfully linked ${added} confirmed attendee email${added === 1 ? '' : 's'}!` : (errs.length ? '' : 'No email addresses found in the pasted text.');
       renderModal();
     }
   }
@@ -1024,9 +1097,12 @@
       auth.getRedirectResult().catch(() => {});
 
       auth.onAuthStateChanged((fbUser) => {
+        fbAuthUser = fbUser;
+        if (resolveAuthSettled) resolveAuthSettled();
         resolveAttendeeForFirebaseUser(fbUser);
       });
     } catch (err) {
+      if (resolveAuthSettled) resolveAuthSettled();
       console.warn('Firebase Auth init skipped:', err.message || err);
     }
   }
