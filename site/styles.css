@@ -2552,6 +2552,13 @@ a:hover { text-decoration-color: var(--accent); }
   font-size: .68rem;
   font-weight: 600;
 }
+.profile-status-allegedly {
+  display: inline-block;
+  font-size: .76em;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--muted);
+}
 
 .profile-year-chips {
   display: flex;

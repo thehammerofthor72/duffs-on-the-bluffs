@@ -208,10 +208,13 @@
         </dl>
       `;
     } else {
+      const statusHtml = key === 'luke sullivan'
+        ? '&ldquo;Confirmed&rdquo; <span class="profile-status-allegedly">(Allegedly)</span>'
+        : 'Confirmed';
       statsTilesHtml = `
         <dl class="profile-stats profile-stats-compact">
           <div><dt>Duffs Played</dt><dd>${duffsCount}</dd><dd class="profile-stat-sub">${escapeHtml(yearsLabel)}</dd></div>
-          <div><dt>2027 Status</dt><dd>Confirmed</dd><dd class="profile-stat-sub">${escapeHtml(entry.exhibition.label)}</dd></div>
+          <div><dt>2027 Status</dt><dd>${statusHtml}</dd><dd class="profile-stat-sub">${escapeHtml(entry.exhibition.label)}</dd></div>
         </dl>
       `;
     }
