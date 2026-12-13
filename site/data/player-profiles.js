@@ -3,37 +3,37 @@
 // `priorYears` records pre-Squabbit appearances (2022–2023) so "Duffs Played" reflects full Invitational history.
 window.DUFFS_PROFILES = {
   'jeff helget': {
-    photo: './images/jeff-helget.jpg',
+    photo: './images/jeff-helget-field.jpg',
     title: 'Founding Member & Chairman of the Committee of Duffs',
     priorYears: [2022, 2023],
     bio: ''
   },
   'peter griffin': {
-    photo: './images/peter-griffin.jpg',
+    photo: './images/peter-griffin-field.jpg',
     title: 'Founding Member & Czar of Suspicious Score Improvement on the Back 18',
     priorYears: [2022, 2023],
     bio: ''
   },
   'doug moll': {
-    photo: './images/doug-moll.jpg',
+    photo: './images/doug-moll-field.jpg',
     title: 'Founding Member & Czar of Exotic Libations',
     priorYears: [2022, 2023],
     bio: ''
   },
   'justin skyberg': {
-    photo: './images/justin-jutty-skyberg.jpg',
+    photo: './images/justin-jutty-skyberg-field.jpg',
     title: 'Founding Member & Czar of Performance Altering Substances',
     priorYears: [2022, 2023],
     bio: 'Missed 2025–2026 due to injury — returning to the bluffs in 2027.'
   },
   'peter larson': {
-    photo: './images/peter-larson.jpg',
+    photo: './images/peter-larson-field.jpg',
     title: 'Founding Member & Poet Laureate',
     priorYears: [2022, 2023, 2024],
     bio: 'Coined the official Order of the Duffs motto: "SWING BELOW THE BALLS!"'
   },
   'kurt bonham': {
-    photo: './images/kurt-bonham.jpg',
+    photo: './images/kurt-bonham-field.jpg',
     title: 'Founding Member & El Zar del Premio al Bobo',
     priorYears: [2022, 2023],
     bio: ''
