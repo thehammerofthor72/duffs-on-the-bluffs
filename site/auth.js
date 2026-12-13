@@ -237,7 +237,10 @@
         window.firebase.initializeApp(cfg);
       }
       return window.firebase.auth();
-    })();
+    })().catch((err) => {
+      fbReadyPromise = null;
+      throw err;
+    });
     return fbReadyPromise;
   }
 

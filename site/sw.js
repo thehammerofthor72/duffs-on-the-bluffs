@@ -1,4 +1,4 @@
-const CACHE_NAME = 'duffs-pwa-v56';
+const CACHE_NAME = 'duffs-pwa-v57';
 
 const APP_SHELL = [
   './',
@@ -7,7 +7,7 @@ const APP_SHELL = [
   './founders',
   './styles.css?v=50',
   './data/firebase-config.js',
-  './auth.js?v=5',
+  './auth.js?v=6',
   './search.js?v=20',
   './tour.js?v=5',
   './weather.js',
@@ -51,18 +51,18 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   const isSameOrigin = url.origin === self.location.origin;
 
-  // Let the browser handle cross-origin images (YouTube thumbnails, Google profile avatars) natively
-  if (!isSameOrigin && request.destination === 'image') return;
-
-  // Never cache authenticated Firebase / Google Auth requests or URLs carrying auth tokens
-  const isSensitiveAuthRequest =
-    url.searchParams.has('auth') ||
-    url.hostname.endsWith('firebaseio.com') ||
-    url.hostname.endsWith('firebaseapp.com') ||
-    url.hostname.endsWith('googleapis.com');
-  if (isSensitiveAuthRequest) {
-    event.respondWith(fetch(request));
-    return;
+  // Only intercept cross-origin requests for public offline-cached data feeds
+  // (Google Sheets roster & Open-Meteo weather). Let the browser handle all other
+  // third-party requests natively (Firebase Auth/RTDB, gstatic.com SDKs, apis.google.com,
+  // YouTube thumbnails, Google avatars, etc.) without SW connect-src interference.
+  if (!isSameOrigin) {
+    const isOfflineFeed =
+      !url.searchParams.has('auth') && (
+        url.hostname === 'docs.google.com' ||
+        url.hostname === 'api.open-meteo.com' ||
+        url.hostname === 'archive-api.open-meteo.com'
+      );
+    if (!isOfflineFeed) return;
   }
 
   // Same-origin images: stale-while-revalidate for fast loads + offline availability
