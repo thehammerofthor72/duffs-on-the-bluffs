@@ -9,31 +9,31 @@ window.DUFFS_PROFILES = {
     bio: `The man behind the curtain, the Chairman has been the maestro behind Duffs since the start. Custom logos, charter documents, SWAG designs, and now a fully-fledged app are all ways in which he works tirelessly to ensure his fellow Duffs have the time of their lives. An okay golfer, he usually tries to keep it to double digits but has been known to clear 100 from time to time. Watch out, you may even see a birdie here and there!`
   },
   'peter griffin': {
-    photo: './images/peter-griffin-field.jpg',
+    photo: './images/peter-griffin-field-v2.jpg',
     title: 'Founding Member & Czar of Suspicious Score Improvement on the Back 18',
     priorYears: [2022, 2023],
     bio: `Not to be confused with the cartoon character from Rhode Island, this Peter Griffin has been a part of Duffs since its inception. Though he's nearly missed an event here and there due to broken fingers and sprained shoulders, "Bad" Peter has yet to fail to tee it up on the bluffs. A developing yet erratic golfer, he's been known to put up respectable numbers but occasionally finds himself competing for the Lord of the Duffs trophy. Past Duffs highlights include striking a tee marker during the inaugural exhibition round at the 2nd Annual event, causing fits of laughter among his compatriots. Always down for a good time and seems to always find a way to improve his score on the Highlands compared to what he put up on the Lowlands.`
   },
   'doug moll': {
-    photo: './images/doug-moll-field.jpg',
+    photo: './images/doug-moll-field-v2.jpg',
     title: 'Founding Member & Czar of Exotic Libations',
     priorYears: [2022, 2023],
     bio: `A connoisseur of beers from every corner of the country, Doug has earned himself the title of Czar of Exotic Libations. Typically the primary transporter of several Founders in his heavily unmodified Honda Odyssey, you'll see Doug at the exhibition rounds, overnight lodging, and main event as a steadfast participant in all things Duffs. Somewhat erratic off the tee, Doug has been known to stripe drives right down the middle while also wielding a devastating and uninvited two-way miss.`
   },
   'justin skyberg': {
-    photo: './images/justin-jutty-skyberg-field.jpg',
+    photo: './images/justin-jutty-skyberg-field-v2.jpg',
     title: 'Founding Member & Czar of Performance Altering Substances',
     priorYears: [2022, 2023],
     bio: `Jutty was one of the original six Founders that started it all, but has been hampered by several injuries over the years. He missed the last two events due to injury — but is expected to make his triumphant return to the bluffs in 2027. A purveyor of medical-grade victuals and mind-altering concoctions, Jutty holds the title of Czar of Performance Altering (not Enhancing) Substances. We haven't seen his golf game in a while, and he may have to relearn how to swing following some significant surgeries, but the bluffs will bear witness as the prodigal Czar makes his way back to Red Wing.`
   },
   'peter larson': {
-    photo: './images/peter-larson-field.jpg',
+    photo: './images/peter-larson-field-v2.jpg',
     title: 'Founding Member & Poet Laureate',
     priorYears: [2022, 2023, 2024],
     bio: `The Committee-appointed Poet Laureate of the Duffs, "Good" Peter coined the official Order of the Duffs motto: "SWING BELOW THE BALLS!" which originally debuted for the 2nd annual event. Peter has been part of the event from the start, though back and ankle injuries have limited his participation in certain instances. A not-particularly-avid golfer, Duffs typically accounts for approximately 40-60% of the golf Peter plays every year. Though he doesn't golf much outside of Duffs, Peter has never truly been in contention for the Lord of the Duffs trophy, a testament to his natural talent.`
   },
   'kurt bonham': {
-    photo: './images/kurt-bonham-field.jpg',
+    photo: './images/kurt-bonham-field-v2.jpg',
     title: 'Founding Member & El Zar del Premio al Bobo',
     priorYears: [2022, 2023],
     bio: `The furnisher of the booby prizes given out to each Lord of the Duffs, Kurt holds the respected title of Czar of Booby Prizes, or El Zar del Premio al Bobo. Kurt has been a part of Duffs since the beginning, even through a stomach bug that limited his involvement and sent him speeding to the nearest porta potty. A tall, lanky motherfucker, Kurt has been known to absolutely send it at times while absolutely not sending it other times. Kurt competes directly with Doug and Bad Peter to become the first of the three to break 100. Is this the year?`
