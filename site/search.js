@@ -935,7 +935,7 @@
 
     const flyer = document.createElement('img');
     flyer.className = 'scroll-brand-flyer';
-    flyer.src = './images/duffs-logo-440.webp';
+    flyer.src = heroLogo.currentSrc || heroLogo.getAttribute('src') || './images/duffs-logo-1000.webp';
     flyer.alt = '';
     flyer.setAttribute('aria-hidden', 'true');
     document.body.appendChild(flyer);

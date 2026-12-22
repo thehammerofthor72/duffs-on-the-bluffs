@@ -21,7 +21,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=50">
+  <link rel="stylesheet" href="./styles.css?v=57">
 </head>
 <body id="top">
   <a class="skip-link" href="#itinerary">Skip to itinerary</a>
@@ -36,19 +36,17 @@
   <main>
     <section class="hero" aria-labelledby="page-title">
       <figure class="hero-art">
-        <img class="hero-photo" src="./images/duffs-header-640.jpg"
-             srcset="./images/duffs-header-640.jpg 640w, ./images/duffs-header-800.jpg 800w, ./images/duffs-header-1120.jpg 1120w"
-             sizes="(min-width: 960px) 50vw, 100vw"
-             width="1120" height="761" alt="Duffs on the Bluffs golfers gathered outside the clubhouse with the Lord of the Duffs Trophy."
+        <img class="hero-photo" src="./images/bluffs-vista.jpg"
+             width="1600" height="1200" alt="Duffs golfers and carts playing across the fairways beneath the limestone bluffs of Red Wing."
              fetchpriority="high">
-        <img class="duffs-logo" src="./images/duffs-logo-440.webp"
-             srcset="./images/duffs-logo-440.webp 440w, ./images/duffs-logo-560.webp 560w, ./images/duffs-logo-1000.webp 1000w"
-             sizes="(min-width: 960px) 420px, 280px" width="560" height="318" alt="">
       </figure>
       <div class="hero-copy">
         <div class="hero-title">
-          <p class="eyebrow">Sixth Annual</p>
-          <h1 id="page-title">Duffs on the Bluffs <span>Invitational</span></h1>
+          <h1 id="page-title" class="hero-brand-heading">
+            <span class="sr-only">Duffs on the Bluffs Invitational</span>
+            <img class="duffs-logo" src="./images/duffs-logo-1000.webp"
+                 width="1000" height="568" alt="Duffs on the Bluffs Invitational">
+          </h1>
           <div class="hero-date-row">
             <p class="hero-date"><time datetime="2027-05-23">May 23</time>–<time datetime="2027-05-24">24, 2027</time></p>
             <span id="hero-countdown" class="hero-countdown" hidden></span>
@@ -789,6 +787,19 @@
         </article>
       </section>
     </div>
+
+    <section class="charter-vista" aria-label="Hole 17 at The Highlands">
+      <img class="charter-vista-photo" src="./images/hole-seventeen.jpg" width="1600" height="1205" alt="Teeing off from the elevated bluffs on Hole 17 at The Highlands, looking straight down to the valley green below." loading="lazy">
+      <div class="charter-vista-bar">
+        <div class="container charter-vista-inner">
+          <div class="charter-vista-copy">
+            <p class="eyebrow">The Highlands · Hole 17</p>
+            <p class="charter-vista-line">See you on the bluffs &mdash; May 23&ndash;24, 2027.</p>
+          </div>
+          <a class="charter-vista-btn" href="./attendees.html">View the 2027 Field &rarr;</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <dialog id="course-lightbox" class="lightbox" aria-label="Course photo viewer">
@@ -824,7 +835,7 @@
   <script src="./weather.js" defer></script>
   <script src="./charter.js?v=11" defer></script>
   <script src="./pwa.js?v=2" defer></script>
-  <script src="./search.js?v=20" defer></script>
+  <script src="./search.js?v=21" defer></script>
   <script src="./tour.js?v=5" defer></script>
 </body>
 </html>
