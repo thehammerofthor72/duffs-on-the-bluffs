@@ -2176,7 +2176,20 @@
 
   loadHoleDraft();
   bindEvents();
+  const urlParams = new URLSearchParams(window.location.search);
+  const hashTab = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+  const requestedTab = (urlParams.get('tab') || hashTab || '').toLowerCase();
+  if (urlParams.get('scope') === 'exhibition') {
+    state.boardScope = 'exhibition';
+    state.liveSort = 'low';
+  } else if (urlParams.get('scope') === 'main') {
+    state.boardScope = 'main';
+    state.liveSort = 'lord';
+  }
+  const initialTab = (requestedTab === 'leaderboard' || requestedTab === 'board')
+    ? 'board'
+    : (['gps', 'score', 'tees'].includes(requestedTab) ? requestedTab : (state.activeTab || 'gps'));
   renderAll();
-  selectTab(state.activeTab || 'gps');
+  selectTab(initialTab);
   initLiveSync();
 })();

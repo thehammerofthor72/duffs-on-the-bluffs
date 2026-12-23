@@ -8,8 +8,8 @@
   <meta property="og:site_name" content="Duffs on the Bluffs Invitational">
   <meta property="og:title" content="Duffs on the Bluffs Invitational | 2027 Trip Charter">
   <meta property="og:description" content="Sixth Annual trip charter for May 23–24, 2027 in Red Wing, Minnesota — itinerary, courses, live weather, and essentials.">
-  <meta property="og:url" content="https://duffs.apperly.dev/">
-  <meta property="og:image" content="https://duffs.apperly.dev/images/duffs-header-1120.jpg">
+  <meta property="og:url" content="https://duffs.app/">
+  <meta property="og:image" content="https://duffs.app/images/duffs-header-1120.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#12382b" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c241c" media="(prefers-color-scheme: dark)">
@@ -21,7 +21,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=39">
+  <link rel="stylesheet" href="./styles.css?v=59">
 </head>
 <body id="top">
   <a class="skip-link" href="#itinerary">Skip to itinerary</a>
@@ -34,21 +34,39 @@
   </header>
 
   <main>
+    <section id="live-ticker" class="live-ticker" aria-label="Live tournament leaderboard ticker">
+      <div class="ticker-badge" aria-live="polite">
+        <span class="ticker-dot" data-ticker-dot aria-hidden="true"></span>
+        <span class="ticker-badge-copy">
+          <strong data-ticker-state>LIVE</strong>
+          <small data-ticker-sub>Lord of the Duffs</small>
+        </span>
+      </div>
+      <button type="button" class="ticker-arrow ticker-arrow-prev" data-ticker-prev aria-label="Scroll leaderboard left">&lsaquo;</button>
+      <div class="ticker-viewport" data-ticker-viewport>
+        <div class="ticker-track" data-ticker-track></div>
+      </div>
+      <button type="button" class="ticker-arrow ticker-arrow-next" data-ticker-next aria-label="Scroll leaderboard right">&rsaquo;</button>
+      <a class="ticker-cta" data-ticker-cta href="./play.html#leaderboard">
+        <span class="ticker-cta-full">Live Leaderboard</span>
+        <span class="ticker-cta-short">Leaderboard</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+
     <section class="hero" aria-labelledby="page-title">
       <figure class="hero-art">
-        <img class="hero-photo" src="./images/duffs-header-640.jpg"
-             srcset="./images/duffs-header-640.jpg 640w, ./images/duffs-header-800.jpg 800w, ./images/duffs-header-1120.jpg 1120w"
-             sizes="(min-width: 960px) 50vw, 100vw"
-             width="1120" height="761" alt="Duffs on the Bluffs golfers gathered outside the clubhouse with the Lord of the Duffs Trophy."
+        <img class="hero-photo" src="./images/bluffs-vista.jpg"
+             width="1600" height="1200" alt="Duffs golfers and carts playing across the fairways beneath the limestone bluffs of Red Wing."
              fetchpriority="high">
-        <img class="duffs-logo" src="./images/duffs-logo-440.webp"
-             srcset="./images/duffs-logo-440.webp 440w, ./images/duffs-logo-560.webp 560w, ./images/duffs-logo-1000.webp 1000w"
-             sizes="(min-width: 960px) 420px, 280px" width="560" height="318" alt="">
       </figure>
       <div class="hero-copy">
         <div class="hero-title">
-          <p class="eyebrow">Sixth Annual</p>
-          <h1 id="page-title">Duffs on the Bluffs <span>Invitational</span></h1>
+          <h1 id="page-title" class="hero-brand-heading">
+            <span class="sr-only">Duffs on the Bluffs Invitational</span>
+            <img class="duffs-logo" src="./images/duffs-logo-1000.webp"
+                 width="1000" height="568" alt="Duffs on the Bluffs Invitational">
+          </h1>
           <div class="hero-date-row">
             <p class="hero-date"><time datetime="2027-05-23">May 23</time>–<time datetime="2027-05-24">24, 2027</time></p>
             <span id="hero-countdown" class="hero-countdown" hidden></span>
@@ -89,9 +107,9 @@
       <div class="container section-pad" id="itinerary">
         <div class="itinerary-head">
           <h2>Trip Itinerary</h2>
-          <a class="cal-btn" href="./duffs-2027.ics" download="duffs-on-the-bluffs-2027.ics">
+          <a class="cal-btn" href="./duffs-2027.ics?v=2" download="duffs-on-the-bluffs-2027.ics">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16" y1="3" x2="16" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="3" x2="8" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
-            Add to Calendar
+            Mark Your Calendar
           </a>
         </div>
         <div class="day-grid">
@@ -103,6 +121,7 @@
             <ol class="agenda">
               <li><span class="agenda-time">Afternoon</span><a href="#exhibition">Exhibition Round</a></li>
               <li><span class="agenda-time">Evening</span><a href="#banquet">The Duffs Banquet</a></li>
+              <li><span class="agenda-time">After Dinner</span><a href="#festivities">Duffs After Dark</a></li>
             </ol>
           </article>
           <article class="day">
@@ -112,7 +131,7 @@
             </header>
             <ol class="agenda">
               <li><span class="agenda-time">Morning</span><a href="#lowlands">Round 1 · The Lowlands</a></li>
-              <li><span class="agenda-time">Between rounds</span><a href="#lunch">Clubhouse lunch</a></li>
+              <li><span class="agenda-time">Between rounds</span><a href="#lunch">Clubhouse Lunch</a></li>
               <li><span class="agenda-time">Afternoon</span><a href="#highlands">Round 2 · The Highlands</a></li>
               <li><span class="agenda-time">Evening</span><a href="#monday-dinner">Monday Night Dinner (Optional)</a></li>
             </ol>
@@ -132,29 +151,42 @@
 
         <div class="main-event-flow pre-game-flow">
           <article class="panel round-panel exhibition-combined" id="exhibition">
-            <div class="exhibition-main">
+            <div class="exhibition-main" data-course-tabs="rwgc">
               <p class="eyebrow">Afternoon · Red Wing Golf Course</p>
               <h3>Exhibition Round</h3>
-              <p class="round-intro">An opportunity to hone your game, or just squeeze more golf into the trip! This is a fun, challenging course.</p>
-              <dl class="course-stats">
-                <div><dt>Par</dt><dd>71</dd></div>
-                <div><dt>Tees</dt><dd>White</dd></div>
-                <div><dt>Length</dt><dd>5,848 yd</dd></div>
-                <div><dt>Rating</dt><dd>71.7</dd></div>
-                <div><dt>Slope</dt><dd>132</dd></div>
-              </dl>
-              <div class="facts">
-                <p><strong>$34</strong> 18-hole Greens Fee (including cart!)</p>
-                <div class="fact-label weather-slot" data-weather-date="2027-05-23" data-weather-typical="Typical late May: ~71° / 50°F"><strong>Forecast</strong> <span class="weather-compact">Typical late May: ~71° / 50°F · Live forecast opens May 8</span></div>
+              <div class="course-tabs" role="tablist" aria-label="Red Wing Golf Course details">
+                <button type="button" class="course-tab is-active" role="tab" aria-selected="true" data-course-tab="specs">Course Specs</button>
+                <button type="button" class="course-tab" role="tab" aria-selected="false" data-course-tab="history">History</button>
+                <button type="button" class="course-tab" role="tab" aria-selected="false" data-course-tab="photos">Photos <span class="course-tab-count">4</span></button>
               </div>
-              <ul class="link-list">
-                <li><a href="https://www.redwinggolfcourse.com/">Website</a></li>
-                <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Red%20Wing%20Golf%20Course%2C%20Red%20Wing%20MN">Directions</a></li>
-                <li><a href="https://www.redwinggolfcourse.com/scorecard">Scorecard</a></li>
-              </ul>
-              <div class="round-tee-times">
-                <h4>Tee times</h4>
-                <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+              <div class="course-tab-panel" data-course-panel="specs" role="tabpanel">
+                <p class="round-intro">An opportunity to hone your game, or just squeeze more golf into the trip! This is a fun, challenging course.</p>
+                <dl class="course-stats">
+                  <div><dt>Par</dt><dd>71</dd></div>
+                  <div><dt>Tees</dt><dd>White</dd></div>
+                  <div><dt>Length</dt><dd>5,848 yd</dd></div>
+                  <div><dt>Rating</dt><dd>71.7</dd></div>
+                  <div><dt>Slope</dt><dd>132</dd></div>
+                </dl>
+                <div class="facts">
+                  <p><strong>$34</strong> 18-hole Greens Fee (including cart!)</p>
+                  <div class="fact-label weather-slot" data-weather-date="2027-05-23" data-weather-typical="Typical late May: ~71° / 50°F"><strong>Forecast</strong> <span class="weather-compact">Typical late May: ~71° / 50°F · Live forecast opens May 8</span></div>
+                </div>
+                <ul class="link-list">
+                  <li><a href="https://www.redwinggolfcourse.com/" target="_blank" rel="noopener">Website</a></li>
+                  <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Red%20Wing%20Golf%20Course%2C%20Red%20Wing%20MN" target="_blank" rel="noopener">Directions</a></li>
+                  <li><button type="button" data-open-scorecard="rwgc">Scorecard</button></li>
+                </ul>
+              </div>
+              <div class="course-tab-panel course-history-panel" data-course-panel="history" role="tabpanel" hidden>
+                <p class="course-history-meta">Est. 1915 · Reworked by Joel Goldstrand (1989)</p>
+                <p>Red Wing Golf Course has been part of Minnesota golf for more than a century. Local golfers were already playing around 1912, and the club opened for business in 1915. That was early enough that, by one account, only about nine other courses in the state were open at the time. The course sits on land that once included the Lutheran Seminary for Girls and the Simmons family’s pasture. Its early pro was Harry Turpie, a St. Andrews native who had finished eighth in the U.S. Open twice. Around 1915–16 he came over from Red Wing to lay out the first nine at Rochester Golf &amp; Country Club.</p>
+                <p>The course has also come through some hard years. The “great fire of 1960” destroyed the clubhouse, and a new one was built a few years later. Don Herfort revised the course in the 1970s, and Joel Goldstrand reworked and expanded it into its current 18-hole layout in 1989. Goldstrand’s new holes are Nos. 8, 9 and 13 through 16. The other twelve have been played since 1915.</p>
+                <p>The course goes through bluff country, with oaks and pines, big elevation changes and sandstone bluffs. It’s only about 6,200 yards, but its rating is 73.4 and its slope 134, which makes it one of the state’s best examples of a short course that plays long. Accuracy beats power here, and the greens are quick and full of contour. It was once the private Red Wing Country Club. Today it’s public, and the newer owners have reinvested in the property, adding the Skyroom event center and the Walsh House, a Victorian home next to the 18th green that rents to golf groups.</p>
+              </div>
+              <div class="course-tab-panel course-photos-panel" data-course-panel="photos" role="tabpanel" hidden>
+                <div class="course-photo-grid" data-course-gallery="rwgc"></div>
+                <p class="course-photos-foot">From the shared Duffs albums · Tap any photo to enlarge · <a href="./history.html#photos">Full Photo Archive &rarr;</a></p>
               </div>
             </div>
             <div class="exhibition-side">
@@ -176,6 +208,10 @@
                 </div>
               </div>
             </div>
+            <div class="round-tee-times">
+              <h4>Tee times</h4>
+              <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+            </div>
             <div class="exhibition-roster" id="exhibition-roster" aria-live="polite">
               <div class="exhibition-roster-head">
                 <div class="exhibition-roster-title">
@@ -190,19 +226,103 @@
             </div>
           </article>
 
-          <section class="meal" id="banquet">
-            <p class="eyebrow">Evening</p>
+          <section class="meal banquet-card" id="banquet">
+            <p class="eyebrow">Evening · Venue TBD (Depends on Lodging)</p>
             <h3>The Duffs Banquet</h3>
-            <dl class="banquet-facts">
-              <div><dt>When</dt><dd>Sunday evening following the Exhibition Rounds</dd></div>
-              <div><dt>Venue</dt><dd>Depends on lodging</dd></div>
-            </dl>
-            <p>We will either do a potluck-style meal or go to a restaurant, depending on where we stay and how many Duffs are staying the night.</p>
+            <p class="banquet-intro">Sunday evening following the Exhibition Round — we’ll either head out to a Red Wing restaurant or host a cabin potluck depending on where we stay and final overnight headcount.</p>
+
+            <div class="banquet-split">
+              <div class="banquet-col banquet-col-restaurants">
+                <div class="banquet-col-head">
+                  <span class="banquet-opt-pill">Option A · Dining Out</span>
+                  <h4>Red Wing Restaurant Contenders</h4>
+                </div>
+                <ul class="banquet-rest-list" role="list">
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Kelly’s Taphouse Bar &amp; Grill</strong>
+                      <span>Sports bar &amp; grill · burgers, wings &amp; pizzas</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://kellystaphouse.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Kelly%27s+Taphouse+Bar+%26+Grill+1530+Old+W+Main+St+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Red Wing Barrel House</strong>
+                      <span>Historic downtown 21+ spot · specialty pizzas &amp; paninis</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://redwingbarrelhouse.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Red+Wing+Barrel+House+223+Main+St+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>The Smokin’ Oak Rotisserie &amp; Grill</strong>
+                      <span>Wood-fired steaks, BBQ ribs, brisket &amp; rotisserie</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://thesmokinoak.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Smokin%27+Oak+Rotisserie+%26+Grill+4243+Hwy+61+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Bayside Saloon &amp; Grill</strong>
+                      <span>Steaks, burgers, fried walleye &amp; cocktails</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Bayside+Saloon+%26+Grill+1516+Old+W+Main+St+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Rancho Loco Grill &amp; Bar</strong>
+                      <span>Mexican grill · fajitas, nachos &amp; margaritas</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://rancholocorestaurant.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Rancho+Loco+Grill+%26+Bar+240+Harrison+St+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Fiesta Mexicana</strong>
+                      <span>Classic Mexican platters, burritos &amp; tacos</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://fiestamexrest.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Fiesta+Mexicana+2918+N+Service+Dr+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="banquet-col banquet-col-potluck">
+                <div class="banquet-col-head">
+                  <span class="banquet-opt-pill is-gold">Option B · Staying In</span>
+                  <h4>Cabin Potluck Feast</h4>
+                </div>
+                <p>If we lock in River Pools Cabin or Birchwood Acres, we can fire up the kitchen and outdoor grill for a laid-back Sunday night feast right at the lodge.</p>
+                <ul class="banquet-potluck-points">
+                  <li>Everyone staying overnight claims a category: main dish, side, appetizer, drinks, dessert, or supplies</li>
+                  <li>Coordinated ahead of time so we don’t accidentally end up with eight bags of tortilla chips</li>
+                  <li>Easy transition straight into <strong>Duffs After Dark</strong> without anyone needing to drive</li>
+                </ul>
+                <div class="banquet-potluck-note">
+                  <span class="banquet-feature-tag">In-App Signup Ready</span>
+                  <p>If we choose the potluck route, a live <strong>Banquet Potluck Signup</strong> tab will activate right here in the Duffs app (on <strong>The Field</strong> page) so overnight Duffs can claim dishes and see the menu update in real time.</p>
+                </div>
+              </div>
+            </div>
           </section>
 
           <section class="meal activities-panel" id="festivities">
             <p class="eyebrow">After Dinner</p>
-            <h3>Sunday Evening After-Dinner Festivities</h3>
+            <h3>Duffs After Dark</h3>
+            <p class="festivities-sub">Sunday Evening Festivities</p>
             <ul class="activities">
               <li>Libations and victuals</li>
               <li>Video games</li>
@@ -217,6 +337,7 @@
               <li>Rapscallionism</li>
               <li>Codswallop</li>
               <li>Razzmatazz</li>
+              <li>Skulduggery</li>
               <li>General tomfoolery</li>
             </ul>
           </section>
@@ -244,39 +365,125 @@
             <div class="fact-label weather-slot" data-weather-date="2027-05-24" data-weather-typical="Typical late May: ~71° / 50°F"><strong>Forecast</strong> <span class="weather-compact">Typical late May: ~71° / 50°F · Live forecast opens May 9</span></div>
           </div>
           <ul class="link-list">
-            <li><a href="https://www.golfredwing.com/">Website</a></li>
-            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Mississippi%20National%20Golf%20Links%2C%20Red%20Wing%20MN">Directions</a></li>
-            <li><a href="https://www.golfredwing.com/scorecards">Scorecards</a></li>
+            <li><a href="https://www.golfredwing.com/" target="_blank" rel="noopener">Website</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Mississippi%20National%20Golf%20Links%2C%20Red%20Wing%20MN" target="_blank" rel="noopener">Directions</a></li>
+            <li><button type="button" data-open-scorecard="lowlands">Scorecards</button></li>
           </ul>
         </article>
 
         <div class="main-event-flow">
-          <section class="meal" id="breakfast">
+          <section class="meal banquet-card" id="breakfast">
+            <p class="eyebrow">Early Morning · Before Round 1</p>
             <h3>Breakfast Options</h3>
-            <ul>
-              <li>Pack stuff to eat at the cabin</li>
-              <li>Caribou Coffee (opens at 6 AM)</li>
-              <li>Bev’s Cafe (opens at 5 AM) — a few of us went here the 2nd year, standard greasy spoon fare</li>
-            </ul>
+            <p class="banquet-intro">Fuel up before tackling 36 holes at Mississippi National — grab coffee or a sit-down breakfast in Red Wing, or keep it easy at lodging.</p>
+
+            <div class="banquet-split">
+              <div class="banquet-col banquet-col-restaurants">
+                <div class="banquet-col-head">
+                  <span class="banquet-opt-pill">Option A · In Town</span>
+                  <h4>Red Wing Breakfast Spots</h4>
+                </div>
+                <ul class="banquet-rest-list" role="list">
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Caribou Coffee</strong>
+                      <span>Coffee, espresso &amp; breakfast sandwiches · opens 5–6 AM</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://www.cariboucoffee.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Caribou+Coffee+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Bev’s Cafe</strong>
+                      <span>Classic greasy spoon from Year 2 · check Monday hours</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://www.bevscafe.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Bev%27s+Cafe+221+Bush+St+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Mandy’s Coffee &amp; Café</strong>
+                      <span>Downtown espresso, hot breakfast &amp; pastries · opens 7 AM Mon</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://www.mandyscafe.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Mandy%27s+Coffee+%26+Cafe+419+W+3rd+St+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Perkins Restaurant &amp; Bakery</strong>
+                      <span>Full sit-down diner breakfast &amp; bakery · opens 6 AM</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://www.perkinsrestaurants.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Perkins+812+Withers+Harbor+Dr+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                  <li class="banquet-rest-item">
+                    <div class="banquet-rest-copy">
+                      <strong>Kwik Trip</strong>
+                      <span>Open 24 hrs · hot breakfast sandwiches, Glazers &amp; coffee</span>
+                    </div>
+                    <div class="banquet-rest-links">
+                      <a href="https://www.kwiktrip.com/" target="_blank" rel="noopener">Site</a>
+                      <a href="https://www.google.com/maps/search/?api=1&amp;query=Kwik+Trip+Red+Wing+MN" target="_blank" rel="noopener">Map</a>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="banquet-col banquet-col-potluck">
+                <div class="banquet-col-head">
+                  <span class="banquet-opt-pill is-gold">Option B · At Lodging</span>
+                  <h4>Pack Breakfast for the Cabin</h4>
+                </div>
+                <p>Prefer a slower morning before teeing off on The Lowlands? Bring your own breakfast staples and fuel up right at the lodge before heading to the course.</p>
+                <ul class="banquet-potluck-points">
+                  <li>Easy grab-and-go options like bagels, breakfast burritos, fruit, protein bars, or cabin coffee</li>
+                  <li>Full kitchen available if we lock in <strong>River Pools Cabin</strong> or <strong>Birchwood Acres</strong></li>
+                  <li>If we stay at <strong>Country Inn &amp; Suites</strong>, free hot breakfast is included right downstairs</li>
+                  <li>Extra 20 minutes of sleep after <strong>Duffs After Dark</strong></li>
+                </ul>
+              </div>
+            </div>
           </section>
 
           <article class="panel round-panel" id="lowlands">
-            <div>
+            <div class="course-main" data-course-tabs="lowlands">
               <p class="eyebrow">Round 1 · Starting Course</p>
               <h3>The Lowlands</h3>
-              <dl class="course-stats">
-                <div><dt>Par</dt><dd>71</dd></div>
-                <div><dt>Tees</dt><dd>White</dd></div>
-                <div><dt>Length</dt><dd>6,195 yd</dd></div>
-                <div><dt>Rating</dt><dd>70.2</dd></div>
-                <div><dt>Slope</dt><dd>130</dd></div>
-              </dl>
-              <ul class="link-list">
-                <li><a href="https://course.bluegolf.com/bluegolf/course/course/mississippinatlglink/holemap.htm">Hole map</a></li>
-              </ul>
-              <div class="round-tee-times">
-                <h4>Tee times</h4>
-                <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+              <div class="course-tabs" role="tablist" aria-label="The Lowlands course details">
+                <button type="button" class="course-tab is-active" role="tab" aria-selected="true" data-course-tab="specs">Course Specs</button>
+                <button type="button" class="course-tab" role="tab" aria-selected="false" data-course-tab="history">History</button>
+                <button type="button" class="course-tab" role="tab" aria-selected="false" data-course-tab="photos">Photos <span class="course-tab-count">4</span></button>
+              </div>
+              <div class="course-tab-panel" data-course-panel="specs" role="tabpanel">
+                <dl class="course-stats">
+                  <div><dt>Par</dt><dd>71</dd></div>
+                  <div><dt>Tees</dt><dd>White</dd></div>
+                  <div><dt>Length</dt><dd>6,195 yd</dd></div>
+                  <div><dt>Rating</dt><dd>70.2</dd></div>
+                  <div><dt>Slope</dt><dd>130</dd></div>
+                </dl>
+                <ul class="link-list">
+                  <li><a href="https://course.bluegolf.com/bluegolf/course/course/mississippinatlglink/holemap.htm" target="_blank" rel="noopener">Hole map</a></li>
+                  <li><button type="button" data-open-scorecard="lowlands">Scorecard</button></li>
+                </ul>
+              </div>
+              <div class="course-tab-panel course-history-panel" data-course-panel="history" role="tabpanel" hidden>
+                <p class="course-history-meta">Est. 1986 · Designed by Gordon Cunningham</p>
+                <p>The Lowlands is the original course at Mississippi National Golf Links, Red Wing’s public, city-owned 36-hole complex in the Mississippi River bluff country. Before it opened in 1986, Red Wing’s only golf was the private Red Wing Country Club. The city built Mississippi National to change that. Gordon Cunningham designed the course, and Tee Times Press compares its traditional feel to Seth Raynor’s style. It’s par 71 at 6,489 yards from the blue tees, with rolling fairways, large greens and six par 3s.</p>
+                <p>Local businesses have left their mark. Red Wing Shoes sponsors the tee sign on the 405-yard opening hole, and the fairway on the 540-yard second was donated by USG, whose plant sits off to the left.</p>
+                <p>The complex nearly went under during the golf downturn. When the original operator dropped its lease, the course went back to the city and sat idle for 2013. Local golfers formed the volunteer Red Wing Municipal Golf Corp., raised working capital and reopened it. It has since hosted U.S. Senior Open and U.S. Amateur qualifying, as well as the Minnesota PGA Section Championship.</p>
+              </div>
+              <div class="course-tab-panel course-photos-panel" data-course-panel="photos" role="tabpanel" hidden>
+                <div class="course-photo-grid" data-course-gallery="lowlands"></div>
+                <p class="course-photos-foot">From the shared Duffs albums · Tap any photo to enlarge · <a href="./history.html#photos">Full Photo Archive &rarr;</a></p>
               </div>
             </div>
             <div class="round-video">
@@ -293,30 +500,51 @@
                 </a>
               </div>
             </div>
+            <div class="round-tee-times">
+              <h4>Tee times</h4>
+              <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+            </div>
           </article>
 
           <section class="meal" id="lunch">
+            <p class="eyebrow">Between Rounds · Mississippi National Clubhouse</p>
             <h3>Clubhouse Lunch</h3>
-            <p>Between rounds, we will break for quick clubhouse lunch. There will be a lunch special again this year!</p>
+            <p>Between Round 1 and Round 2, we’ll break for a quick clubhouse lunch. There will be a lunch special again this year &mdash; usually a <strong>burger with fries for $10</strong>!</p>
+            <figure class="meal-photo">
+              <img src="./images/clubhouse-lunch.jpg" width="1024" height="234" alt="Duffs seated around tables enjoying lunch and cold drinks inside the Mississippi National clubhouse between rounds." loading="lazy">
+            </figure>
           </section>
 
           <article class="panel round-panel" id="highlands">
-            <div>
+            <div class="course-main" data-course-tabs="highlands">
               <p class="eyebrow">Round 2 · Finishing Course</p>
               <h3>The Highlands</h3>
-              <dl class="course-stats">
-                <div><dt>Par</dt><dd>71</dd></div>
-                <div><dt>Tees</dt><dd>White</dd></div>
-                <div><dt>Length</dt><dd>5,931 yd</dd></div>
-                <div><dt>Rating</dt><dd>69.1</dd></div>
-                <div><dt>Slope</dt><dd>126</dd></div>
-              </dl>
-              <ul class="link-list">
-                <li><a href="https://course.bluegolf.com/bluegolf/course/course/mississippinatlglhighland/holemap.htm">Hole map</a></li>
-              </ul>
-              <div class="round-tee-times">
-                <h4>Tee times</h4>
-                <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+              <div class="course-tabs" role="tablist" aria-label="The Highlands course details">
+                <button type="button" class="course-tab is-active" role="tab" aria-selected="true" data-course-tab="specs">Course Specs</button>
+                <button type="button" class="course-tab" role="tab" aria-selected="false" data-course-tab="history">History</button>
+                <button type="button" class="course-tab" role="tab" aria-selected="false" data-course-tab="photos">Photos <span class="course-tab-count">4</span></button>
+              </div>
+              <div class="course-tab-panel" data-course-panel="specs" role="tabpanel">
+                <dl class="course-stats">
+                  <div><dt>Par</dt><dd>71</dd></div>
+                  <div><dt>Tees</dt><dd>White</dd></div>
+                  <div><dt>Length</dt><dd>5,931 yd</dd></div>
+                  <div><dt>Rating</dt><dd>69.1</dd></div>
+                  <div><dt>Slope</dt><dd>126</dd></div>
+                </dl>
+                <ul class="link-list">
+                  <li><a href="https://course.bluegolf.com/bluegolf/course/course/mississippinatlglhighland/holemap.htm" target="_blank" rel="noopener">Hole map</a></li>
+                  <li><button type="button" data-open-scorecard="highlands">Scorecard</button></li>
+                </ul>
+              </div>
+              <div class="course-tab-panel course-history-panel" data-course-panel="history" role="tabpanel" hidden>
+                <p class="course-history-meta">Completed 1999 · Designed by Gordon Cunningham</p>
+                <p>The Highlands sits on the bluffs above the Lowlands. Its first nine opened a few years after the Lowlands, and the second nine was added in 1999. Gordon Cunningham is credited here too.</p>
+                <p>It’s the shorter of the two courses, par 71 at 6,282 yards, but Tee Times Press calls it the trickier, more visually demanding one. Elevation changes and tight angles reward course knowledge, and the views are the main attraction. From up top, you can see historic downtown Red Wing to the north and Lake Pepin to the south.</p>
+              </div>
+              <div class="course-tab-panel course-photos-panel" data-course-panel="photos" role="tabpanel" hidden>
+                <div class="course-photo-grid" data-course-gallery="highlands"></div>
+                <p class="course-photos-foot">From the shared Duffs albums · Tap any photo to enlarge · <a href="./history.html#photos">Full Photo Archive &rarr;</a></p>
               </div>
             </div>
             <div class="round-video">
@@ -333,6 +561,10 @@
                 </a>
               </div>
             </div>
+            <div class="round-tee-times">
+              <h4>Tee times</h4>
+              <p class="tee-times-tbd"><span>TBD</span> Booked in early spring</p>
+            </div>
           </article>
 
           <section class="meal" id="monday-dinner">
@@ -348,7 +580,7 @@
           </section>
           <section class="panel" id="squabbit">
             <h3>Live Scoring, Golf GPS &amp; Leaderboard</h3>
-            <p>You heard that right: live scoring, right here, in the Duffs app! Built-in <strong>in-app live scoring</strong>, 54-hole interactive Golf GPS, live leaderboards, and real-time Bluffs Wire alerts — no separate Squabbit app required.</p>
+            <p><strong>You heard that right: live scoring, right here, in the Duffs app!</strong> Built-in <strong>in-app live scoring</strong>, 54-hole interactive Golf GPS, live leaderboards, and real-time Bluffs Wire alerts &mdash; no separate Squabbit app required.</p>
             <p>Claim your foursome tee time, track strokes, putts, and lost balls, and follow the chase for Lord of the Duffs live.</p>
             <p class="live-scoring-cta-wrap"><a class="live-scoring-cta" href="./play.html">Open Live Scoring &amp; GPS &rarr;</a></p>
           </section>
@@ -359,13 +591,13 @@
         <div class="section-heading"><h2>What’s at Stake</h2></div>
         <div class="stakes-grid">
           <figure class="trophy-photo">
-            <img src="./images/lord-of-the-duffs-trophy.jpg" width="760" height="760" alt="The traveling Lord of the Duffs Trophy: a vintage iron buried in rough grass behind a golf ball atop a live-edge birch slice." loading="lazy">
+            <img src="./images/lord-of-the-duffs-trophy-iso.jpg" width="760" height="760" alt="The traveling Lord of the Duffs Trophy: a vintage iron buried in rough grass behind a golf ball atop a live-edge birch slice." loading="lazy">
           </figure>
           <div class="stakes-copy">
             <article>
               <h3>The Lord of the Duffs Trophy</h3>
               <p>Traveling trophy awarded to the individual with the <strong>highest cumulative score</strong> between both rounds.</p>
-              <p>Coupled with the Lord of the Duffs trophy is a booby prize furnished by our fellow Duff and Czar of Booby Prizes, Kurt Bonham. Last year’s prize was a funky hinged golf club and a vintage Taco Bell headcover.</p>
+              <p>Coupled with the Lord of the Duffs trophy is a booby prize furnished by our fellow Duff and El Zar del Premio al Bobo, Kurt Bonham. Last year’s prize was a funky hinged golf club and a vintage Taco Bell headcover.</p>
             </article>
             <article>
               <h3>The Duffle Pig</h3>
@@ -461,11 +693,19 @@
       </div>
 
       <section class="charter-section" id="lodging">
-        <div class="section-heading">
+        <div class="section-heading lodging-heading">
           <div>
             <p class="eyebrow">Overnight Options · Pending 2027 Headcount</p>
             <h2>Lodging</h2>
           </div>
+          <a class="lodging-counter" id="lodging-counter" href="./attendees.html#payments" aria-live="polite">
+            <span class="lodging-counter-num" id="lodging-counter-num">&mdash;</span>
+            <span class="lodging-counter-copy">
+              <span class="lodging-counter-eyebrow">Current Count</span>
+              <strong class="lodging-counter-label" id="lodging-counter-label">Duffs Staying Overnight</strong>
+              <span class="lodging-counter-sub" id="lodging-counter-sub">Loading headcount&hellip;</span>
+            </span>
+          </a>
         </div>
 
         <p class="intro">Final lodging is TBD and depends on how many Duffs stay overnight in Red Wing. Here are the three options we’re weighing once headcount locks in:</p>
@@ -474,7 +714,10 @@
           <article class="panel lodging-card">
             <div class="lodging-photo">
               <img src="./images/lodging-riverpools.jpg" width="800" height="533" alt="Indoor heated pool, 16-foot theater screen, and lounge inside River Pools Cabin in Maiden Rock, Wisconsin." loading="lazy">
-              <span class="lodging-cap-badge">Sleeps up to 16</span>
+              <span class="lodging-cap-badge lodging-cap-meter" data-lodging-cap="16">
+                <span class="lodging-cap-fill" aria-hidden="true"></span>
+                <span class="lodging-cap-text">Sleeps up to 16</span>
+              </span>
             </div>
             <div class="lodging-body">
               <div class="lodging-meta">
@@ -501,7 +744,10 @@
           <article class="panel lodging-card">
             <div class="lodging-photo">
               <img src="./images/lodging-birchwood.jpg" width="800" height="533" alt="Sun-filled great room overlooking Lake Pepin at Birchwood Acres in Stockholm, Wisconsin." loading="lazy">
-              <span class="lodging-cap-badge">Sleeps up to 20</span>
+              <span class="lodging-cap-badge lodging-cap-meter" data-lodging-cap="20">
+                <span class="lodging-cap-fill" aria-hidden="true"></span>
+                <span class="lodging-cap-text">Sleeps up to 20</span>
+              </span>
             </div>
             <div class="lodging-body">
               <div class="lodging-meta">
@@ -562,7 +808,37 @@
         </article>
       </section>
     </div>
+
+    <section class="charter-vista" aria-label="Hole 17 at The Highlands">
+      <img class="charter-vista-photo" src="./images/hole-seventeen.jpg" width="1600" height="1205" alt="Teeing off from the elevated bluffs on Hole 17 at The Highlands, looking straight down to the valley green below." loading="lazy">
+      <div class="charter-vista-bar">
+        <div class="container charter-vista-inner">
+          <div class="charter-vista-copy">
+            <p class="eyebrow">The Highlands · Hole 17</p>
+            <p class="charter-vista-line">See you on the bluffs &mdash; May 23&ndash;24, 2027.</p>
+          </div>
+          <a class="charter-vista-btn" href="./attendees.html">View the 2027 Field &rarr;</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <dialog id="course-lightbox" class="lightbox" aria-label="Course photo viewer">
+    <div class="lightbox-frame">
+      <button type="button" class="lightbox-close" id="course-lightbox-close" aria-label="Close photo">&times;</button>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="course-lightbox-prev" aria-label="Previous photo">&lsaquo;</button>
+        <img id="course-lightbox-img" src="" alt="">
+        <button type="button" class="lightbox-nav lightbox-next" id="course-lightbox-next" aria-label="Next photo">&rsaquo;</button>
+      </div>
+      <div class="lightbox-bar">
+        <p id="course-lightbox-caption"></p>
+        <a id="course-lightbox-album" class="lightbox-album-link" href="#" target="_blank" rel="noopener" hidden>Open Full Album &nearr;</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="course-scorecard-modal" class="sc-modal" aria-label="Course scorecard"></dialog>
 
   <footer class="site-footer">
     <div class="container">
@@ -575,10 +851,13 @@
       </div>
     </div>
   </footer>
+  <script src="./data/firebase-config.js" defer></script>
+  <script src="./live-ticker.js?v=2" defer></script>
+  <script src="./auth.js?v=6" defer></script>
   <script src="./weather.js" defer></script>
-  <script src="./charter.js?v=4" defer></script>
+  <script src="./charter.js?v=11" defer></script>
   <script src="./pwa.js?v=2" defer></script>
-  <script src="./search.js?v=13" defer></script>
-  <script src="./tour.js?v=3" defer></script>
+  <script src="./search.js?v=22" defer></script>
+  <script src="./tour.js?v=5" defer></script>
 </body>
 </html>

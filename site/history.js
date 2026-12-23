@@ -22,10 +22,10 @@
   };
 
   const YEAR_ALBUMS = {
-    2026: { url: 'https://photos.app.goo.gl/CycRHceCBTLnv2Uh9', label: '2026 · 5th Annual' },
-    2025: { url: 'https://photos.app.goo.gl/cgMkdLTLKmCVAgjj7', label: '2025 · 4th Annual' },
-    2024: { url: 'https://photos.app.goo.gl/vRLLmWnazUrNFFx59', label: '2024 · 3rd Annual' },
-    2023: { url: 'https://photos.app.goo.gl/rMxcTCGfTciP74gm9', label: '2023 · 2nd Annual' }
+    2026: { url: 'https://photos.app.goo.gl/CycRHceCBTLnv2Uh9', label: '5th Annual' },
+    2025: { url: 'https://photos.app.goo.gl/cgMkdLTLKmCVAgjj7', label: '4th Annual' },
+    2024: { url: 'https://photos.app.goo.gl/vRLLmWnazUrNFFx59', label: '3rd Annual' },
+    2023: { url: 'https://photos.app.goo.gl/rMxcTCGfTciP74gm9', label: '2nd Annual' }
   };
 
   const YEAR_BOOBY_PRIZES = {
@@ -398,8 +398,10 @@
 
       const isLord = high && p.complete && p.gross === high.gross;
       const isLow = low && p.complete && p.gross === low.gross;
+      const isYou = Boolean(window.DUFFS_AUTH && window.DUFFS_AUTH.matchesName(p.name));
 
       const badges = [];
+      if (isYou) badges.push('<span class="you-tag">You</span>');
       if (isLord) badges.push('<span class="hist-badge hist-badge-lord">Lord of the Duffs</span>');
       if (isLow) badges.push('<span class="hist-badge hist-badge-low">Low Gross</span>');
       if (!p.complete) badges.push(`<span class="hist-badge hist-badge-partial">${p.holesPlayed} holes</span>`);
@@ -415,7 +417,7 @@
       const detailId = `sc-${ev.year}-${idx}`;
 
       return `
-        <tr class="lb-row${isLord ? ' is-lord' : ''}${isLow ? ' is-low' : ''}${!p.complete ? ' is-partial' : ''}" data-toggle-sc="${detailId}" tabindex="0" role="button" aria-expanded="false" aria-controls="${detailId}">
+        <tr class="lb-row${isLord ? ' is-lord' : ''}${isLow ? ' is-low' : ''}${isYou ? ' is-you' : ''}${!p.complete ? ' is-partial' : ''}" data-toggle-sc="${detailId}" tabindex="0" role="button" aria-expanded="false" aria-controls="${detailId}">
           <td class="lb-rank">${rankLabel}</td>
           <td class="lb-player">
             <div class="lb-player-inner">
@@ -661,7 +663,9 @@
 
       const rows = players.map((c) => {
         const avg18 = (c.totalGross18 / c.rounds18).toFixed(1);
+        const isYou = Boolean(window.DUFFS_AUTH && window.DUFFS_AUTH.matchesName(c.name));
         const badges = [];
+        if (isYou) badges.push('<span class="you-tag">You</span>');
         if (c.lordTitles > 0) {
           badges.push(`<span class="hist-badge hist-badge-lord">Lord &times;${c.lordTitles}</span>`);
         }
@@ -669,7 +673,7 @@
           badges.push(`<a class="founder-tag" href="./founders.html">${getFounderLabel(c.name)}</a>`);
         }
         return `
-          <tr>
+          <tr${isYou ? ' class="is-you"' : ''}>
             <td class="lb-player">
               <div class="lb-player-inner">
                 <span class="lb-name">${escapeHtml(c.name)}</span>
@@ -918,4 +922,11 @@
   renderAll();
   renderRecordsAndCareer();
   renderPhotoArchive();
+
+  if (window.DUFFS_AUTH && window.DUFFS_AUTH.onChange) {
+    window.DUFFS_AUTH.onChange(() => {
+      renderScoreboard();
+      renderRecordsAndCareer();
+    });
+  }
 })();

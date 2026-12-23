@@ -8,8 +8,8 @@
   <meta property="og:site_name" content="Duffs on the Bluffs Invitational">
   <meta property="og:title" content="2027 Attendees &amp; Payment Tracker | Duffs on the Bluffs">
   <meta property="og:description" content="Live 2027 confirmed roster, exhibition round list, and payment tracker for Duffs on the Bluffs in Red Wing, Minnesota.">
-  <meta property="og:url" content="https://duffs.apperly.dev/attendees.html">
-  <meta property="og:image" content="https://duffs.apperly.dev/images/duffs-header-1120.jpg">
+  <meta property="og:url" content="https://duffs.app/attendees.html">
+  <meta property="og:image" content="https://duffs.app/images/duffs-header-1120.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#12382b" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c241c" media="(prefers-color-scheme: dark)">
@@ -21,7 +21,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=39">
+  <link rel="stylesheet" href="./styles.css?v=59">
 </head>
 <body id="top" class="subpage">
   <a class="skip-link" href="#roster">Skip to roster</a>
@@ -34,7 +34,7 @@
   </header>
 
   <main>
-    <section class="subpage-hero" aria-labelledby="page-title">
+    <section class="subpage-hero subpage-hero--field" aria-labelledby="page-title">
       <div class="container subpage-hero-inner">
         <a class="subpage-logo-link" href="./index.html" aria-label="Back to Duffs on the Bluffs homepage">
           <img class="subpage-logo" src="./images/duffs-logo-440.webp"
@@ -86,11 +86,12 @@
             <div>
               <dt>Confirmed Duffs</dt>
               <dd id="stat-confirmed">&mdash;</dd>
+              <dd class="roster-stat-sub">Locked in for 2027</dd>
             </div>
             <div>
               <dt>Exhibition Round</dt>
               <dd id="stat-exhibition">&mdash;</dd>
-              <dd class="roster-stat-sub">Played at Red Wing Golf Club</dd>
+              <dd class="roster-stat-sub">Played at RWGC</dd>
             </div>
             <div>
               <dt>Unsanctioned Exhibition</dt>
@@ -178,10 +179,13 @@
     </div>
   </footer>
 
+  <script src="./data/firebase-config.js" defer></script>
+  <script src="./auth.js?v=6" defer></script>
   <script src="./data/history-data.js" defer></script>
-  <script src="./attendees.js?v=5" defer></script>
+  <script src="./data/player-profiles.js?v=5" defer></script>
+  <script src="./attendees.js?v=11" defer></script>
   <script src="./pwa.js?v=2" defer></script>
-  <script src="./search.js?v=13" defer></script>
-  <script src="./tour.js?v=3" defer></script>
+  <script src="./search.js?v=22" defer></script>
+  <script src="./tour.js?v=5" defer></script>
 </body>
 </html>

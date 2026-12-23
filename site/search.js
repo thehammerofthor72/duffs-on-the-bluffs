@@ -22,9 +22,11 @@
       pageLabel: 'Live Play',
       href: './play.html',
       featured: true,
-      summary: 'Interactive 54-hole GPS for Red Wing GC (Exhibition), The Lowlands & The Highlands (Scorecard & Satellite views), hole-by-hole scoring with putts & lost balls, Bluffs Wire alerts, and tee-time signups.',
-      keywords: 'live play gps yardage rangefinder scorecard score putts lost balls leaderboard bluffs wire alerts tee times red wing gc rwgc exhibition lowlands highlands',
-      actions: []
+      summary: 'Interactive 54-hole GPS for Red Wing GC (Exhibition), The Lowlands & The Highlands, hole-by-hole scoring with putts & lost balls, live leaderboards, Bluffs Wire alerts, and tee-time signups.',
+      keywords: 'live play gps yardage rangefinder scorecard score putts lost balls leaderboard bluffs wire alerts tee times red wing gc rwgc exhibition lowlands highlands ticker',
+      actions: [
+        { label: 'Live Leaderboard', href: './play.html#leaderboard' }
+      ]
     },
     {
       id: 'mississippi-national',
@@ -129,9 +131,9 @@
       href: './index.html#itinerary',
       featured: true,
       summary: 'May 23–24, 2027 in Red Wing, MN · Sunday Pre-Game (Exhibition + Banquet) & Monday Main Event (36 holes).',
-      keywords: 'dates when schedule itinerary calendar sunday monday may 23 24 2027 pre-game main event timeline agenda weekend add to calendar ics',
+      keywords: 'dates when schedule itinerary calendar sunday monday may 23 24 2027 pre-game main event timeline agenda weekend mark your calendar add to calendar ics',
       actions: [
-        { label: 'Add to Calendar', href: './duffs-2027.ics', download: 'duffs-on-the-bluffs-2027.ics' }
+        { label: 'Mark Your Calendar', href: './duffs-2027.ics?v=2', download: 'duffs-on-the-bluffs-2027.ics' }
       ]
     },
     {
@@ -140,8 +142,8 @@
       category: 'Schedule',
       pageLabel: 'Charter',
       href: './index.html#main-event',
-      summary: 'Tee times are TBD (booked in early spring). Once live, you can select your tee time directly in the Duffs app.',
-      keywords: 'tee time times start morning afternoon when do we tee off groupings pairings foursomes live scoring squabbit',
+      summary: 'Tee times are TBD (booked in early spring). Once live, tee-time selection will open right here in the Duffs app.',
+      keywords: 'tee time times start morning afternoon when do we tee off groupings pairings foursomes squabbit',
       actions: []
     },
     {
@@ -185,8 +187,8 @@
       category: 'Food & Fun',
       pageLabel: 'Charter',
       href: './index.html#banquet',
-      summary: 'Sunday evening after the Exhibition Round — potluck or restaurant depending on lodging, plus games, pool/hot tub, and tomfoolery.',
-      keywords: 'banquet dinner sunday night food eat potluck restaurant festivities drinks beer video games swimming pool hot tub hooliganry tomfoolery',
+      summary: 'Sunday evening after the Exhibition Round — Red Wing restaurant contenders (Kelly’s, Barrel House, Smokin’ Oak, Bayside, Rancho Loco, Fiesta Mexicana) or cabin potluck, followed by Duffs After Dark.',
+      keywords: 'banquet dinner sunday night food eat potluck restaurant kellys taphouse barrel house smokin oak bayside saloon rancho loco fiesta mexicana duffs after dark festivities drinks beer video games swimming pool hot tub hooliganry tomfoolery',
       actions: []
     },
     {
@@ -195,11 +197,12 @@
       category: 'Food & Fun',
       pageLabel: 'Charter',
       href: './index.html#breakfast',
-      summary: 'Pack food for the cabin, Caribou Coffee (opens 6 AM), or Bev’s Cafe (opens 5 AM, classic greasy spoon).',
-      keywords: 'breakfast morning coffee food eat caribou coffee bevs bev cafe greasy spoon 5 am 6 am cabin',
+      summary: 'Pack food for the cabin, or stop in Red Wing: Caribou Coffee, Bev’s Cafe, Mandy’s Coffee & Café, Perkins, or Kwik Trip (24 hrs).',
+      keywords: 'breakfast morning coffee food eat caribou coffee bevs bev cafe greasy spoon mandys perkins kwik trip glazers donuts 5 am 6 am 7 am cabin',
       actions: [
-        { label: "Bev's Cafe Map", href: 'https://www.google.com/maps/search/?api=1&query=Bev%27s%20Cafe%2C%20Red%20Wing%20MN', external: true },
-        { label: 'Caribou Map', href: 'https://www.google.com/maps/search/?api=1&query=Caribou%20Coffee%2C%20Red%20Wing%20MN', external: true }
+        { label: 'Caribou Map', href: 'https://www.google.com/maps/search/?api=1&query=Caribou+Coffee+Red+Wing+MN', external: true },
+        { label: "Mandy's Map", href: 'https://www.google.com/maps/search/?api=1&query=Mandy%27s+Coffee+%26+Cafe+419+W+3rd+St+Red+Wing+MN', external: true },
+        { label: 'Perkins Map', href: 'https://www.google.com/maps/search/?api=1&query=Perkins+812+Withers+Harbor+Dr+Red+Wing+MN', external: true }
       ]
     },
     {
@@ -208,8 +211,8 @@
       category: 'Food & Fun',
       pageLabel: 'Charter',
       href: './index.html#lunch',
-      summary: 'Quick clubhouse lunch special between Round 1 & Round 2 at Mississippi National; optional beers/dinner on the way home.',
-      keywords: 'lunch clubhouse food eat between rounds break special monday night dinner beer optional drive home',
+      summary: 'Quick clubhouse lunch special between Round 1 & Round 2 at Mississippi National (usually a burger with fries for $10); optional dinner on the way home.',
+      keywords: 'lunch clubhouse food eat between rounds break special burger fries 10 dollars monday night dinner beer optional drive home',
       actions: []
     },
     {
@@ -238,10 +241,11 @@
       category: 'Scoring',
       pageLabel: 'Charter',
       href: './index.html#squabbit',
-      summary: 'Built-in in-app live scoring, 54-hole interactive Golf GPS, live leaderboards, Bluffs Wire alerts, and tee-time selection — right here in the Duffs app (replacing Squabbit).',
+      summary: 'Built-in in-app live scoring, 54-hole interactive Golf GPS, live leaderboards, Bluffs Wire alerts, and tee-time selection — right here in the Duffs app (replacing Squabbit)!',
       keywords: 'squabbit app live scoring leaderboard scorecard gps yardage ios android iphone phone select tee time',
       actions: [
-        { label: 'Open Live Scoring', href: './play.html' }
+        { label: 'Open Live Scoring', href: './play.html' },
+        { label: 'Live Leaderboard', href: './play.html#leaderboard' }
       ]
     },
     {
@@ -335,8 +339,8 @@
       category: 'Founders',
       pageLabel: 'Founders',
       href: './founders.html#founders',
-      summary: 'Jeff Helget (Chairman), Peter Griffin (Czar of Suspicious Score Improvement on the Back 18), Doug Moll (Czar of Exotic Libations), Justin “Jutty” Skyberg (Czar of Performance Altering Substances), Peter Larson (Poet Laureate), & Kurt Bonham (Czar of Booby Prizes).',
-      keywords: 'founding members founders portraits hall of founders jeff helget chairman peter griffin czar suspicious score improvement back 18 doug moll czar exotic libations justin jutty skyberg performance altering substances peter larson poet laureate swing below the balls kurt bonham czar booby prizes',
+      summary: 'Jeff Helget (Chairman), Peter Griffin (Czar of Suspicious Score Improvement on the Back 18), Doug Moll (Czar of Exotic Libations), Justin “Jutty” Skyberg (Czar of Performance Altering Substances), Peter Larson (Poet Laureate), & Kurt Bonham (El Zar del Premio al Bobo).',
+      keywords: 'founding members founders portraits hall of founders jeff helget chairman peter griffin czar suspicious score improvement back 18 doug moll czar exotic libations justin jutty skyberg performance altering substances peter larson poet laureate swing below the balls kurt bonham el zar del premio al bobo czar booby prizes',
       actions: []
     },
     {
@@ -345,8 +349,18 @@
       category: 'Guide',
       pageLabel: 'Guide',
       href: '#open-tour',
-      summary: 'Re-open the 3-step overview of the site, search tips, interactive packing list, and installable phone app.',
+      summary: 'Re-open the 4-step overview of the site, Confirmed Duff Sign In, search tips, synced packing list, and installable phone app.',
       keywords: 'tutorial tour guide help welcome overview how to use site instructions tips',
+      actions: []
+    },
+    {
+      id: 'attendee-login',
+      title: 'Confirmed Duff Sign In & Account',
+      category: 'Account',
+      pageLabel: 'Account',
+      href: '#open-auth',
+      summary: 'Sign in with Google or a passwordless email link (verified for confirmed 2027 Duffs) to sync your Packing List, highlight your stats, and unlock interactive features.',
+      keywords: 'login sign in signin google email magic link account duff member attendee chairman admin allowlist profile',
       actions: []
     },
     {
@@ -367,7 +381,7 @@
     'doug moll': 'Founding Member and Czar of Exotic Libations',
     'justin skyberg': 'Founding Member and Czar of Performance Altering Substances',
     'peter larson': 'Founding Member and Poet Laureate · Coined "SWING BELOW THE BALLS!"',
-    'kurt bonham': 'Founding Member and Czar of Booby Prizes'
+    'kurt bonham': 'Founding Member and El Zar del Premio al Bobo'
   };
 
   const LORD_YEARS = {
@@ -550,8 +564,10 @@
 
   function getCurrentPageFile() {
     const path = window.location.pathname || '';
-    const last = path.split('/').pop();
-    return last && last.endsWith('.html') ? last.toLowerCase() : 'index.html';
+    const last = path.replace(/\/+$/, '').split('/').pop();
+    if (!last) return 'index.html';
+    const lower = last.toLowerCase();
+    return lower.endsWith('.html') ? lower : `${lower}.html`;
   }
 
   function flashTarget(el) {
@@ -566,6 +582,12 @@
     if (!href) return;
     if (dialog && dialog.open) dialog.close();
 
+    if (href === '#open-auth') {
+      if (window.DUFFS_AUTH && typeof window.DUFFS_AUTH.openModal === 'function') {
+        window.DUFFS_AUTH.openModal();
+      }
+      return;
+    }
     if (href === '#open-tour') {
       if (typeof window.openDuffsTour === 'function') {
         window.openDuffsTour(0);
@@ -576,7 +598,7 @@
       if (window.DUFFS_PWA && window.DUFFS_PWA.canPrompt()) {
         window.DUFFS_PWA.install();
       } else if (typeof window.openDuffsTour === 'function') {
-        window.openDuffsTour(2);
+        window.openDuffsTour(3);
       }
       return;
     }
@@ -730,7 +752,7 @@
         resultsEl.innerHTML = `
           <div class="search-empty">
             <p>No exact match for <strong>“${escapeHtml(query)}”</strong>.</p>
-            <p>Try searching for a course (Mississippi National, Red Wing), lodging, fees, packing list, live scoring, photos, or a Duff’s name.</p>
+            <p>Try searching for a course (Mississippi National, Red Wing), lodging, fees, packing list, Squabbit, photos, or a Duff’s name.</p>
           </div>
         `;
         return;
@@ -882,6 +904,216 @@
     if (window.DUFFS_HISTORY) {
       buildPlayerItems();
     }
+
+    initStickyBrandMorph();
+  }
+
+  // Smoothly shrink & glide the hero Duffs logo into the sticky header bar on scroll (desktop & mobile)
+  function initStickyBrandMorph() {
+    const heroLogo = document.querySelector('.duffs-logo, .subpage-logo');
+    const heroSection = document.querySelector('.hero, .subpage-hero');
+    const navStack = document.querySelector('.nav-stack');
+    const navInner = document.querySelector('.site-nav-inner');
+    const siteNav = document.querySelector('.site-nav');
+    if (!heroLogo || !heroSection || !navStack || !navInner || !siteNav) return;
+
+    const currentPage = getCurrentPageFile();
+    const isHome = currentPage === 'index.html';
+
+    // Desktop sticky nav logo slot
+    const brandLink = document.createElement('a');
+    brandLink.className = 'nav-brand-logo';
+    brandLink.href = isHome ? '#top' : './index.html';
+    brandLink.setAttribute('aria-label', isHome ? 'Back to top — Duffs on the Bluffs' : 'Duffs on the Bluffs home');
+    const brandImg = document.createElement('img');
+    brandImg.src = './images/duffs-logo-440.webp';
+    brandImg.width = 440;
+    brandImg.height = 250;
+    brandImg.alt = '';
+    brandLink.appendChild(brandImg);
+    navInner.insertBefore(brandLink, navInner.firstChild);
+
+    // Mobile compact sticky header bar (< 960px)
+    const mobileBar = document.createElement('div');
+    mobileBar.className = 'mobile-brand-bar';
+    const mobilePages = [
+      { file: 'index.html', label: 'Charter' },
+      { file: 'attendees.html', label: 'Field' },
+      { file: 'history.html', label: 'History' },
+      { file: 'founders.html', label: 'Founders' }
+    ];
+    mobileBar.innerHTML = `
+      <a class="mobile-brand-logo" href="${isHome ? '#top' : './index.html'}" aria-label="${isHome ? 'Back to top — Duffs on the Bluffs' : 'Duffs on the Bluffs home'}">
+        <img src="./images/duffs-logo-440.webp" width="440" height="250" alt="">
+      </a>
+      <nav class="mobile-brand-links" aria-label="Quick navigation">
+        ${mobilePages.map((p) => `<a href="./${p.file}"${p.file === currentPage ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}
+      </nav>
+      <button type="button" class="mobile-brand-auth" data-auth-mobile-btn data-auth-open hidden aria-label="Attendee account"></button>
+    `;
+    document.body.appendChild(mobileBar);
+    if (window.DUFFS_AUTH && typeof window.DUFFS_AUTH.refreshUI === 'function') {
+      window.DUFFS_AUTH.refreshUI();
+    }
+    const mobileLogoLink = mobileBar.querySelector('.mobile-brand-logo');
+    const mobileLogoImg = mobileBar.querySelector('.mobile-brand-logo img');
+
+    if (isHome) {
+      const scrollTop = (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      brandLink.addEventListener('click', scrollTop);
+      if (mobileLogoLink) mobileLogoLink.addEventListener('click', scrollTop);
+    }
+
+    const flyer = document.createElement('img');
+    flyer.className = 'scroll-brand-flyer';
+    flyer.src = heroLogo.currentSrc || heroLogo.getAttribute('src') || './images/duffs-logo-1000.webp';
+    flyer.alt = '';
+    flyer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(flyer);
+
+    const desktopMql = window.matchMedia('(min-width: 960px)');
+    const reducedMql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rafId = 0;
+
+    function resetAll() {
+      heroLogo.style.visibility = '';
+      brandLink.style.setProperty('--brand-p', '0');
+      brandLink.classList.remove('is-docked');
+      mobileBar.style.setProperty('--mbar-p', '0');
+      mobileBar.classList.remove('is-active');
+      if (mobileLogoLink) mobileLogoLink.classList.remove('is-docked');
+      flyer.classList.remove('is-flying');
+    }
+
+    function update() {
+      rafId = 0;
+      const isDesktop = desktopMql.matches;
+      const heroRect = heroSection.getBoundingClientRect();
+      const endY = Math.max(120, heroRect.bottom + window.scrollY);
+      const y = Math.max(0, window.scrollY);
+      const rawP = Math.max(0, Math.min(1, y / endY));
+
+      if (isDesktop) {
+        // Ensure mobile bar is cleared on desktop
+        mobileBar.style.setProperty('--mbar-p', '0');
+        mobileBar.classList.remove('is-active');
+        if (mobileLogoLink) mobileLogoLink.classList.remove('is-docked');
+
+        if (reducedMql.matches) {
+          flyer.classList.remove('is-flying');
+          heroLogo.style.visibility = '';
+          const docked = rawP >= 0.85;
+          brandLink.style.setProperty('--brand-p', docked ? '1' : '0');
+          brandLink.classList.toggle('is-docked', docked);
+          return;
+        }
+
+        if (rawP <= 0.002) {
+          resetAll();
+          return;
+        }
+
+        const t = rawP * rawP * (3 - 2 * rawP);
+        brandLink.style.setProperty('--brand-p', t.toFixed(4));
+
+        if (rawP >= 0.998) {
+          heroLogo.style.visibility = 'hidden';
+          flyer.classList.remove('is-flying');
+          brandLink.classList.add('is-docked');
+          return;
+        }
+
+        brandLink.classList.remove('is-docked');
+        const hRect = heroLogo.getBoundingClientRect();
+        if (!hRect.width || !hRect.height) return;
+
+        const dockRect = brandLink.getBoundingClientRect();
+        const navRect = siteNav.getBoundingClientRect();
+        const targetW = parseFloat(window.getComputedStyle(brandImg).width) || 72;
+        const aspect = hRect.height / hRect.width;
+        const targetH = targetW * aspect;
+        const targetLeft = dockRect.left;
+        const targetTop = navRect.top + (navRect.height - targetH) / 2;
+
+        const curLeft = hRect.left + (targetLeft - hRect.left) * t;
+        const curTop = hRect.top + (targetTop - hRect.top) * t;
+        const scale = (hRect.width + (targetW - hRect.width) * t) / hRect.width;
+
+        heroLogo.style.visibility = 'hidden';
+        flyer.style.width = `${hRect.width}px`;
+        flyer.style.height = `${hRect.height}px`;
+        flyer.style.transform = `translate3d(${curLeft.toFixed(2)}px, ${curTop.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        flyer.classList.add('is-flying');
+        return;
+      }
+
+      // Mobile (< 960px): glide hero logo smoothly into the compact sticky mobile brand bar
+      brandLink.style.setProperty('--brand-p', '0');
+      brandLink.classList.remove('is-docked');
+
+      if (reducedMql.matches) {
+        flyer.classList.remove('is-flying');
+        heroLogo.style.visibility = '';
+        const docked = rawP >= 0.85;
+        mobileBar.style.setProperty('--mbar-p', docked ? '1' : '0');
+        mobileBar.classList.toggle('is-active', docked);
+        if (mobileLogoLink) mobileLogoLink.classList.toggle('is-docked', docked);
+        return;
+      }
+
+      if (rawP <= 0.005) {
+        resetAll();
+        return;
+      }
+
+      const t = rawP * rawP * (3 - 2 * rawP);
+      // Slide mobile bar down gently during the second half of the hero scroll
+      const barP = Math.max(0, Math.min(1, (rawP - 0.3) / 0.7));
+      const barEase = barP * barP * (3 - 2 * barP);
+      mobileBar.style.setProperty('--mbar-p', barEase.toFixed(4));
+      mobileBar.classList.toggle('is-active', barEase > 0.6);
+
+      if (rawP >= 0.995) {
+        heroLogo.style.visibility = 'hidden';
+        flyer.classList.remove('is-flying');
+        if (mobileLogoLink) mobileLogoLink.classList.add('is-docked');
+        return;
+      }
+
+      if (mobileLogoLink) mobileLogoLink.classList.remove('is-docked');
+      const hRect = heroLogo.getBoundingClientRect();
+      if (!hRect.width || !hRect.height || !mobileLogoLink || !mobileLogoImg) return;
+
+      const barH = mobileBar.offsetHeight || 50;
+      const targetW = parseFloat(window.getComputedStyle(mobileLogoImg).width) || 56;
+      const aspect = hRect.height / hRect.width;
+      const targetH = targetW * aspect;
+      const targetLeft = mobileLogoLink.offsetLeft;
+      const targetTop = (barH - targetH) / 2;
+
+      const curLeft = hRect.left + (targetLeft - hRect.left) * t;
+      const curTop = hRect.top + (targetTop - hRect.top) * t;
+      const scale = (hRect.width + (targetW - hRect.width) * t) / hRect.width;
+
+      heroLogo.style.visibility = 'hidden';
+      flyer.style.width = `${hRect.width}px`;
+      flyer.style.height = `${hRect.height}px`;
+      flyer.style.transform = `translate3d(${curLeft.toFixed(2)}px, ${curTop.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      flyer.classList.add('is-flying');
+    }
+
+    function schedule() {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    if (heroLogo.complete) schedule();
+    else heroLogo.addEventListener('load', schedule, { once: true });
+    schedule();
   }
 
   if (document.readyState === 'loading') {

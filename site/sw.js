@@ -1,27 +1,27 @@
-const CACHE_NAME = 'duffs-pwa-v45';
+const CACHE_NAME = 'duffs-pwa-v67';
 
 const APP_SHELL = [
   './',
-  './index.html',
-  './attendees.html',
-  './history.html',
-  './founders.html',
-  './play.html',
-  './styles.css?v=39',
-  './search.js?v=13',
-  './tour.js?v=3',
+  './attendees',
+  './history',
+  './founders',
+  './play',
+  './styles.css?v=59',
+  './data/firebase-config.js',
+  './live-ticker.js?v=2',
+  './auth.js?v=6',
+  './search.js?v=22',
+  './tour.js?v=5',
   './weather.js',
-  './charter.js?v=4',
-  './duffs-2027.ics',
-  './attendees.js?v=5',
-  './history.js?v=7',
+  './charter.js?v=11',
+  './duffs-2027.ics?v=2',
+  './data/player-profiles.js?v=5',
+  './attendees.js?v=11',
+  './history.js?v=9',
   './data/history-data.js',
-  './data/firebase-config.js?v=2',
-  './data/mn-courses-gps.js?v=7',
-  './data/mn-course-layout.js?v=7',
-  './live-sync.js?v=1',
   './founders.js?v=1',
-  './play.js?v=8',
+  './live-sync.js?v=1',
+  './play.js?v=9',
   './pwa.js?v=2',
   './manifest.webmanifest',
   './images/icon.png',
@@ -55,6 +55,20 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   const isSameOrigin = url.origin === self.location.origin;
 
+  // Only intercept cross-origin requests for public offline-cached data feeds
+  // (Google Sheets roster & Open-Meteo weather). Let the browser handle all other
+  // third-party requests natively (Firebase Auth/RTDB, gstatic.com SDKs, apis.google.com,
+  // YouTube thumbnails, Google avatars, etc.) without SW connect-src interference.
+  if (!isSameOrigin) {
+    const isOfflineFeed =
+      !url.searchParams.has('auth') && (
+        url.hostname === 'docs.google.com' ||
+        url.hostname === 'api.open-meteo.com' ||
+        url.hostname === 'archive-api.open-meteo.com'
+      );
+    if (!isOfflineFeed) return;
+  }
+
   // Same-origin images: stale-while-revalidate for fast loads + offline availability
   if (isSameOrigin && url.pathname.includes('/images/')) {
     event.respondWith(
@@ -87,7 +101,7 @@ self.addEventListener('fetch', (event) => {
       .catch(() =>
         caches.match(request).then((cached) => {
           if (cached) return cached;
-          if (request.mode === 'navigate') return caches.match('./index.html');
+          if (request.mode === 'navigate') return caches.match('./');
           return new Response('', { status: 503, statusText: 'Offline' });
         })
       )
