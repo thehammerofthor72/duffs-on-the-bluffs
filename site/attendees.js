@@ -72,7 +72,8 @@
         totalPutts: 0,
         puttRounds18: 0,
         lordYears: [],
-        lowGrossYears: []
+        lowGrossYears: [],
+        holeTotals: new Map()
       });
     }
     return PLAYER_STATS.get(key);
@@ -122,7 +123,7 @@
           }
         }
 
-        const scanRound = (round, pars) => {
+        const scanRound = (round, pars, courseShort) => {
           if (!round || !Array.isArray(round.holes)) return;
           if (round.holesPlayed === 18) {
             stat.rounds18Count++;
@@ -134,15 +135,32 @@
           }
           if (Array.isArray(pars)) {
             round.holes.forEach((score, i) => {
-              if (typeof score === 'number' && typeof pars[i] === 'number' && score - pars[i] <= -1) {
-                stat.birdiesPlus++;
+              if (typeof score === 'number' && typeof pars[i] === 'number') {
+                const over = score - pars[i];
+                if (over <= -1) stat.birdiesPlus++;
+                const hKey = `${courseShort} #${i + 1}`;
+                const prev = stat.holeTotals.get(hKey) || {
+                  label: hKey,
+                  par: pars[i],
+                  overSum: 0,
+                  count: 0,
+                  maxScore: 0,
+                  maxYear: ev.year
+                };
+                prev.overSum += over;
+                prev.count++;
+                if (score > prev.maxScore || (score === prev.maxScore && ev.year > prev.maxYear)) {
+                  prev.maxScore = score;
+                  prev.maxYear = ev.year;
+                }
+                stat.holeTotals.set(hKey, prev);
               }
             });
           }
         };
 
-        scanRound(p.r1, ev.courses && ev.courses.r1 && ev.courses.r1.pars);
-        scanRound(p.r2, ev.courses && ev.courses.r2 && ev.courses.r2.pars);
+        scanRound(p.r1, ev.courses && ev.courses.r1 && ev.courses.r1.pars, 'Lowlands');
+        scanRound(p.r2, ev.courses && ev.courses.r2 && ev.courses.r2.pars, 'Highlands');
       });
     });
   }
@@ -231,6 +249,18 @@
       }
       if (stat.puttRounds18 > 0) {
         chips.push(`<span><strong>Avg Putts/18:</strong> ${(stat.totalPutts / stat.puttRounds18).toFixed(1)}</span>`);
+      }
+      if (stat.holeTotals && stat.holeTotals.size > 0) {
+        let nemesis = null;
+        stat.holeTotals.forEach((h) => {
+          const avgOver = h.overSum / h.count;
+          if (!nemesis || avgOver > nemesis.avgOver || (avgOver === nemesis.avgOver && h.maxScore > nemesis.maxScore)) {
+            nemesis = { ...h, avgOver };
+          }
+        });
+        if (nemesis && nemesis.avgOver > 0) {
+          chips.push(`<span class="profile-chip-nemesis" title="Highest avg strokes over par across 2024–2026"><strong>Nemesis:</strong> ${escapeHtml(nemesis.label)} <small>(avg +${nemesis.avgOver.toFixed(1)} &middot; high ${nemesis.maxScore})</small></span>`);
+        }
       }
       historyChipsHtml = `<div class="profile-year-chips">${chips.join('')}</div>`;
     }
@@ -362,6 +392,10 @@
     const confirmed = entries.filter((e) => e.attending === 'yes');
     const tentative = entries.filter((e) => e.attending === 'maybe' || e.attending === 'other');
     const declined = entries.filter((e) => e.attending === 'no');
+
+    window.dispatchEvent(new CustomEvent('duffs:roster-loaded', {
+      detail: confirmed.map((e) => e.name)
+    }));
 
     const exhibitionCount = confirmed.filter((e) => e.exhibition.key === 'yes').length;
     const unsanctionedCount = confirmed.filter((e) => e.exhibition.key === 'unsanctioned').length;
@@ -713,23 +747,29 @@
     const tabs = Array.from(document.querySelectorAll('[data-view-tab]'));
     const rosterPanel = document.getElementById('panel-roster');
     const paymentsPanel = document.getElementById('panel-payments');
+    const picksPanel = document.getElementById('panel-picks');
     const heading = document.getElementById('attendees-heading');
     if (!tabs.length || !rosterPanel || !paymentsPanel) return;
 
     function selectView(view, updateHash) {
-      const isPayments = view === 'payments';
-      rosterPanel.hidden = isPayments;
-      paymentsPanel.hidden = !isPayments;
-      if (heading) heading.textContent = isPayments ? 'Payment Tracker' : 'Confirmed Attendees';
+      const target = (view === 'payments' || view === 'picks') ? view : 'roster';
+      rosterPanel.hidden = target !== 'roster';
+      paymentsPanel.hidden = target !== 'payments';
+      if (picksPanel) picksPanel.hidden = target !== 'picks';
+      if (heading) {
+        heading.textContent = target === 'payments'
+          ? 'Payment Tracker'
+          : (target === 'picks' ? '2027 Bluffs Book' : 'Confirmed Attendees');
+      }
 
       tabs.forEach((btn) => {
-        const active = btn.dataset.viewTab === view;
+        const active = btn.dataset.viewTab === target;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-selected', String(active));
       });
 
       if (updateHash) {
-        const nextHash = isPayments ? '#payments' : '#roster';
+        const nextHash = `#${target}`;
         if (window.location.hash !== nextHash) {
           history.replaceState(null, '', nextHash);
         }
@@ -740,11 +780,14 @@
       btn.addEventListener('click', () => selectView(btn.dataset.viewTab, true));
     });
 
-    const initial = window.location.hash === '#payments' ? 'payments' : 'roster';
-    selectView(initial, false);
+    const hashView = window.location.hash === '#payments'
+      ? 'payments'
+      : (window.location.hash === '#picks' ? 'picks' : 'roster');
+    selectView(hashView, false);
 
     window.addEventListener('hashchange', () => {
       if (window.location.hash === '#payments') selectView('payments', false);
+      else if (window.location.hash === '#picks') selectView('picks', false);
       else if (window.location.hash === '#roster') selectView('roster', false);
     });
   }

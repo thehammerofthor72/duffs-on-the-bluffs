@@ -16,6 +16,31 @@
   // Curated site-wide index covering every page, course, fee, meal, trophy, album, and FAQ.
   const STATIC_ITEMS = [
     {
+      id: 'bluffs-book',
+      title: '2027 Bluffs Book · Props & Predictions',
+      category: 'Field',
+      pageLabel: 'The Field',
+      href: './attendees.html#picks',
+      featured: true,
+      summary: 'Lock in bragging-rights picks for 2027 Lord of the Duffs, Low Gross, Over/Unders, First Founder to Break 100, and The Sully Prop with live crowd odds.',
+      keywords: 'bluffs book sportsbook betting bets props predictions picks over under sully founder break 100 lord of the duffs pickem',
+      actions: [
+        { label: 'Open Bluffs Book', href: './attendees.html#picks' }
+      ]
+    },
+    {
+      id: 'house-of-horrors',
+      title: 'Bluffs House of Horrors & Hardest Holes',
+      category: 'History',
+      pageLabel: 'The History',
+      href: './history.html#horrors',
+      summary: '2024–2026 hole-by-hole difficulty rankings for Lowlands & Highlands, Bluff Killers, Birdie Bait, and the Single-Hole Blowup Hall of Fame.',
+      keywords: 'house of horrors hardest holes easiest holes blowup disaster hall of fame nemesis hole stats analytics lowlands highlands',
+      actions: [
+        { label: 'View Hole Stats', href: './history.html#horrors' }
+      ]
+    },
+    {
       id: 'mississippi-national',
       title: 'Mississippi National Golf Links (Main Event)',
       category: 'Course',
@@ -600,9 +625,9 @@
       } else {
         window.dispatchEvent(new Event('hashchange'));
       }
-      // For attendees.html #payments, scroll to the roster section containing the tabs
+      // For attendees.html #payments / #picks, scroll to the roster section containing the tabs
       const targetEl = document.getElementById(hashPart) ||
-        (hashPart === 'payments' ? document.getElementById('roster') : null);
+        ((hashPart === 'payments' || hashPart === 'picks') ? document.getElementById('roster') : null);
       if (targetEl) {
         window.requestAnimationFrame(() => {
           targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });

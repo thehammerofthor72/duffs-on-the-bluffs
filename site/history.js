@@ -910,6 +910,215 @@
       .catch(() => {});
   }
 
+  function renderHouseOfHorrors() {
+    const root = document.getElementById('horrors-app');
+    if (!root) return;
+
+    const courses = {
+      lowlands: {
+        name: 'The Lowlands',
+        pars: null,
+        holes: Array.from({ length: 18 }, (_, i) => ({
+          hole: i + 1,
+          par: 4,
+          count: 0,
+          strokesSum: 0,
+          overSum: 0,
+          birdiesPlus: 0,
+          doublePlus: 0,
+          worst: null
+        }))
+      },
+      highlands: {
+        name: 'The Highlands',
+        pars: null,
+        holes: Array.from({ length: 18 }, (_, i) => ({
+          hole: i + 1,
+          par: 4,
+          count: 0,
+          strokesSum: 0,
+          overSum: 0,
+          birdiesPlus: 0,
+          doublePlus: 0,
+          worst: null
+        }))
+      }
+    };
+
+    const blowups = [];
+
+    data.events.forEach((ev) => {
+      const r1Pars = ev.courses && ev.courses.r1 && ev.courses.r1.pars;
+      const r2Pars = ev.courses && ev.courses.r2 && ev.courses.r2.pars;
+      if (Array.isArray(r1Pars) && !courses.lowlands.pars) {
+        courses.lowlands.pars = r1Pars;
+        r1Pars.forEach((p, idx) => { courses.lowlands.holes[idx].par = p; });
+      }
+      if (Array.isArray(r2Pars) && !courses.highlands.pars) {
+        courses.highlands.pars = r2Pars;
+        r2Pars.forEach((p, idx) => { courses.highlands.holes[idx].par = p; });
+      }
+
+      const ingest = (round, courseKey, pars) => {
+        if (!round || !Array.isArray(round.holes) || !Array.isArray(pars)) return;
+        const cObj = courses[courseKey];
+        round.holes.forEach((score, i) => {
+          if (typeof score !== 'number' || typeof pars[i] !== 'number') return;
+          const slot = cObj.holes[i];
+          const over = score - pars[i];
+          slot.count++;
+          slot.strokesSum += score;
+          slot.overSum += over;
+          if (over <= -1) slot.birdiesPlus++;
+          if (over >= 2) slot.doublePlus++;
+          if (!slot.worst || score > slot.worst.score || (score === slot.worst.score && ev.year > slot.worst.year)) {
+            slot.worst = { score, over, player: round._player, year: ev.year };
+          }
+          if (score >= 11) {
+            blowups.push({
+              score,
+              par: pars[i],
+              over,
+              hole: i + 1,
+              course: cObj.name,
+              player: round._player,
+              year: ev.year
+            });
+          }
+        });
+      };
+
+      (ev.players || []).forEach((p) => {
+        if (p.r1) ingest({ ...p.r1, _player: p.name }, 'lowlands', r1Pars);
+        if (p.r2) ingest({ ...p.r2, _player: p.name }, 'highlands', r2Pars);
+      });
+    });
+
+    blowups.sort((a, b) => (b.score - a.score) || (b.over - a.over) || (b.year - a.year));
+    const topBlowups = blowups.slice(0, 6);
+
+    let activeCourse = 'lowlands';
+
+    function draw() {
+      const c = courses[activeCourse];
+      const ranked = c.holes
+        .filter((h) => h.count > 0)
+        .map((h) => ({
+          ...h,
+          avgScore: h.strokesSum / h.count,
+          avgOver: h.overSum / h.count,
+          dblPct: Math.round((h.doublePlus / h.count) * 100)
+        }))
+        .sort((a, b) => b.avgOver - a.avgOver);
+
+      const maxAvgOver = Math.max(...ranked.map((h) => h.avgOver), 1);
+      const hardest3 = ranked.slice(0, 3);
+      const easiest3 = [...ranked].reverse().slice(0, 3);
+
+      const blowupCards = topBlowups.map((b, idx) => `
+        <article class="panel blowup-card${idx === 0 ? ' is-top' : ''}">
+          <div class="blowup-score-badge">
+            <strong>${b.score}</strong>
+            <span>+${b.over}</span>
+          </div>
+          <div class="blowup-copy">
+            <span class="blowup-course">${escapeHtml(b.course)} · Hole #${b.hole} <small>(Par ${b.par})</small></span>
+            <strong>${escapeHtml(b.player)}</strong>
+            <span class="blowup-year">${b.year} Invitational</span>
+          </div>
+        </article>
+      `).join('');
+
+      const rowsHtml = ranked.map((h, idx) => {
+        const pct = Math.max(8, Math.round((h.avgOver / maxAvgOver) * 100));
+        const tierClass = idx < 3 ? 'is-hard' : (idx >= ranked.length - 3 ? 'is-easy' : '');
+        const worstTxt = h.worst
+          ? `<strong>${h.worst.score}</strong> <small>(${escapeHtml(h.worst.player)}, ${h.worst.year})</small>`
+          : '&mdash;';
+        return `
+          <tr class="horror-row ${tierClass}">
+            <td class="horror-rank">${idx + 1}</td>
+            <td class="horror-hole"><strong>Hole ${h.hole}</strong> <span class="horror-par">Par ${h.par}</span></td>
+            <td class="horror-avg">
+              <div class="horror-bar-wrap">
+                <span class="horror-over">+${h.avgOver.toFixed(2)}</span>
+                <span class="horror-bar" aria-hidden="true"><span style="--hpct:${pct}%"></span></span>
+              </div>
+            </td>
+            <td class="horror-num">${h.avgScore.toFixed(2)}</td>
+            <td class="horror-num lb-hide-sm">${h.dblPct}%</td>
+            <td class="horror-num lb-hide-sm">${h.birdiesPlus}</td>
+            <td class="horror-worst">${worstTxt}</td>
+          </tr>
+        `;
+      }).join('');
+
+      root.innerHTML = `
+        <div class="horrors-blowups-block">
+          <div class="photo-subhead">
+            <h3>Single-Hole Blowup Hall of Fame</h3>
+            <p>The highest single-hole scores ever carded in digital Duffs history (2024–2026).</p>
+          </div>
+          <div class="blowup-grid">${blowupCards}</div>
+        </div>
+
+        <article class="panel horrors-board">
+          <div class="horrors-head">
+            <div>
+              <h3>Course Difficulty Breakdown</h3>
+              <p class="horrors-sub">Every hole ranked from toughest to friendliest across ${ranked[0] ? ranked[0].count : 0} recorded rounds (2024–2026).</p>
+            </div>
+            <div class="sort-toggle" role="group" aria-label="Select course for hole difficulty">
+              <button type="button" class="sort-btn${activeCourse === 'lowlands' ? ' is-active' : ''}" data-horror-course="lowlands" aria-pressed="${activeCourse === 'lowlands'}">The Lowlands</button>
+              <button type="button" class="sort-btn${activeCourse === 'highlands' ? ' is-active' : ''}" data-horror-course="highlands" aria-pressed="${activeCourse === 'highlands'}">The Highlands</button>
+            </div>
+          </div>
+
+          <div class="horrors-spotlights">
+            <div class="horror-spot is-hard">
+              <span class="horror-spot-label">Bluff Killers (Hardest 3)</span>
+              <div class="horror-spot-pills">
+                ${hardest3.map((h) => `<span><strong>#${h.hole}</strong> (Par ${h.par}) · +${h.avgOver.toFixed(2)}</span>`).join('')}
+              </div>
+            </div>
+            <div class="horror-spot is-easy">
+              <span class="horror-spot-label">Birdie Bait (Easiest 3)</span>
+              <div class="horror-spot-pills">
+                ${easiest3.map((h) => `<span><strong>#${h.hole}</strong> (Par ${h.par}) · +${h.avgOver.toFixed(2)}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="lb-table-wrap">
+            <table class="lb-table horror-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="horror-rank">Rank</th>
+                  <th scope="col">Hole</th>
+                  <th scope="col">Avg vs Par</th>
+                  <th scope="col" class="horror-num">Avg</th>
+                  <th scope="col" class="horror-num lb-hide-sm">Double+</th>
+                  <th scope="col" class="horror-num lb-hide-sm">Birdies+</th>
+                  <th scope="col">Worst Score</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </article>
+      `;
+
+      root.querySelectorAll('[data-horror-course]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCourse = btn.dataset.horrorCourse;
+          draw();
+        });
+      });
+    }
+
+    draw();
+  }
+
   function renderAll() {
     renderRollOfHonor(activeYear, (y) => {
       activeYear = y;
@@ -921,6 +1130,7 @@
   hydrateEvolutionCounts();
   renderAll();
   renderRecordsAndCareer();
+  renderHouseOfHorrors();
   renderPhotoArchive();
 
   if (window.DUFFS_AUTH && window.DUFFS_AUTH.onChange) {
