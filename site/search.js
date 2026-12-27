@@ -239,12 +239,12 @@
     },
     {
       id: 'swag',
-      title: 'SWAG (Stuff We All Get)',
+      title: 'SWAG (Stuff We All Get) & Historical Archive',
       category: 'Charter',
       pageLabel: 'Charter',
       href: './index.html#swag',
-      summary: 'Included w/ $10 entry: 1 commemorative golf ball (+$6 for sleeve of 3), logo sticker, ~25 wooden tees, & Duffs 6 metal ball marker.',
-      keywords: 'swag merch stuff we all get commemorative golf ball sleeve 3 sticker wooden tees metal ball marker logo skunkworks optional',
+      summary: '2027 included kit (ball, sticker, tees & metal ball marker) plus the 2023–2026 SWAG archive and past paid add-ons (YETI can koozie, golf towel, pre-DOTB4 ball marker).',
+      keywords: 'swag merch stuff we all get commemorative golf ball sleeve 3 sticker wooden tees metal ball marker logo skunkworks optional archive historical past 2023 2024 2025 2026 yeti colster koozie coozie towel paid upgrade',
       actions: []
     },
     {

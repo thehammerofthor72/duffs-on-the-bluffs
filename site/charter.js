@@ -607,6 +607,8 @@
     ]
   };
 
+  let openCharterLightbox = null;
+
   function initCourseTabsAndPhotos() {
     const dialog = document.getElementById('course-lightbox');
     const lbImg = document.getElementById('course-lightbox-img');
@@ -641,6 +643,11 @@
     function openLightbox(courseKey, idx) {
       const list = COURSE_PHOTOS[courseKey];
       if (!dialog || !list || !list.length) return;
+      openPhotoList(list, idx);
+    }
+
+    function openPhotoList(list, idx) {
+      if (!dialog || !list || !list.length) return;
       activePhotos = list;
       showLightboxPhoto(idx);
       if (typeof dialog.showModal === 'function') {
@@ -649,6 +656,8 @@
         dialog.setAttribute('open', '');
       }
     }
+
+    openCharterLightbox = openPhotoList;
 
     function closeLightbox() {
       if (!dialog) return;
@@ -1047,11 +1056,129 @@
     });
   }
 
+  // ---------- 8. SWAG Showcase Tabs & Lightbox ----------
+  const SWAG_LIGHTBOX_GROUPS = {
+    '2027': [
+      {
+        src: './images/swag-balls.jpg?v=2',
+        caption: '2027 Included SWAG · Commemorative Duffs on the Bluffs 6 golf ball (optional +$6 for a sleeve of 3).',
+        alt: 'Commemorative white golf balls printed with the 2027 Duffs on the Bluffs 6 logo.'
+      },
+      {
+        src: './images/swag-sticker.jpg?v=2',
+        caption: '2027 Included SWAG · Contoured die-cut vinyl sticker featuring the 6th Annual crest.',
+        alt: 'Die-cut vinyl sticker contoured around the 2027 Duffs on the Bluffs 6 logo.'
+      },
+      {
+        src: './images/swag-tees.jpg?v=2',
+        caption: '2027 Included SWAG · ~25 two-color forest-green & gold wooden golf tees.',
+        alt: 'Two-color forest-green wooden golf tees printed with gold Duffs on the Bluffs 27 lettering.'
+      },
+      {
+        src: './images/swag-marker.jpg?v=2',
+        caption: '2027 Included SWAG · Antique-gold enameled metal ball marker.',
+        alt: 'Round antique-gold enameled metal ball marker featuring the 2027 Duffs on the Bluffs 6 logo.'
+      }
+    ],
+    kits: [
+      {
+        src: './images/swag-archive-2026.jpg',
+        caption: '2026 Complimentary Kit (5th Annual · ¡Cinco De Fore!) · Logo ball, die-cut sticker, silver-gray tees & silver-rimmed ball marker.',
+        alt: '2026 5th Annual Cinco De Fore complimentary SWAG kit.'
+      },
+      {
+        src: './images/swag-archive-2025.jpg',
+        caption: '2025 Complimentary Kit (4th Annual · DOTB4) · Ball, cliffside sticker, crimson-printed birch tees & the debut included metal ball marker.',
+        alt: '2025 4th Annual DOTB4 complimentary SWAG kit.'
+      },
+      {
+        src: './images/swag-archive-2024.jpg',
+        caption: '2024 Complimentary Kit (3rd Annual) · Flying-divot logo golf ball, die-cut vinyl sticker & glossy forest-green wooden tees.',
+        alt: '2024 3rd Annual complimentary SWAG kit.'
+      },
+      {
+        src: './images/swag-archive-2023.jpg',
+        caption: '2023 Complimentary Kit (2nd Annual) · Classic 2nd Annual logo golf ball, contoured vinyl sticker & white-and-pine wooden tees.',
+        alt: '2023 2nd Annual complimentary SWAG kit.'
+      }
+    ],
+    paid: [
+      {
+        src: './images/swag-paid-2025-coozie.jpg',
+        caption: '2025 Optional Paid SWAG · Deep burgundy matte stainless YETI Colster can koozie laser-engraved with the 4th Annual cliffside crest.',
+        alt: '2025 engraved burgundy YETI Colster can koozie.'
+      },
+      {
+        src: './images/swag-paid-2024-towel.jpg',
+        caption: '2024 Optional Paid SWAG · Plush forest-green cotton terrycloth golf towel with carabiner clip & white 3rd Annual logo.',
+        alt: '2024 forest-green cotton golf towel with white logo.'
+      },
+      {
+        src: './images/swag-paid-2024-marker.jpg',
+        caption: '2024 Optional Paid SWAG · Brushed-silver domed metal ball marker (ball markers were optional paid upgrades prior to DOTB4 in 2025).',
+        alt: '2024 brushed-silver domed enamel ball marker.'
+      }
+    ]
+  };
+
+  function initSwagShowcase() {
+    const root = document.querySelector('[data-swag-tabs]');
+    if (!root) return;
+
+    const tabs = Array.from(root.querySelectorAll('[data-swag-tab]'));
+    const panels = Array.from(root.querySelectorAll('[data-swag-panel]'));
+    if (!tabs.length || !panels.length) return;
+
+    function activate(tabKey) {
+      tabs.forEach((btn) => {
+        const isMatch = btn.dataset.swagTab === tabKey;
+        btn.classList.toggle('is-active', isMatch);
+        btn.setAttribute('aria-selected', String(isMatch));
+        btn.tabIndex = isMatch ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.swagPanel !== tabKey;
+      });
+    }
+
+    tabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activate(btn.dataset.swagTab));
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = null;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          activate(tabs[nextIdx].dataset.swagTab);
+          tabs[nextIdx].focus();
+        }
+      });
+    });
+
+    root.addEventListener('click', (e) => {
+      const jump = e.target.closest('[data-swag-jump]');
+      if (jump) {
+        activate(jump.dataset.swagJump);
+        const activeTab = tabs.find((t) => t.dataset.swagTab === jump.dataset.swagJump);
+        if (activeTab) activeTab.focus();
+        return;
+      }
+      const zoom = e.target.closest('[data-swag-group]');
+      if (zoom && typeof openCharterLightbox === 'function') {
+        const list = SWAG_LIGHTBOX_GROUPS[zoom.dataset.swagGroup];
+        if (list) openCharterLightbox(list, Number(zoom.dataset.swagIndex || 0));
+      }
+    });
+  }
+
   initCountdown();
   initPackingChecklist();
   initCourseTourEmbeds();
   initExhibitionRoster();
   initLodgingCounter();
   initCourseTabsAndPhotos();
+  initSwagShowcase();
   initScorecardModal();
 })();
