@@ -1171,6 +1171,14 @@
         if (list) openCharterLightbox(list, Number(zoom.dataset.swagIndex || 0));
       }
     });
+
+    // Support deep links like ./index.html?swag=kits#swag or ?swag=paid#swag
+    try {
+      const requested = new URLSearchParams(window.location.search).get('swag');
+      if (requested && tabs.some((t) => t.dataset.swagTab === requested)) {
+        activate(requested);
+      }
+    } catch (_) {}
   }
 
   initCountdown();

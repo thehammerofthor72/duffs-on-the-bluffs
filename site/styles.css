@@ -1900,6 +1900,77 @@ a:hover { text-decoration-color: var(--accent); }
 }
 .swag-jump-btn:hover { background: var(--gold); color: var(--navy-2); }
 
+/* History -> SWAG Archive cross-link callout */
+.swag-history-callout {
+  display: grid;
+  gap: 1rem 1.35rem;
+  align-items: center;
+  margin-block-start: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-inline-start: 4px solid var(--navy);
+  background: linear-gradient(135deg, var(--panel) 0%, var(--paper-2) 100%);
+}
+.swag-history-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .38rem;
+}
+.swag-history-thumbs img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: .45rem;
+  border: 1px solid var(--line-2);
+  background: var(--pine-2);
+}
+.swag-history-copy { display: grid; gap: .22rem; min-width: 0; }
+.swag-history-copy h3 {
+  margin: 0;
+  color: var(--pine);
+  font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+  line-height: 1.15;
+}
+.swag-history-copy p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.42;
+}
+.swag-history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.swag-history-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .46rem .88rem;
+  border-radius: 999px;
+  border: 1px solid var(--navy);
+  background: var(--panel);
+  color: var(--navy);
+  font: 800 .78rem/1.15 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease, transform .15s ease;
+}
+.swag-history-btn:hover { background: var(--navy); color: var(--gold); transform: translateY(-1px); }
+.swag-history-btn.is-primary {
+  background: var(--gold);
+  border-color: var(--navy);
+  color: var(--navy-2);
+}
+.swag-history-btn.is-primary:hover { background: var(--gold-2); color: var(--navy-2); }
+@media (min-width: 820px) {
+  .swag-history-callout {
+    grid-template-columns: 14.5rem minmax(0, 1fr) auto;
+  }
+  .swag-history-thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .swag-history-actions { flex-direction: column; align-items: stretch; }
+}
+
 .lodging-heading {
   flex-wrap: wrap;
   align-items: flex-end;
@@ -4925,6 +4996,12 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .swag-debut-tag { background: rgb(242 211 147 / .16); border-color: rgb(230 189 106 / .48); color: var(--gold); }
   .swag-jump-btn { background: var(--navy); border-color: rgb(147 197 253 / .3); color: var(--gold); }
   .swag-jump-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-2); }
+  .swag-history-callout { border-inline-start-color: var(--navy-soft); background: linear-gradient(135deg, var(--panel) 0%, #12261e 100%); }
+  .swag-history-copy h3 { color: var(--white); }
+  .swag-history-btn { background: var(--navy); border-color: rgb(147 197 253 / .3); color: var(--gold); }
+  .swag-history-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-2); }
+  .swag-history-btn.is-primary { background: var(--gold); border-color: var(--navy-soft); color: var(--navy-2); }
+  .swag-history-btn.is-primary:hover { background: var(--gold-2); color: var(--navy-2); }
 
   @media (min-width: 960px) {
     .nav-stack { background: rgb(14 29 23 / .94); }
