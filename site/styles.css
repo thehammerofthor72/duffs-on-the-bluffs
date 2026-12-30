@@ -1668,6 +1668,17 @@ a:hover { text-decoration-color: var(--accent); }
 .stakes-copy h3 + p { margin-block-start: .6rem; }
 .stakes-copy strong { color: var(--gold); }
 .stakes .trophy-photo img { box-shadow: 0 18px 40px -18px rgb(0 0 0 / .6); }
+.stakes-case-row { margin-block-start: 1.05rem; display: flex; flex-wrap: wrap; }
+.stakes-case-link {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .54rem 1.05rem; border-radius: 999px;
+  border: 1px solid var(--navy);
+  background: var(--gold); color: var(--navy-2);
+  font: 800 .82rem/1.15 var(--sans); text-decoration: none;
+  box-shadow: 0 10px 22px -12px rgb(0 0 0 / .55);
+  transition: background-color .15s ease, transform .15s ease;
+}
+.stakes-case-link:hover { background: var(--gold-2); transform: translateY(-1px); }
 
 /* Packing + SWAG */
 .trip-details { gap: 0; border-block-end: 1px solid var(--line); }
@@ -3141,6 +3152,27 @@ a:hover { text-decoration-color: var(--accent); }
   background: linear-gradient(180deg, rgb(242 211 147 / .32), rgb(242 211 147 / .12));
   border-color: var(--gold-2);
 }
+.honor-lord-with-photo {
+  grid-template-columns: 3.65rem minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+}
+.honor-lord-photo {
+  display: block;
+  width: 3.65rem;
+  height: 4.55rem;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: .55rem;
+  border: 2px solid var(--gold-2);
+  background: var(--pine-2);
+  box-shadow: 0 4px 12px -6px rgb(13 43 33 / .45);
+}
+.honor-lord-copy {
+  display: grid;
+  gap: .14rem;
+  min-width: 0;
+}
 .honor-low { background: var(--paper); border-color: var(--line-2); }
 .honor-label {
   color: var(--muted); font-size: .62rem; font-weight: 800;
@@ -3330,6 +3362,233 @@ a:hover { text-decoration-color: var(--accent); }
 .record-who { margin-block-start: .35rem; color: var(--ink); font-weight: 750; font-size: .92rem; }
 .photos-section { border-block-end: 0; }
 
+/* ---------- Booby Prize & Duffle Pig Trophy Case ---------- */
+.trophy-case-intro {
+  margin: 0 0 1.25rem;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.trophy-case-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 540px) {
+  .trophy-case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .trophy-case-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.tc-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border-top: 3px solid var(--navy);
+}
+.tc-photo-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  background: #061b13;
+  overflow: hidden;
+  cursor: zoom-in;
+  text-align: left;
+}
+.tc-photo-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .28s ease;
+}
+.tc-card:hover .tc-photo-btn img,
+.duffle-pig-card:hover .duffle-pig-photo img { transform: scale(1.035); }
+.tc-year-badge {
+  position: absolute;
+  inset: .6rem auto auto .6rem;
+  padding: .2rem .58rem;
+  border-radius: 999px;
+  border: 1px solid rgb(242 211 147 / .5);
+  background: rgb(10 30 22 / .86);
+  color: var(--gold);
+  font-size: .68rem;
+  font-weight: 850;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.tc-year-badge.is-bounty {
+  background: var(--gold);
+  border-color: var(--navy);
+  color: var(--navy-2);
+}
+.tc-zoom-hint {
+  position: absolute;
+  inset: auto .6rem .6rem auto;
+  padding: .18rem .5rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / .24);
+  background: rgb(10 22 18 / .74);
+  color: #fffdf8;
+  font-size: .64rem;
+  font-weight: 750;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity .16s ease, transform .16s ease;
+}
+.tc-photo-btn:hover .tc-zoom-hint,
+.tc-photo-btn:focus-visible .tc-zoom-hint { opacity: 1; transform: translateY(0); }
+.tc-body {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: .9rem .95rem 1rem;
+  flex: 1 1 auto;
+}
+.tc-edition {
+  margin: 0;
+  color: var(--accent);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.tc-body h3 {
+  margin: 0;
+  color: var(--pine);
+  font-size: 1.06rem;
+  line-height: 1.2;
+}
+.tc-winner {
+  margin: .1rem 0 0;
+  padding: .28rem .58rem;
+  border-radius: .45rem;
+  border: 1px solid var(--line-2);
+  border-inline-start: 3px solid var(--gold-2);
+  background: var(--paper-2);
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.tc-winner strong { color: var(--pine); font-weight: 800; }
+.tc-desc {
+  margin: .15rem 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.42;
+}
+
+.duffle-pig-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-block-start: 1.25rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgb(242 211 147 / .55);
+  border-inline-start: 4px solid var(--navy);
+  background: linear-gradient(135deg, var(--pine) 0%, var(--pine-2) 100%);
+  color: rgb(255 253 248 / .88);
+}
+.duffle-pig-photo {
+  border-block-end: 1px solid rgb(242 211 147 / .22);
+}
+.duffle-pig-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .65rem;
+  padding: clamp(1.15rem, 3vw, 1.75rem);
+}
+.duffle-pig-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem .85rem;
+}
+.duffle-pig-head .eyebrow { color: var(--gold); margin: 0; }
+.duffle-pig-status {
+  display: inline-flex;
+  align-items: center;
+  padding: .22rem .65rem;
+  border-radius: 999px;
+  border: 1px solid var(--navy);
+  background: var(--gold);
+  color: var(--navy-2);
+  font-size: .68rem;
+  font-weight: 850;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.duffle-pig-copy h3 {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  line-height: 1.12;
+}
+.duffle-pig-copy > p {
+  margin: 0;
+  color: rgb(255 253 248 / .84);
+  font-size: .92rem;
+  line-height: 1.5;
+  max-width: 64ch;
+}
+.duffle-pig-copy strong { color: var(--gold); }
+.duffle-pig-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .6rem;
+  margin: .3rem 0 0;
+}
+@media (min-width: 640px) {
+  .duffle-pig-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.duffle-pig-meta > div {
+  padding: .65rem .8rem;
+  border-radius: .65rem;
+  border: 1px solid rgb(255 255 255 / .14);
+  background: rgb(255 255 255 / .06);
+}
+.duffle-pig-meta dt {
+  color: var(--gold);
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.duffle-pig-meta dd {
+  margin-block-start: .2rem;
+  color: var(--white);
+  font-size: .82rem;
+  line-height: 1.38;
+}
+@media (min-width: 760px) {
+  .duffle-pig-card {
+    grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .duffle-pig-photo {
+    border-block-end: 0;
+    border-inline-end: 1px solid rgb(242 211 147 / .22);
+    height: 100%;
+  }
+}
+
 /* ---------- Photo Archive & Lightbox ---------- */
 .photo-subhead { margin-block-end: .9rem; }
 .photo-subhead h3 { font-size: clamp(1.2rem, 2.5vw, 1.45rem); }
@@ -3463,6 +3722,26 @@ a:hover { text-decoration-color: var(--accent); }
 @media (min-width: 1040px) {
   .honor-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .honor-low { min-height: 6.4rem; }
+  .honor-lord-with-photo {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    gap: .6rem;
+    padding: .9rem .8rem .85rem;
+  }
+  .honor-lord-photo {
+    width: 6.1rem;
+    height: 7.6rem;
+    border-radius: .65rem;
+  }
+  .honor-lord-copy {
+    justify-items: center;
+    gap: .16rem;
+  }
+  .honor-lord-copy .honor-name {
+    font-size: 1.12rem;
+    line-height: 1.18;
+  }
 }
 
 @media (min-width: 620px) {
@@ -5002,6 +5281,13 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .swag-history-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-2); }
   .swag-history-btn.is-primary { background: var(--gold); border-color: var(--navy-soft); color: var(--navy-2); }
   .swag-history-btn.is-primary:hover { background: var(--gold-2); color: var(--navy-2); }
+
+  /* Trophy Case dark mode */
+  .tc-card { border-top-color: var(--navy-soft); }
+  .tc-body h3,
+  .tc-winner strong { color: var(--white); }
+  .tc-winner { background: #13261f; border-color: var(--line-2); border-inline-start-color: var(--gold-2); }
+  .duffle-pig-card { border-inline-start-color: var(--navy-soft); }
 
   @media (min-width: 960px) {
     .nav-stack { background: rgb(14 29 23 / .94); }

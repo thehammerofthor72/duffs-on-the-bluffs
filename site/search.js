@@ -275,7 +275,22 @@
       href: './index.html#stakes',
       summary: 'Highest 36-hole score wins the traveling trophy & Kurt Bonham’s booby prize. First to find a past Duffs ball wins The Duffle Pig.',
       keywords: 'lord of the duffs trophy prize stakes booby prize kurt bonham czar duffle pig lost ball commemorative taco bell hinged club highest score loser winner',
-      actions: []
+      actions: [
+        { label: 'Trophy Case', href: './history.html#trophy-case' }
+      ]
+    },
+    {
+      id: 'trophy-case',
+      title: 'Booby Prize & Duffle Pig Trophy Case',
+      category: 'Trophies',
+      pageLabel: 'The History',
+      href: './history.html#trophy-case',
+      featured: true,
+      summary: 'Museum gallery of every Kurt Bonham Booby Prize (2023 Ball Retriever, 2024 Birdie Bath, 2025 90 Orange Nitro Crossfire Balls, 2026 Taco Bell Headcover & Angle Iron) plus The Duffle Pig (Duffer McSwine figurine).',
+      keywords: 'trophy case booby prize prizes duffle pig duffer mcswine figurine kurt bonham taco bell driver headcover angle iron level best adjustable club hinged club 90 orange nitro crossfire golf balls birdie bath portable ball cleaner washer telescoping ball retriever unclaimed bounty',
+      actions: [
+        { label: 'Open Trophy Case', href: './history.html#trophy-case' }
+      ]
     },
     {
       id: 'evolution-timeline',

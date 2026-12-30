@@ -28,12 +28,44 @@
     2023: { url: 'https://photos.app.goo.gl/rMxcTCGfTciP74gm9', label: '2nd Annual' }
   };
 
-  const YEAR_BOOBY_PRIZES = {
-    2026: 'Taco Bell driver cover & hinged golf club',
-    2025: '90 Nitro golf balls',
-    2024: 'Portable ball washer',
-    2023: 'Collapsible ball retriever'
+  const LORD_HEADSHOTS = {
+    'nathan guimont': './images/nathan-guimont.jpg',
+    "josh o'connor": './images/josh-oconnor.jpg',
+    'luke dlouhy': './images/luke-dlouhy.jpg'
   };
+
+  function getLordHeadshot(name) {
+    const key = String(name || '').toLowerCase().replace(/[’‘]/g, "'").trim();
+    return LORD_HEADSHOTS[key] || '';
+  }
+
+  const TROPHY_CASE_PHOTOS = [
+    {
+      src: './images/trophy-booby-2026.jpg',
+      year: 2026,
+      caption: '2026 Booby Prize (Nathan Guimont, 307) — Vintage Taco Bell driver headcover & Level Best Golf "The Angle Iron" hinged adjustable club.'
+    },
+    {
+      src: './images/trophy-booby-2025.jpg',
+      year: 2025,
+      caption: '2025 Booby Prize (Josh O’Connor, 309) — 90 orange Nitro Crossfire golf balls (two 45-ball value boxes).'
+    },
+    {
+      src: './images/trophy-booby-2024.jpg',
+      year: 2024,
+      caption: '2024 Booby Prize (Luke Dlouhy, 267) — Birdie Bath portable personal golf ball cleaner.'
+    },
+    {
+      src: './images/trophy-booby-2023.jpg',
+      year: 2023,
+      caption: '2023 Inaugural Booby Prize (Josh O’Connor) — Telescoping stainless steel golf ball retriever.'
+    },
+    {
+      src: './images/trophy-duffle-pig.jpg',
+      year: 'Bounty',
+      caption: 'The Duffle Pig (Unclaimed) — The vintage Duffer McSwine figurine awaits the first Duff to find a lost prior-year commemorative Duffs golf ball during tournament play.'
+    }
+  ];
 
   const HIGHLIGHT_PHOTOS = [
     {
@@ -188,14 +220,19 @@
             <h3><span>${ev.year}</span>${ev.subtitle && ev.year === 2026 ? `<span class="honor-sub">${escapeHtml(ev.subtitle)}</span>` : ''}</h3>
           </header>
           <div class="honor-prizes">
-            ${high ? `
-              <div class="honor-row honor-lord">
-                <span class="honor-label">Lord of the Duffs</span>
-                <span class="honor-name">${escapeHtml(high.name)}</span>
-                <span class="honor-score">${high.gross} <small>(${fmtToPar(high.toPar)})</small></span>
-                ${YEAR_BOOBY_PRIZES[ev.year] ? `<span class="honor-booby"><strong>Booby Prize:</strong> ${escapeHtml(YEAR_BOOBY_PRIZES[ev.year])}</span>` : ''}
+            ${high ? (() => {
+              const photo = getLordHeadshot(high.name);
+              return `
+              <div class="honor-row honor-lord${photo ? ' honor-lord-with-photo' : ''}">
+                ${photo ? `<img class="honor-lord-photo" src="${photo}" width="600" height="800" alt="${escapeHtml(high.name)}, ${ev.year} Lord of the Duffs" loading="lazy">` : ''}
+                <div class="honor-lord-copy">
+                  <span class="honor-label">Lord of the Duffs</span>
+                  <span class="honor-name">${escapeHtml(high.name)}</span>
+                  <span class="honor-score">${high.gross} <small>(${fmtToPar(high.toPar)})</small></span>
+                </div>
               </div>
-            ` : ''}
+              `;
+            })() : ''}
             ${low ? `
               <div class="honor-row honor-low">
                 <span class="honor-label">Low Gross</span>
@@ -223,12 +260,19 @@
             <h3>${ev.year}</h3>
           </header>
           <div class="honor-prizes">
-            <div class="honor-row honor-lord">
-              <span class="honor-label">Lord of the Duffs</span>
-              <span class="honor-name">${escapeHtml(ev.lordOfTheDuffs)}</span>
-              <span class="honor-score"><small>Score lost to history</small></span>
-              ${YEAR_BOOBY_PRIZES[ev.year] ? `<span class="honor-booby"><strong>Booby Prize:</strong> ${escapeHtml(YEAR_BOOBY_PRIZES[ev.year])}</span>` : ''}
-            </div>
+            ${(() => {
+              const photo = getLordHeadshot(ev.lordOfTheDuffs);
+              return `
+              <div class="honor-row honor-lord${photo ? ' honor-lord-with-photo' : ''}">
+                ${photo ? `<img class="honor-lord-photo" src="${photo}" width="600" height="800" alt="${escapeHtml(ev.lordOfTheDuffs)}, ${ev.year} Lord of the Duffs" loading="lazy">` : ''}
+                <div class="honor-lord-copy">
+                  <span class="honor-label">Lord of the Duffs</span>
+                  <span class="honor-name">${escapeHtml(ev.lordOfTheDuffs)}</span>
+                  <span class="honor-score"><small>Score lost to history</small></span>
+                </div>
+              </div>
+              `;
+            })()}
             <div class="honor-row honor-low">
               <span class="honor-label">Pre-Squabbit Era</span>
               <p class="honor-legacy-note">${escapeHtml(ev.note)}</p>
@@ -751,15 +795,18 @@
     const photoYears = Array.from(new Set(HIGHLIGHT_PHOTOS.map((p) => p.year))).sort((a, b) => b - a);
     let activeFilter = 'all';
     let visiblePhotos = HIGHLIGHT_PHOTOS;
+    let lightboxPhotos = HIGHLIGHT_PHOTOS;
     let currentIdx = 0;
 
     function showPhoto(idx) {
-      if (!visiblePhotos.length || !lbImg || !lbCap) return;
-      currentIdx = (idx + visiblePhotos.length) % visiblePhotos.length;
-      const item = visiblePhotos[currentIdx];
+      if (!lightboxPhotos.length || !lbImg || !lbCap) return;
+      currentIdx = (idx + lightboxPhotos.length) % lightboxPhotos.length;
+      const item = lightboxPhotos[currentIdx];
       lbImg.src = item.src;
       lbImg.alt = item.caption;
-      lbCap.textContent = `${item.year} — ${item.caption}`;
+      lbCap.textContent = typeof item.year === 'number'
+        ? `${item.year} — ${item.caption}`
+        : item.caption;
       const album = YEAR_ALBUMS[item.year];
       if (lbAlbum) {
         if (album) {
@@ -771,6 +818,21 @@
         }
       }
     }
+
+    function openLightboxList(list, idx) {
+      if (!dialog || !list || !list.length) return;
+      lightboxPhotos = list;
+      showPhoto(idx);
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    }
+
+    // Wire Trophy Case artifact cards into the shared History lightbox
+    document.querySelectorAll('[data-trophy-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openLightboxList(TROPHY_CASE_PHOTOS, Number(btn.dataset.trophyIdx || 0));
+      });
+    });
 
     function drawGallery() {
       visiblePhotos = activeFilter === 'all'
@@ -819,8 +881,7 @@
 
       galleryEl.querySelectorAll('[data-photo-idx]').forEach((card) => {
         const open = () => {
-          showPhoto(Number(card.dataset.photoIdx));
-          if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+          openLightboxList(visiblePhotos, Number(card.dataset.photoIdx));
         };
         card.addEventListener('click', open);
         card.addEventListener('keydown', (e) => {
