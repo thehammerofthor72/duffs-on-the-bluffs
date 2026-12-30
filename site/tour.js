@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'duffs-welcome-tour-v2';
+  const STORAGE_KEY = 'duffs-welcome-tour-v3';
 
   const SLIDES = [
     {
@@ -14,58 +14,58 @@
             <span class="tour-mini-badge">01</span>
             <div>
               <strong>The Charter</strong>
-              <p>Itinerary, course specs, history, photos &amp; scorecards, live weather, packing list, SWAG, and lodging.</p>
+              <p>Itinerary, tabbed course cards (specs, history, photos &amp; scorecards), live weather, synced packing list, 2027 &amp; historical SWAG archive, and lodging.</p>
             </div>
           </div>
           <div class="tour-mini-card">
             <span class="tour-mini-badge">02</span>
             <div>
               <strong>The Field</strong>
-              <p>Live 2027 RSVP roster plus the Payment Tracker with one-tap PayPal &amp; Cash App.</p>
+              <p>Expandable player profiles &amp; scouting reports, Payment Tracker, 2027 Bluffs Book prop picks, and the live Carpool Board.</p>
             </div>
           </div>
           <div class="tour-mini-card">
             <span class="tour-mini-badge">03</span>
             <div>
               <strong>The History</strong>
-              <p>Past Lords of the Duffs, booby prizes, hole-by-hole Squabbit scorecards &amp; photo albums.</p>
+              <p>Past Lords of the Duffs, Booby Prize &amp; Duffle Pig Trophy Case, hole-by-hole scorebooks, Bluffs House of Horrors analytics, and photo albums.</p>
             </div>
           </div>
           <div class="tour-mini-card">
             <span class="tour-mini-badge">04</span>
             <div>
               <strong>The Founders</strong>
-              <p>The May 23, 2022 origin story from Red Wing Brewery and the Hall of Founders.</p>
+              <p>The May 23, 2022 origin story from Red Wing Brewery, career records, and the Hall of Founders.</p>
             </div>
           </div>
         </div>
       `
     },
     {
-      eyebrow: 'New · Attendee Accounts',
+      eyebrow: 'Attendee Accounts',
       title: 'Sign In as a Confirmed Duff',
-      intro: 'Public visitors browse read-only, while confirmed 2027 Duffs can sign in with Google or a one-tap email link (no password needed):',
+      intro: 'Public visitors browse read-only, while confirmed 2027 Duffs sign in with Google or a one-tap email link (no password needed):',
       bodyHtml: `
         <div class="tour-extras">
           <div class="tour-extra-row">
-            <span class="tour-extra-icon" aria-hidden="true">✓</span>
+            <span class="tour-extra-icon" aria-hidden="true">★</span>
             <div>
-              <strong>Cross-Device Packing List</strong>
-              <p>Unlock interactive checkboxes on The Charter and sync your packing progress automatically between your phone and computer.</p>
+              <strong>2027 Bluffs Book &amp; Carpool Board</strong>
+              <p>Submit bragging-rights prop picks with live crowd odds, volunteer to drive, claim open seats, and view private driver contact info to coordinate rides.</p>
             </div>
           </div>
           <div class="tour-extra-row">
-            <span class="tour-extra-icon" aria-hidden="true">★</span>
+            <span class="tour-extra-icon" aria-hidden="true">✓</span>
             <div>
-              <strong>Personalized “You” Highlights</strong>
-              <p>Spot your own row immediately on The Field, Payment Tracker, Exhibition roster, and History leaderboards.</p>
+              <strong>Synced Packing List &amp; Highlights</strong>
+              <p>Check off essentials on The Charter across your phone and computer, and spot “You” highlights on rosters, payments, and leaderboards.</p>
             </div>
           </div>
           <div class="tour-extra-row">
             <span class="tour-extra-icon" aria-hidden="true">⛳</span>
             <div>
-              <strong>Ready for Live Scoring &amp; Potluck</strong>
-              <p>Signing in now automatically unlocks interactive scoring and banquet signups as soon as those features go live.</p>
+              <strong>Ready for In-App Live Scoring &amp; GPS</strong>
+              <p>Signing in now automatically unlocks built-in live scoring, Golf GPS, tee-time selection, and banquet signups as soon as they launch.</p>
             </div>
           </div>
         </div>
@@ -77,24 +77,24 @@
     {
       eyebrow: 'Fastest Way Around',
       title: 'Find Anything Fast with Search',
-      intro: 'Need course directions, lodging info, fees, or a Duff’s past scores? Just tap Search from any page.',
+      intro: 'Need course directions, carpools, trophy lore, fees, or a Duff’s past scores? Just tap Search from any page.',
       bodyHtml: `
         <div class="tour-search-demo" aria-hidden="true">
           <div class="tour-search-bar">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="16.65" y1="16.65" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-            <span>Try “directions”, “lodging”, “how much”, or a player’s name…</span>
+            <span>Try “carpools”, “bluffs book”, “directions”, or a player’s name…</span>
           </div>
           <div class="tour-demo-pills">
             <span>Course Directions ↗</span>
-            <span>PayPal / Cash App ↗</span>
-            <span>Packing List</span>
-            <span>Photo Albums ↗</span>
+            <span>2027 Bluffs Book</span>
+            <span>Carpool Board</span>
+            <span>Trophy Case</span>
           </div>
         </div>
         <ul class="tour-tips">
           <li><strong>On your phone:</strong> use the Search bar in the top menu, or tap the floating <strong>Search</strong> button that appears in the bottom-right as you scroll.</li>
           <li><strong>On desktop:</strong> click <strong>Search</strong> in the sticky bar or press <kbd>/</kbd> (or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>) anytime.</li>
-          <li><strong>One-tap shortcuts:</strong> results include direct Google Maps directions, PayPal/Cash App links, and calendar downloads.</li>
+          <li><strong>One-tap shortcuts:</strong> results include direct Google Maps directions, calendar downloads, and quick jumps straight to tabs and photo albums.</li>
         </ul>
         <div class="tour-try-row">
           <button type="button" class="tour-try-btn" data-tour-try-search>Try Search Now &rarr;</button>
@@ -110,8 +110,8 @@
           <div class="tour-extra-row">
             <span class="tour-extra-icon" aria-hidden="true">✓</span>
             <div>
-              <strong>Synced Packing List &amp; Calendar</strong>
-              <p>Sign in as a confirmed Duff to check off essentials across devices, and tap <strong>Mark Your Calendar</strong> to block out May 23–24 in one click.</p>
+              <strong>Calendar, Lodging Meters &amp; Galleries</strong>
+              <p>Tap <strong>Mark Your Calendar</strong> to block out May 23–24, track live overnight headcount against cabin capacity, and tap any SWAG or Trophy Case photo to inspect full-size.</p>
             </div>
           </div>
           <div class="tour-extra-row">
