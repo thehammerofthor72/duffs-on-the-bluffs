@@ -1181,6 +1181,48 @@
     } catch (_) {}
   }
 
+  // ---------- 9. Live Carpool Summary Pill on Charter ----------
+  async function initCharterCarpoolSummary() {
+    const pill = document.getElementById('carpool-summary-pill');
+    const note = document.getElementById('carpool-summary-note');
+    if (!pill) return;
+    const cfg = window.DUFFS_LIVE_CONFIG;
+    const dbUrl = cfg && cfg.firebase && cfg.firebase.databaseURL
+      ? cfg.firebase.databaseURL.replace(/\/+$/, '')
+      : '';
+    if (!dbUrl) return;
+    const eventId = encodeURIComponent((cfg && cfg.eventId) || 'duffs2027');
+    try {
+      const res = await fetch(`${dbUrl}/carpools/${eventId}/cars.json`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const cars = (data && typeof data === 'object')
+        ? Object.values(data).filter((c) => c && c.driverName)
+        : [];
+      if (!cars.length) {
+        pill.textContent = 'Drivers Needed · Sign Up';
+        return;
+      }
+      let open = 0;
+      let total = 0;
+      cars.forEach((c) => {
+        const s = Math.max(1, Number(c.seats || 1));
+        const r = c.riders && typeof c.riders === 'object' ? Object.keys(c.riders).length : 0;
+        total += s;
+        open += Math.max(0, s - r);
+      });
+      const dLabel = `${cars.length} ${cars.length === 1 ? 'Driver' : 'Drivers'}`;
+      const sLabel = open === 0 ? 'All Seats Full' : `${open} Open ${open === 1 ? 'Seat' : 'Seats'}`;
+      pill.textContent = `${dLabel} · ${sLabel}`;
+      if (note) {
+        const origins = Array.from(new Set(cars.map((c) => c.origin).filter(Boolean))).slice(0, 4);
+        if (origins.length) {
+          note.textContent = `Cars heading to Red Wing from ${origins.join(', ')}${cars.length > 4 ? ' & more' : ''} (${total - open} of ${total} seats claimed).`;
+        }
+      }
+    } catch (_) {}
+  }
+
   initCountdown();
   initPackingChecklist();
   initCourseTourEmbeds();
@@ -1189,4 +1231,5 @@
   initCourseTabsAndPhotos();
   initSwagShowcase();
   initScorecardModal();
+  initCharterCarpoolSummary();
 })();

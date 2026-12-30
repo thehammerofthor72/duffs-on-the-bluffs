@@ -748,18 +748,22 @@
     const rosterPanel = document.getElementById('panel-roster');
     const paymentsPanel = document.getElementById('panel-payments');
     const picksPanel = document.getElementById('panel-picks');
+    const carpoolsPanel = document.getElementById('panel-carpools');
     const heading = document.getElementById('attendees-heading');
     if (!tabs.length || !rosterPanel || !paymentsPanel) return;
 
     function selectView(view, updateHash) {
-      const target = (view === 'payments' || view === 'picks') ? view : 'roster';
+      const target = (view === 'payments' || view === 'picks' || view === 'carpools') ? view : 'roster';
       rosterPanel.hidden = target !== 'roster';
       paymentsPanel.hidden = target !== 'payments';
       if (picksPanel) picksPanel.hidden = target !== 'picks';
+      if (carpoolsPanel) carpoolsPanel.hidden = target !== 'carpools';
       if (heading) {
         heading.textContent = target === 'payments'
           ? 'Payment Tracker'
-          : (target === 'picks' ? '2027 Bluffs Book' : 'Confirmed Attendees');
+          : (target === 'picks'
+            ? '2027 Bluffs Book'
+            : (target === 'carpools' ? '2027 Carpools' : 'Confirmed Attendees'));
       }
 
       tabs.forEach((btn) => {
@@ -782,12 +786,15 @@
 
     const hashView = window.location.hash === '#payments'
       ? 'payments'
-      : (window.location.hash === '#picks' ? 'picks' : 'roster');
+      : (window.location.hash === '#picks'
+        ? 'picks'
+        : (window.location.hash === '#carpools' ? 'carpools' : 'roster'));
     selectView(hashView, false);
 
     window.addEventListener('hashchange', () => {
       if (window.location.hash === '#payments') selectView('payments', false);
       else if (window.location.hash === '#picks') selectView('picks', false);
+      else if (window.location.hash === '#carpools') selectView('carpools', false);
       else if (window.location.hash === '#roster') selectView('roster', false);
     });
   }

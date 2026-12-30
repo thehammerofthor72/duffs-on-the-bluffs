@@ -21,7 +21,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=63">
+  <link rel="stylesheet" href="./styles.css?v=64">
 </head>
 <body id="top">
   <a class="skip-link" href="#itinerary">Skip to itinerary</a>
@@ -901,12 +901,15 @@
           </article>
         </div>
 
-        <article class="panel carpool-panel">
+        <article class="panel carpool-panel" id="carpools">
           <div>
             <h3>Transportation to/from Red Wing</h3>
-            <p class="carpool-note">Carpool groupings will be coordinated once overnight lodging and headcount are finalized.</p>
+            <p class="carpool-note" id="carpool-summary-note">Volunteer to drive, claim an open seat from your part of town, and coordinate pickup with fellow Duffs on the 2027 Carpool Board.</p>
           </div>
-          <span class="carpool-tbd">Carpools TBD</span>
+          <div class="carpool-panel-actions">
+            <span class="carpool-live-pill" id="carpool-summary-pill">Carpool Board Open</span>
+            <a class="carpool-open-btn" href="./attendees.html#carpools">Open Carpool Board &rarr;</a>
+          </div>
         </article>
       </section>
     </div>
@@ -956,9 +959,9 @@
   <script src="./data/firebase-config.js" defer></script>
   <script src="./auth.js?v=6" defer></script>
   <script src="./weather.js" defer></script>
-  <script src="./charter.js?v=13" defer></script>
+  <script src="./charter.js?v=14" defer></script>
   <script src="./pwa.js?v=2" defer></script>
-  <script src="./search.js?v=25" defer></script>
+  <script src="./search.js?v=26" defer></script>
   <script src="./tour.js?v=5" defer></script>
 </body>
 </html>

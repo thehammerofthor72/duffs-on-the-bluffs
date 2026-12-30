@@ -29,6 +29,19 @@
       ]
     },
     {
+      id: 'carpools-board',
+      title: '2027 Carpool Board · Rides to Red Wing',
+      category: 'Field',
+      pageLabel: 'The Field',
+      href: './attendees.html#carpools',
+      featured: true,
+      summary: 'Volunteer to drive, list available seats & departure details, claim a spot in a Duff’s car, or raise your hand if you need a ride to Red Wing.',
+      keywords: 'carpool carpools ride rides drive driver passenger seats transportation travel red wing honda odyssey lift pickup coordinate',
+      actions: [
+        { label: 'Open Carpool Board', href: './attendees.html#carpools' }
+      ]
+    },
+    {
       id: 'house-of-horrors',
       title: 'Bluffs House of Horrors & Hardest Holes',
       category: 'History',
