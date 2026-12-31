@@ -4264,7 +4264,7 @@ a:hover { text-decoration-color: var(--accent); }
 .sc-nine-wrap { overflow-x: auto; border: 1px solid var(--line-2); border-radius: .6rem; background: #fff; }
 .sc-table { width: 100%; border-collapse: collapse; font-size: .78rem; font-variant-numeric: tabular-nums; }
 .sc-table th, .sc-table td {
-  padding: .34rem .3rem; text-align: center;
+  padding: .42rem .28rem; text-align: center;
   border-block-end: 1px solid var(--line);
 }
 .sc-table tbody tr:last-child th, .sc-table tbody tr:last-child td { border-block-end: 0; }
@@ -4275,25 +4275,87 @@ a:hover { text-decoration-color: var(--accent); }
 .sc-table thead tr:first-child .sc-sum { background: var(--pine-2); color: var(--gold); }
 .sc-sum-val { color: var(--pine); }
 
+/* Pro-style hole score differentiation: circles under par, plain par, squares over par */
 .sc-val {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 1.55rem; height: 1.55rem; padding-inline: .2rem;
-  border-radius: 999px; font-weight: 750;
+  min-width: 1.65rem; height: 1.65rem; padding-inline: .2rem;
+  font-size: .78rem; font-weight: 800; line-height: 1;
+  font-style: normal;
+  box-sizing: border-box;
 }
-.sc-eagle { background: var(--gold); color: var(--pine-2); box-shadow: 0 0 0 2px var(--pine); }
-.sc-birdie { background: var(--pine); color: var(--gold); }
-.sc-par { color: var(--pine); }
-.sc-bogey { color: var(--ink); }
-.sc-double { background: var(--paper-2); color: var(--ink); border-radius: .3rem; }
-.sc-triple { background: #f3e0c2; color: #784812; border-radius: .3rem; }
-.sc-blowup { background: #f4d3cc; color: #8c2414; border-radius: .3rem; font-weight: 850; }
+/* Eagle or better (-2+): Championship gold double-circle */
+.sc-eagle {
+  border-radius: 999px;
+  background: #e6bd6a;
+  color: #0d2b21;
+  border: 1.5px solid #0d2b21;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #c59534;
+}
+/* Birdie (-1): Masters emerald single circle */
+.sc-birdie {
+  border-radius: 999px;
+  background: #177245;
+  color: #fffdf8;
+  box-shadow: 0 1px 3px rgb(13 43 33 / .28);
+}
+/* Par (E): Clean unadorned number */
+.sc-par {
+  border-radius: .2rem;
+  background: transparent;
+  color: var(--pine);
+  font-weight: 750;
+}
+/* Bogey (+1): Crisp single navy square outline */
+.sc-bogey {
+  border-radius: .24rem;
+  background: rgb(22 44 77 / .07);
+  color: #162c4d;
+  border: 1.5px solid #35598c;
+}
+/* Double Bogey (+2): Classic amber double-square */
+.sc-double {
+  border-radius: .24rem;
+  background: #fef3d6;
+  color: #7c4408;
+  border: 1.5px solid #c97d18;
+  box-shadow: inset 0 0 0 1.5px #fffdf8, inset 0 0 0 2.8px #c97d18;
+}
+/* Triple Bogey (+3): Solid burnt-orange square */
+.sc-triple {
+  border-radius: .26rem;
+  background: #d96b1f;
+  color: #fffdf8;
+}
+/* Quad+ (+4 to 9): Deep crimson filled square */
+.sc-quad {
+  border-radius: .26rem;
+  background: #b83227;
+  color: #fffdf8;
+}
+/* 10+ Blowup: Dark oxblood danger badge with gold inner ring */
+.sc-blowup {
+  border-radius: .3rem;
+  background: #5c1010;
+  color: #f9df9e;
+  border: 1.5px solid #a82820;
+  box-shadow: inset 0 0 0 1.5px rgb(242 211 147 / .55);
+  font-weight: 900;
+}
 .sc-empty { color: var(--line-2); }
 
 .sc-legend {
-  display: flex; flex-wrap: wrap; gap: .45rem 1rem;
-  color: var(--muted); font-size: .72rem; font-weight: 650;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .95rem;
+  margin: .15rem 0 0;
+  color: var(--muted); font-size: .72rem; font-weight: 700;
 }
-.sc-legend span { display: inline-flex; align-items: center; gap: .32rem; }
+.sc-legend span { display: inline-flex; align-items: center; gap: .38rem; }
+.sc-val.sc-key {
+  min-width: 1.32rem; height: 1.32rem; padding-inline: .14rem;
+  font-size: .64rem;
+}
+.sc-val.sc-key.sc-eagle {
+  box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 2.8px #c59534;
+}
 .sc-dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 999px; }
 
 .records-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
@@ -6436,9 +6498,36 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .lb-row.is-lord { background: rgb(242 211 147 / .12); }
   .lb-row.is-lord:hover { background: rgb(242 211 147 / .2); }
   .sc-table .sc-sum { background: #13261f; }
-  .sc-double { background: #244034; color: var(--ink); }
-  .sc-triple { background: rgb(230 189 106 / .2); color: var(--gold); }
-  .sc-blowup { background: rgb(232 114 92 / .24); color: #ffb3a6; }
+  .sc-eagle {
+    background: #f2d393;
+    color: #0c241c;
+    border-color: #0c241c;
+    box-shadow: 0 0 0 2px #1b342a, 0 0 0 3.5px #e6bd6a;
+  }
+  .sc-val.sc-key.sc-eagle {
+    box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 2.8px #e6bd6a;
+  }
+  .sc-birdie { background: #238b54; color: #fffdf8; }
+  .sc-par { color: #f2f7f4; }
+  .sc-bogey {
+    background: rgb(147 197 253 / .13);
+    color: #dbeafe;
+    border-color: #7db4f5;
+  }
+  .sc-double {
+    background: rgb(234 179 8 / .18);
+    color: #fde68a;
+    border-color: #eab308;
+    box-shadow: inset 0 0 0 1.5px #1b342a, inset 0 0 0 2.8px #eab308;
+  }
+  .sc-triple { background: #e07224; color: #fffdf8; }
+  .sc-quad { background: #cc3a2f; color: #fffdf8; }
+  .sc-blowup {
+    background: #731616;
+    color: #fde68a;
+    border-color: #f87171;
+    box-shadow: inset 0 0 0 1.5px rgb(253 230 138 / .5);
+  }
 
   .activities li { color: var(--ink); }
   .mobile-brand-bar {

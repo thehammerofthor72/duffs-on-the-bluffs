@@ -316,7 +316,8 @@
       if (diff <= -2) cls = 'sc-eagle';
       else if (diff === -1) cls = 'sc-birdie';
       else if (score >= 10) cls = 'sc-blowup';
-      else if (diff >= 3) cls = 'sc-triple';
+      else if (diff >= 4) cls = 'sc-quad';
+      else if (diff === 3) cls = 'sc-triple';
       else if (diff === 2) cls = 'sc-double';
       else if (diff === 1) cls = 'sc-bogey';
       return `<td><span class="sc-val ${cls}">${score}</span></td>`;
@@ -480,12 +481,15 @@
             <div class="sc-wrap">
               ${renderRoundScorecard('Round 1 · The Lowlands', p.r1, ev.courses.r1.pars)}
               ${renderRoundScorecard('Round 2 · The Highlands', p.r2, ev.courses.r2.pars)}
-              <p class="sc-legend">
-                <span><i class="sc-dot sc-eagle"></i> Eagle</span>
-                <span><i class="sc-dot sc-birdie"></i> Birdie</span>
-                <span><i class="sc-dot sc-double"></i> Double</span>
-                <span><i class="sc-dot sc-triple"></i> +3 or more</span>
-                <span><i class="sc-dot sc-blowup"></i> 10+ strokes</span>
+              <p class="sc-legend" aria-label="Scorecard legend">
+                <span><i class="sc-val sc-key sc-eagle" aria-hidden="true">2</i> Eagle&minus;</span>
+                <span><i class="sc-val sc-key sc-birdie" aria-hidden="true">3</i> Birdie</span>
+                <span><i class="sc-val sc-key sc-par" aria-hidden="true">4</i> Par</span>
+                <span><i class="sc-val sc-key sc-bogey" aria-hidden="true">5</i> Bogey</span>
+                <span><i class="sc-val sc-key sc-double" aria-hidden="true">6</i> Double</span>
+                <span><i class="sc-val sc-key sc-triple" aria-hidden="true">7</i> Triple</span>
+                <span><i class="sc-val sc-key sc-quad" aria-hidden="true">8</i> Quad+</span>
+                <span><i class="sc-val sc-key sc-blowup" aria-hidden="true">10</i> 10+</span>
               </p>
             </div>
           </td>
