@@ -10,9 +10,15 @@
       href: './index.html',
       icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
       items: [
-        { label: 'Trip Itinerary', href: './index.html#itinerary', desc: 'May 23–24 schedule & calendar' },
-        { label: 'The Pre-Game', href: './index.html#pre-game', desc: 'Exhibition round, banquet & after dark' },
-        { label: 'The Main Event', href: './index.html#main-event', desc: 'Lowlands, Highlands & scorecards' },
+        {
+          label: 'Trip Itinerary',
+          href: './index.html#itinerary',
+          desc: 'May 23–24 schedule & calendar',
+          children: [
+            { label: 'The Pre-Game', href: './index.html#pre-game', desc: 'Sun · Exhibition, banquet & after dark' },
+            { label: 'The Main Event', href: './index.html#main-event', desc: 'Mon · Lowlands, Highlands & scorecards' }
+          ]
+        },
         { label: 'What’s at Stake', href: './index.html#stakes', desc: 'Lord of the Duffs & Duffle Pig' },
         { label: 'Essentials to Pack', href: './index.html#packing', desc: 'Synced attendee checklist' },
         { label: 'SWAG & Archive', href: './index.html#swag', desc: '2027 kit + 2023–2026 vault' },
@@ -167,11 +173,23 @@
         </div>
         <ul class="nav-dd-list" role="list">
           ${page.items.map((item) => `
-            <li>
+            <li${item.children && item.children.length ? ' class="nav-dd-has-children"' : ''}>
               <a class="nav-dd-link" href="${escapeHtml(item.href)}" role="menuitem">
                 <strong>${escapeHtml(item.label)}</strong>
                 <span>${escapeHtml(item.desc)}</span>
               </a>
+              ${item.children && item.children.length ? `
+                <ul class="nav-dd-sublist" role="list">
+                  ${item.children.map((sub) => `
+                    <li>
+                      <a class="nav-dd-link nav-dd-sublink" href="${escapeHtml(sub.href)}" role="menuitem">
+                        <strong>${escapeHtml(sub.label)}</strong>
+                        <span>${escapeHtml(sub.desc)}</span>
+                      </a>
+                    </li>
+                  `).join('')}
+                </ul>
+              ` : ''}
             </li>
           `).join('')}
         </ul>
@@ -262,11 +280,25 @@
             </a>
           </div>
           <ul class="drawer-subgrid" role="list">
-            ${page.items.map((item) => `
-              <li>
-                <a class="drawer-sublink" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>
-              </li>
-            `).join('')}
+            ${page.items.map((item) => {
+              if (item.children && item.children.length) {
+                return `
+                  <li class="drawer-parent-block">
+                    <a class="drawer-sublink drawer-sublink-parent" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>
+                    <ul class="drawer-nested-list" role="list">
+                      ${item.children.map((sub) => `
+                        <li><a class="drawer-sublink drawer-sublink-child" href="${escapeHtml(sub.href)}">&rdsh; ${escapeHtml(sub.label)}</a></li>
+                      `).join('')}
+                    </ul>
+                  </li>
+                `;
+              }
+              return `
+                <li>
+                  <a class="drawer-sublink" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>
+                </li>
+              `;
+            }).join('')}
           </ul>
         </section>
       `;

@@ -473,6 +473,24 @@ a:hover { text-decoration-color: var(--accent); }
     border-color: var(--line-2) !important;
   }
   .nav-dd-link:hover strong { color: var(--navy); }
+  .nav-dd-sublist {
+    display: grid;
+    gap: .1rem;
+    margin: .14rem 0 .25rem .72rem;
+    padding: .08rem 0 .08rem .58rem;
+    list-style: none;
+    border-inline-start: 2px solid var(--gold-2);
+  }
+  .nav-dd-sublink {
+    padding: .34rem .52rem !important;
+  }
+  .nav-dd-sublink strong {
+    font-size: .78rem;
+    color: var(--navy);
+  }
+  .nav-dd-sublink span {
+    font-size: .69rem;
+  }
 }
 
 /* ---------- Itinerary ---------- */
@@ -5170,6 +5188,24 @@ body.nav-drawer-open { overflow: hidden; }
   background: var(--gold);
   color: var(--navy-2);
 }
+.drawer-parent-block {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: .32rem;
+}
+.drawer-nested-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .32rem;
+  margin: 0 0 0 .55rem;
+  padding: 0 0 0 .55rem;
+  list-style: none;
+  border-inline-start: 2px solid var(--gold-2);
+}
+.drawer-sublink-child {
+  font-size: .72rem;
+  color: var(--muted);
+}
 
 .drawer-footer {
   display: grid;
@@ -6432,6 +6468,7 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   }
   .nav-dd-all { color: var(--gold) !important; }
   .nav-dd-link strong { color: var(--white); }
+  .nav-dd-sublink strong { color: var(--gold); }
   .nav-dd-link:hover { background: #1a3329 !important; border-color: var(--line-2) !important; }
   .nav-dd-link:hover strong { color: var(--gold); }
   .drawer-search-btn svg { color: var(--gold); }
