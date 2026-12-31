@@ -151,7 +151,8 @@
     if (diff <= -2) return 'sc-eagle';
     if (diff === -1) return 'sc-birdie';
     if (strokes >= 10) return 'sc-blowup';
-    if (diff >= 3) return 'sc-triple';
+    if (diff >= 4) return 'sc-quad';
+    if (diff === 3) return 'sc-triple';
     if (diff === 2) return 'sc-double';
     if (diff === 1) return 'sc-bogey';
     return 'sc-par';
@@ -1136,6 +1137,16 @@
         </thead>
         <tbody>${playerRows}</tbody>
       </table>
+      <p class="sc-legend" aria-label="Scorecard legend">
+        <span><i class="sc-val sc-key sc-eagle" aria-hidden="true">2</i> Eagle&minus;</span>
+        <span><i class="sc-val sc-key sc-birdie" aria-hidden="true">3</i> Birdie</span>
+        <span><i class="sc-val sc-key sc-par" aria-hidden="true">4</i> Par</span>
+        <span><i class="sc-val sc-key sc-bogey" aria-hidden="true">5</i> Bogey</span>
+        <span><i class="sc-val sc-key sc-double" aria-hidden="true">6</i> Double</span>
+        <span><i class="sc-val sc-key sc-triple" aria-hidden="true">7</i> Triple</span>
+        <span><i class="sc-val sc-key sc-quad" aria-hidden="true">8</i> Quad+</span>
+        <span><i class="sc-val sc-key sc-blowup" aria-hidden="true">10</i> 10+</span>
+      </p>
     `;
   }
 
