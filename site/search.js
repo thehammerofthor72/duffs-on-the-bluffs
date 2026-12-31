@@ -952,23 +952,28 @@
     brandLink.appendChild(brandImg);
     navInner.insertBefore(brandLink, navInner.firstChild);
 
-    // Mobile compact sticky header bar (< 960px)
+    // Mobile compact sticky header bar (< 960px) — streamlined for native bottom tab bar
     const mobileBar = document.createElement('div');
     mobileBar.className = 'mobile-brand-bar';
-    const mobilePages = [
-      { file: 'index.html', label: 'Charter' },
-      { file: 'attendees.html', label: 'Field' },
-      { file: 'history.html', label: 'History' },
-      { file: 'founders.html', label: 'Founders' }
-    ];
+    const pageTitleMap = {
+      'index.html': 'The Charter',
+      'attendees.html': 'The Field',
+      'history.html': 'The History',
+      'founders.html': 'The Founders'
+    };
+    const currentLabel = pageTitleMap[currentPage] || 'Duffs 2027';
     mobileBar.innerHTML = `
       <a class="mobile-brand-logo" href="${isHome ? '#top' : './index.html'}" aria-label="${isHome ? 'Back to top — Duffs on the Bluffs' : 'Duffs on the Bluffs home'}">
         <img src="./images/duffs-logo-440.webp" width="440" height="250" alt="">
       </a>
-      <nav class="mobile-brand-links" aria-label="Quick navigation">
-        ${mobilePages.map((p) => `<a href="./${p.file}"${p.file === currentPage ? ' aria-current="page"' : ''}>${p.label}</a>`).join('')}
-      </nav>
-      <button type="button" class="mobile-brand-auth" data-auth-mobile-btn data-auth-open hidden aria-label="Attendee account"></button>
+      <span class="mobile-brand-title">${currentLabel}</span>
+      <div class="mobile-brand-actions">
+        <button type="button" class="mobile-brand-search" data-search-open aria-label="Search site">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="16.65" y1="16.65" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>Search</span>
+        </button>
+        <button type="button" class="mobile-brand-auth" data-auth-mobile-btn data-auth-open hidden aria-label="Attendee account"></button>
+      </div>
     `;
     document.body.appendChild(mobileBar);
     if (window.DUFFS_AUTH && typeof window.DUFFS_AUTH.refreshUI === 'function') {

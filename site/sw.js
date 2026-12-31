@@ -1,14 +1,15 @@
-const CACHE_NAME = 'duffs-pwa-v74';
+const CACHE_NAME = 'duffs-pwa-v75';
 
 const APP_SHELL = [
   './',
   './attendees',
   './history',
   './founders',
-  './styles.css?v=64',
+  './styles.css?v=65',
   './data/firebase-config.js',
   './auth.js?v=6',
-  './search.js?v=26',
+  './search.js?v=27',
+  './nav.js?v=1',
   './tour.js?v=6',
   './weather.js',
   './charter.js?v=14',
