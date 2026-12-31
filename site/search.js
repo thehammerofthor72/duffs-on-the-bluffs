@@ -362,13 +362,28 @@
     },
     {
       id: 'origin-story',
-      title: 'Origin Story (May 23, 2022)',
+      title: 'Origin Story & Order Creed (May 23, 2022)',
       category: 'Founders',
       pageLabel: 'Founders',
       href: './founders.html#origin',
-      summary: 'Six original Duffs gathered at Red Wing Brewery for riverwater IPAs & flavorless cheese logs before staying at Country Inn & Suites.',
-      keywords: 'origin story history how it began 2022 inaugural first year red wing brewery riverwater ipa cheese logs country inn suites original six',
-      actions: []
+      summary: 'Six original Duffs at Red Wing Brewery & Country Inn, plus the official Order of the Duffs Creed, motto ("SWING BELOW THE BALLS!"), and Articles.',
+      keywords: 'origin story history how it began 2022 inaugural first year red wing brewery riverwater ipa cheese logs country inn suites original six creed articles bylaws motto swing below the balls',
+      actions: [
+        { label: 'Read the Creed', href: './founders.html#creed' }
+      ]
+    },
+    {
+      id: 'founders-race-cup',
+      title: 'Race to Break 100, Founders Cup & Iron Duffs',
+      category: 'Founders',
+      pageLabel: 'Founders',
+      href: './founders.html#race-to-99',
+      summary: 'Kurt vs. Doug vs. Bad Peter sub-100 tracker, Founders Cup Back-18 Suspicion Index, 2022–2027 Iron Duff attendance matrix, and Skunkworks crest gallery.',
+      keywords: 'race to break 100 sub 100 99 kurt bonham doug moll peter griffin founders cup back 18 suspicion index lowlands highlands iron duff attendance streak jutty return skunkworks crests logos',
+      actions: [
+        { label: 'Race to 99', href: './founders.html#race-to-99' },
+        { label: 'Founders Cup', href: './founders.html#founders-cup' }
+      ]
     },
     {
       id: 'founders-hall',

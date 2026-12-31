@@ -60,7 +60,12 @@
       icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.5 5.1 5.6.8-4.05 3.95.96 5.6L12 16.3 7 18.95l.96-5.6L3.9 9.4l5.6-.8L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>',
       items: [
         { label: 'Origin Story (2022)', href: './founders.html#origin', desc: 'Red Wing Brewery & Original Six' },
-        { label: 'Hall of Founders', href: './founders.html#hall', desc: 'Official titles & career stats' }
+        { label: 'Creed & Articles', href: './founders.html#creed', desc: 'Official motto & Order bylaws' },
+        { label: 'Hall of Founders', href: './founders.html#founders', desc: 'Ceremonial portraits & dossiers' },
+        { label: 'Race to Break 100', href: './founders.html#race-to-99', desc: 'Kurt vs. Doug vs. Bad Peter' },
+        { label: 'The Founders Cup', href: './founders.html#founders-cup', desc: 'Head-to-head & Back-18 Index' },
+        { label: 'Iron Duff Matrix', href: './founders.html#iron-duffs', desc: '2022–2027 attendance streaks' },
+        { label: 'Skunkworks Crests', href: './founders.html#crests', desc: 'Official logos (2023–2027)' }
       ]
     }
   ];
