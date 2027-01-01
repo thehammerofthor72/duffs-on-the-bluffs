@@ -20,7 +20,7 @@
       badge: 'GS-JJ Custom Cut · 2 Styles',
       priceTag: '~$18 / ea',
       desc: 'Metal divot repair tool die-cut to either the full 2027 crest or the stylized “6” icon with hard-enamel detailing and tapered prongs. Hover & click either half above to choose your design (or pick Either below). Designs shown are mockups and subject to change.',
-      image: './images/swag-poll-diecut-divot-split.jpg',
+      image: './images/swag-poll-diecut-divot-split-v2.jpg',
       alt: 'Split studio view comparing the Full Crest and Stylized 6 custom die-cut gold hard-enamel 2027 Duffs on the Bluffs divot repair tools on pine turf.',
       splitMedia: {
         left: {
@@ -32,14 +32,14 @@
         right: {
           value: 'six',
           label: 'Stylized “6”',
-          image: './images/swag-poll-diecut-divot-six.jpg',
+          image: './images/swag-poll-diecut-divot-six-v2.jpg',
           alt: 'Stylized 6 lipped-out putt custom die-cut enamel divot repair tool on pine turf.'
         }
       },
       subOptions: DIVOT_STYLE_OPTIONS,
       gallery: [
         {
-          src: './images/swag-poll-diecut-divot-split.jpg',
+          src: './images/swag-poll-diecut-divot-split-v2.jpg',
           caption: '2027 Paid SWAG Contender · Split comparison of Full Crest vs. Stylized “6” die-cut divot tools (~$18/unit · mockups, subject to change).',
           alt: 'Split comparison of Full Crest and Stylized 6 die-cut divot tools on pine turf.'
         },
@@ -49,7 +49,7 @@
           alt: 'Full 2027 Crest custom die-cut gold hard-enamel divot tool on pine turf.'
         },
         {
-          src: './images/swag-poll-diecut-divot-six.jpg',
+          src: './images/swag-poll-diecut-divot-six-v2.jpg',
           caption: '2027 Paid SWAG Contender · Stylized “6” lipped-out putt custom die-cut enamel divot tool (~$18/unit · mockup, subject to change).',
           alt: 'Stylized 6 custom die-cut gold hard-enamel divot tool on pine turf.'
         },
@@ -148,28 +148,50 @@
     sub: 'The included 2027 kit is plenty for me'
   };
 
-  const MARKER_UPGRADE_OPTIONS = [
+  const MARKER_CARDS = [
+    {
+      value: 'no',
+      title: 'Standard Round Marker',
+      priceTag: 'Included · ~$4.50/ea',
+      badge: 'Current Included',
+      desc: 'Smooth brushed-silver round metal marker with glossy center inlay — already included in the $10 entry fee.',
+      image: './images/swag-marker-2027.jpg',
+      alt: 'Standard round smooth brushed-silver 2027 Duffs on the Bluffs ball marker.',
+      zoomIndex: 0,
+      zoomCount: 1,
+      isUpgrade: false
+    },
     {
       value: 'diecut_full',
-      label: 'Upgrade: Full 2027 Crest',
-      sub: 'Contoured full logo · ~+$1/person'
+      title: 'Full 2027 Crest Die-Cut',
+      priceTag: 'Upgrade A · ~+$1/person',
+      badge: '~$5.48/ea · Contoured Crest',
+      desc: 'Hard-enamel gold metalwork contoured closely around the full 2027 Duffs on the Bluffs crest. Mockup, subject to change.',
+      image: './images/swag-poll-diecut-marker.jpg',
+      alt: 'Custom die-cut full 2027 Duffs on the Bluffs gold hard-enamel ball marker on pine turf.',
+      zoomIndex: 1,
+      zoomCount: 2,
+      isUpgrade: true
     },
     {
       value: 'diecut_six',
-      label: 'Upgrade: Contoured “6” Icon',
-      sub: 'Compact lipped-out “6” · ~+$1/person'
-    },
-    {
-      value: 'depends',
-      label: 'Either Die-Cut Works (~+$1)',
-      sub: 'Good with whichever contoured design wins'
-    },
-    {
-      value: 'no',
-      label: 'No — Keep Standard Round',
-      sub: 'Stick with the included round marker'
+      title: 'Contoured “6” Icon',
+      priceTag: 'Upgrade B · ~+$1/person',
+      badge: '~$5.48/ea · Lipped-Out “6”',
+      desc: 'Compact gold hard-enamel marker die-cut strictly around the stylized lipped-out putting-cup “6”. Mockup, subject to change.',
+      image: './images/swag-poll-six-marker.jpg',
+      alt: 'Custom contoured 6 lipped-out putt gold hard-enamel ball marker on pine turf.',
+      zoomIndex: 3,
+      zoomCount: 2,
+      isUpgrade: true
     }
   ];
+
+  const MARKER_EITHER_OPTION = {
+    value: 'depends',
+    label: 'Either Die-Cut Works (~+$1/person)',
+    sub: 'Down to upgrade — happy with whichever contoured design wins'
+  };
 
   const MARKER_COMPARE_GALLERY = [
     {
@@ -410,8 +432,10 @@
   function getMarkerChoiceLabel(val) {
     if (!val) return '—';
     const normalized = val === 'yes' ? 'diecut_full' : val;
-    const hit = MARKER_UPGRADE_OPTIONS.find((o) => o.value === normalized);
-    return hit ? hit.label : val;
+    if (normalized === MARKER_EITHER_OPTION.value) return 'Either Die-Cut (~+$1)';
+    const hit = MARKER_CARDS.find((c) => c.value === normalized);
+    if (hit) return hit.value === 'no' ? 'Standard Round' : hit.title;
+    return val;
   }
 
   async function fetchPollState() {
@@ -902,24 +926,56 @@
     const skipPct = paidTotal > 0 ? Math.round((skipCount / paidTotal) * 100) : 0;
     const skipSelected = draftPaid.includes(PAID_SKIP_OPTION.id);
 
-    // Part 2: Separate Custom Die-Cut Ball Marker Upgrade Poll
-    const markerButtonsHtml = MARKER_UPGRADE_OPTIONS.map((opt) => {
-      const cnt = opt.value === 'diecut_full'
-        ? ((markerCounts.get('diecut_full') || 0) + (markerCounts.get('yes') || 0))
-        : (markerCounts.get(opt.value) || 0);
+    // Part 2: Click-to-Select Ball Marker Upgrade Cards (matching Poll 1 UX!)
+    const markerCountsNorm = {
+      no: markerCounts.get('no') || 0,
+      diecut_full: (markerCounts.get('diecut_full') || 0) + (markerCounts.get('yes') || 0),
+      diecut_six: markerCounts.get('diecut_six') || 0,
+      depends: markerCounts.get('depends') || 0
+    };
+    const topMarkerCount = Math.max(markerCountsNorm.no, markerCountsNorm.diecut_full, markerCountsNorm.diecut_six);
+    const activeMarkerNorm = draftMarker === 'yes' ? 'diecut_full' : draftMarker;
+
+    const markerCardsHtml = MARKER_CARDS.map((card) => {
+      const cnt = markerCountsNorm[card.value] || 0;
       const pct = markerTotal > 0 ? Math.round((cnt / markerTotal) * 100) : 0;
-      const isSelected = draftMarker === opt.value || (opt.value === 'diecut_full' && draftMarker === 'yes');
+      const isSelected = activeMarkerNorm === card.value;
+      const isLeading = topMarkerCount > 0 && cnt === topMarkerCount;
+
       return `
-        <button type="button" class="prop-opt-btn sp-marker-opt${isSelected ? ' is-selected' : ''}" data-sp-marker="${opt.value}"${canEdit ? '' : ' disabled'}>
-          <span class="prop-opt-top">
-            <strong>${escapeHtml(opt.label)}</strong>
-            <span class="prop-opt-pct">${markerTotal > 0 ? `${pct}%` : '0%'}</span>
-          </span>
-          <span class="prop-opt-sub">${escapeHtml(opt.sub)}${markerTotal > 0 ? ` · ${cnt} ${cnt === 1 ? 'vote' : 'votes'}` : ''}</span>
-          <span class="prop-opt-bar" aria-hidden="true"><span style="--ppct:${pct}%"></span></span>
-        </button>
+        <article class="panel sp-contender-card sp-marker-choice-card${card.isUpgrade ? ' is-upgrade-card' : ''}${isSelected ? ' is-selected' : ''}${isLeading ? ' is-leading' : ''}${canEdit ? ' is-clickable' : ''}"${canEdit ? ` data-sp-marker="${card.value}" role="button" tabindex="0" aria-pressed="${isSelected}" aria-label="${escapeHtml(card.title)} — ${isSelected ? 'selected, click to deselect' : 'click to select'}"` : ''}>
+          <div class="sp-media-wrap">
+            <img class="sp-card-img" src="${escapeHtml(card.image)}" width="800" height="600" alt="${escapeHtml(card.alt)}" loading="lazy">
+            <span class="sp-price-pill${card.isUpgrade ? ' is-gold-pill' : ''}">${escapeHtml(card.priceTag)}</span>
+            ${isLeading ? '<span class="sp-lead-badge">Leading</span>' : ''}
+            ${isSelected ? '<span class="sp-check-orb" aria-hidden="true">&#10003;</span>' : ''}
+            <button type="button" class="sp-zoom-chip" data-sp-zoom-marker="${card.zoomIndex}" aria-label="Inspect ${escapeHtml(card.title)} full size">${card.zoomCount > 1 ? `Zoom · ${card.zoomCount}` : 'Zoom'}</button>
+          </div>
+          <div class="sp-card-body">
+            <div class="sp-card-meta">
+              <span class="sp-badge">${escapeHtml(card.badge)}</span>
+              ${isSelected
+                ? '<span class="sp-selected-tag">Selected &#10003;</span>'
+                : (canEdit ? '<span class="sp-tap-hint">Click to select</span>' : '')}
+            </div>
+            <h4>${escapeHtml(card.title)}</h4>
+            <p class="sp-card-desc">${escapeHtml(card.desc)}</p>
+
+            <div class="sp-tally-row">
+              <div class="sp-tally-head">
+                <strong>${pct}%</strong>
+                <span>${markerTotal > 0 ? `${cnt} of ${markerTotal} ${markerTotal === 1 ? 'voter' : 'voters'}` : '0 votes'}</span>
+              </div>
+              <div class="sp-bar" aria-hidden="true"><span style="--sp-pct:${pct}%"></span></div>
+            </div>
+          </div>
+        </article>
       `;
     }).join('');
+
+    const eitherMarkerCnt = markerCountsNorm.depends || 0;
+    const eitherMarkerPct = markerTotal > 0 ? Math.round((eitherMarkerCnt / markerTotal) * 100) : 0;
+    const eitherMarkerSel = activeMarkerNorm === MARKER_EITHER_OPTION.value;
 
     // Save bar
     const saveBarHtml = user
@@ -1055,42 +1111,24 @@
           <span class="sp-part-num is-gold">Poll 2 · Separate Option</span>
           <div>
             <h4>Do you want to upgrade the ball markers to a contoured die-cut custom marker?</h4>
-            <p>Every Duff already gets the standard round metal ball marker (~$4.50/unit) in the included kit. Upgrading to a contoured die-cut marker runs ~$5.48/unit &mdash; only <strong>~$1 extra per person</strong> for either design! <em>Designs shown are mockups and subject to change.</em></p>
+            <p>Every Duff already gets the standard round metal ball marker (~$4.50/unit) in the included kit. Upgrading to a contoured die-cut marker runs ~$5.48/unit &mdash; only <strong>~$1 extra per person</strong> for either design! Click a card below to cast your pick.</p>
           </div>
         </div>
 
-        <div class="sp-compare-strip is-trio">
-          <button type="button" class="sp-compare-item" data-sp-zoom-marker="0" aria-label="Inspect included round ball marker">
-            <img src="./images/swag-marker-2027.jpg" width="800" height="600" alt="Standard round smooth brushed-silver 2027 Duffs on the Bluffs ball marker." loading="lazy">
-            <div class="sp-compare-cap">
-              <span class="sp-compare-tag">Current Included · ~$4.50/ea</span>
-              <strong>Standard Round Marker</strong>
-              <small>Included in $10 entry fee</small>
-            </div>
-          </button>
-
-          <button type="button" class="sp-compare-item is-upgrade" data-sp-zoom-marker="1" aria-label="Inspect custom die-cut full 2027 crest ball marker upgrade">
-            <img src="./images/swag-poll-diecut-marker.jpg" width="800" height="600" alt="Custom die-cut full 2027 Duffs on the Bluffs gold hard-enamel ball marker on pine turf." loading="lazy">
-            <div class="sp-compare-cap">
-              <span class="sp-compare-tag is-gold">Upgrade A · ~+$1/person</span>
-              <strong>Full 2027 Crest Die-Cut</strong>
-              <small>~$5.48/unit &middot; Tap to zoom (turf &amp; proof)</small>
-            </div>
-          </button>
-
-          <button type="button" class="sp-compare-item is-upgrade" data-sp-zoom-marker="3" aria-label="Inspect custom contoured 6 lipped-out putt ball marker upgrade">
-            <img src="./images/swag-poll-six-marker.jpg" width="800" height="600" alt="Custom contoured 6 lipped-out putt gold hard-enamel ball marker on pine turf." loading="lazy">
-            <div class="sp-compare-cap">
-              <span class="sp-compare-tag is-gold">Upgrade B · ~+$1/person</span>
-              <strong>Contoured &ldquo;6&rdquo; Icon</strong>
-              <small>~$5.48/unit &middot; Compact &ldquo;6&rdquo; &middot; Tap to zoom</small>
-            </div>
-          </button>
+        <div class="sp-marker-card-grid">
+          ${markerCardsHtml}
         </div>
 
-        <div class="sp-marker-options is-quad">
-          ${markerButtonsHtml}
-        </div>
+        <button type="button" class="sp-skip-btn sp-marker-either-bar${eitherMarkerSel ? ' is-selected' : ''}" data-sp-marker="${MARKER_EITHER_OPTION.value}" aria-pressed="${eitherMarkerSel}"${canEdit ? '' : ' disabled'}>
+          <span class="sp-skip-left">
+            <span class="sp-radio-dot" aria-hidden="true"></span>
+            <span>
+              <strong>${escapeHtml(MARKER_EITHER_OPTION.label)}</strong>
+              <small>${escapeHtml(MARKER_EITHER_OPTION.sub)}</small>
+            </span>
+          </span>
+          <span class="sp-skip-tally">${markerTotal > 0 ? `${eitherMarkerPct}% (${eitherMarkerCnt})` : '0%'}</span>
+        </button>
       </article>
 
       ${saveBarHtml}
@@ -1197,16 +1235,30 @@
       });
     });
 
-    // Bind Marker Upgrade buttons
-    root.querySelectorAll('[data-sp-marker]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (!canEdit) return;
-        const val = btn.dataset.spMarker;
-        draftMarker = (draftMarker === val) ? '' : val;
-        dirty = true;
-        statusMsg = '';
-        render();
+    function toggleMarkerChoice(val) {
+      if (!canEdit) return;
+      const cur = draftMarker === 'yes' ? 'diecut_full' : draftMarker;
+      draftMarker = (cur === val) ? '' : val;
+      dirty = true;
+      statusMsg = '';
+      render();
+    }
+
+    // Bind Marker Upgrade click-to-select cards + "Either Die-Cut Works" bar
+    root.querySelectorAll('[data-sp-marker]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        if (el.tagName !== 'BUTTON' && e.target.closest('button, a, input, select')) return;
+        toggleMarkerChoice(el.dataset.spMarker);
       });
+      if (el.tagName !== 'BUTTON') {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target !== el) return;
+            e.preventDefault();
+            toggleMarkerChoice(el.dataset.spMarker);
+          }
+        });
+      }
     });
 
     // Bind Idea input (update draft without full re-render on every keystroke)
@@ -1232,7 +1284,8 @@
     });
 
     root.querySelectorAll('[data-sp-zoom-marker]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         openGallery(MARKER_COMPARE_GALLERY, Number(btn.dataset.spZoomMarker || 0));
       });
     });

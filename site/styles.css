@@ -6986,6 +6986,24 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   border-inline-start: 4px solid var(--navy);
   padding: 1.1rem 1.2rem 1.2rem;
 }
+.sp-marker-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+@media (min-width: 720px) {
+  .sp-marker-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.sp-price-pill.is-gold-pill {
+  background: var(--gold);
+  border-color: var(--navy);
+  color: var(--navy-2);
+}
+.sp-marker-either-bar {
+  width: 100%;
+}
 .sp-compare-strip {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
