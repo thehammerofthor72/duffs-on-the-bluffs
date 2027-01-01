@@ -144,6 +144,11 @@ window.DUFFS_PROFILES = {
     priorYears: [],
     bio: `A Duffs newcomer in 2026, Nathan immediately made his presence known by staging an epic comeback on the Highlands to steal the Lord of the Duffs trophy away from Micah Haworth. Rocking an old set of clubs passed down by his boss, Nathan would not consider himself an avid golfer, but he would consider himself a Duff at heart. Will Nathan be able to defend his title at this year's Duffs? We wait with bated breath to find out!`
   },
+  'rick mattson': {
+    photo: './images/rick-mattson.jpg',
+    priorYears: [],
+    bio: `A new attendee for 2027 and father of Duff Alum Ryan Mattson, Rick's golfing talents exceed nearly the entire field. His style of drama-free, borderline boring golf results in consistently stellar scoring. He doesn't hit it a mile, but it's right down the middle every time and that's a recipe for success! What will the Duffs have in store for Rick? Will he tame them, or succumb to their challenge? Let's find out!`
+  },
   'rob cayton': {
     photo: './images/rob-cayton.jpg',
     priorYears: [2023],

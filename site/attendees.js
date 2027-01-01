@@ -40,6 +40,7 @@
     if (key === 'dave reimer') return 'david reimer';
     if (key === 'tom cannon' || key === 'thom cannon') return 'thomas cannon';
     if (key === 'nate guimont') return 'nathan guimont';
+    if (key === 'ricky mattson') return 'rick mattson';
     return key;
   }
 
