@@ -470,6 +470,7 @@
         : 'Confirmed needing lodging';
 
       updateLodgingCapacityPills(overnightCount);
+      updateLodgingCostBoxes(overnightCount);
     } catch (err) {
       console.warn('Could not load overnight lodging headcount:', err);
       const isFile = window.location.protocol === 'file:';
@@ -478,7 +479,54 @@
       subEl.textContent = isFile
         ? 'Syncs live on duffs.app'
         : 'View current count on The Field';
+      updateLodgingCostBoxes(0);
     }
+  }
+
+  function formatUsd(n) {
+    return `$${Math.round(n).toLocaleString('en-US')}`;
+  }
+
+  function updateLodgingCostBoxes(overnightCount) {
+    document.querySelectorAll('[data-lodging-cost]').forEach((box) => {
+      const total = Number(box.dataset.lodgingCost);
+      const cap = Number(box.dataset.lodgingCap) || 0;
+      const basis = box.dataset.lodgingBasis || 'Est. total incl. tax';
+      if (!total || Number.isNaN(total)) return;
+
+      const curValEl = box.querySelector('[data-cost-current]');
+      const curLblEl = box.querySelector('[data-cost-current-label]');
+      const maxValEl = box.querySelector('[data-cost-max]');
+      const maxLblEl = box.querySelector('[data-cost-max-label]');
+      const subEl = box.querySelector('.lodging-cost-sub');
+      const totalEl = box.querySelector('.lodging-cost-total');
+      if (totalEl) totalEl.textContent = `~${formatUsd(total)} total`;
+
+      if (cap > 0) {
+        if (maxValEl) maxValEl.textContent = `~${formatUsd(total / cap)}`;
+        if (maxLblEl) maxLblEl.textContent = `at ${cap} max`;
+      }
+
+      box.classList.remove('is-over-cap');
+
+      if (overnightCount > 0) {
+        const isOver = cap > 0 && overnightCount > cap;
+        if (isOver) {
+          box.classList.add('is-over-cap');
+          if (curValEl) curValEl.textContent = 'Over cap';
+          if (curLblEl) curLblEl.textContent = `${overnightCount} overnight (max ${cap})`;
+          if (subEl) subEl.textContent = `Exceeds ${cap}-person limit · ${basis}`;
+        } else {
+          if (curValEl) curValEl.textContent = `~${formatUsd(total / overnightCount)}`;
+          if (curLblEl) curLblEl.textContent = `at ${overnightCount} overnight`;
+          if (subEl) subEl.textContent = basis;
+        }
+      } else {
+        if (curValEl) curValEl.textContent = '—';
+        if (curLblEl) curLblEl.textContent = 'current split';
+        if (subEl) subEl.textContent = `${basis} · Live split syncs from RSVPs`;
+      }
+    });
   }
 
   function updateLodgingCapacityPills(overnightCount) {

@@ -2340,7 +2340,101 @@ a:hover { text-decoration-color: var(--accent); }
   border: 1px solid var(--line); background: var(--paper);
   color: var(--ink); font-size: .74rem; font-weight: 650; line-height: 1.25;
 }
-.lodging-links { margin-block-start: auto; padding-block-start: .55rem; }
+.lodging-cost-box {
+  margin-block-start: auto;
+  padding: .72rem .88rem;
+  border-radius: .7rem;
+  border: 1px solid var(--line-2);
+  border-inline-start: 3px solid var(--gold-2);
+  background: linear-gradient(135deg, var(--paper-2) 0%, var(--paper) 100%);
+  display: grid;
+  gap: .16rem;
+}
+.lodging-cost-box.is-over-cap {
+  border-color: rgb(184 54 36 / .35);
+  border-inline-start-color: var(--flag);
+  background: linear-gradient(135deg, rgb(184 54 36 / .07) 0%, var(--paper) 100%);
+}
+.lodging-cost-box.is-hotel {
+  border-inline-start-color: var(--line-2);
+  background: var(--paper);
+}
+.lodging-cost-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.lodging-cost-eyebrow {
+  color: var(--accent);
+  font-size: .64rem;
+  font-weight: 850;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.lodging-cost-box.is-over-cap .lodging-cost-eyebrow {
+  color: var(--flag);
+}
+.lodging-cost-total {
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.lodging-cost-main {
+  display: flex;
+  align-items: baseline;
+  gap: .36rem;
+}
+.lodging-cost-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+  margin-block: .14rem .04rem;
+}
+.lodging-cost-col {
+  display: flex;
+  flex-direction: column;
+  gap: .08rem;
+  min-width: 0;
+}
+.lodging-cost-col.is-max {
+  padding-inline-start: .65rem;
+  border-inline-start: 1px solid var(--line-2);
+}
+.lodging-cost-val {
+  color: var(--pine);
+  font-family: var(--serif);
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+.lodging-cost-col.is-max .lodging-cost-val {
+  color: var(--accent);
+}
+.lodging-cost-box.is-over-cap .lodging-cost-col.is-current .lodging-cost-val {
+  color: var(--flag);
+  font-size: 1.15rem;
+}
+.lodging-cost-caption {
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.lodging-cost-per {
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 700;
+}
+.lodging-cost-sub {
+  margin: .08rem 0 0;
+  color: var(--muted);
+  font-size: .72rem;
+  line-height: 1.32;
+}
+.lodging-links { margin-block-start: .25rem; padding-block-start: .25rem; }
 
 .carpool-section {
   padding-block: clamp(1.15rem, 2.4vw, 1.7rem);
@@ -7771,6 +7865,25 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
     color: var(--gold);
   }
   .lodging-amenities li { background: #13261f; border-color: var(--line-2); color: var(--ink); }
+  .lodging-cost-box {
+    background: linear-gradient(135deg, #13261f 0%, #10201a 100%);
+    border-color: var(--line-2);
+    border-inline-start-color: var(--gold-2);
+  }
+  .lodging-cost-box.is-over-cap {
+    border-color: rgb(232 114 92 / .42);
+    border-inline-start-color: var(--flag);
+    background: linear-gradient(135deg, rgb(232 114 92 / .14) 0%, #13261f 100%);
+  }
+  .lodging-cost-box.is-hotel {
+    border-inline-start-color: var(--line-2);
+    background: #13261f;
+  }
+  .lodging-cost-eyebrow { color: var(--gold); }
+  .lodging-cost-box.is-over-cap .lodging-cost-eyebrow,
+  .lodging-cost-box.is-over-cap .lodging-cost-col.is-current .lodging-cost-val { color: #ffb3a6; }
+  .lodging-cost-val { color: var(--white); }
+  .lodging-cost-col.is-max .lodging-cost-val { color: var(--gold); }
   .lodging-counter {
     background: var(--panel);
     border-color: var(--line-2);
