@@ -21,7 +21,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./images/icon.png" type="image/png">
   <link rel="apple-touch-icon" sizes="180x180" href="./images/icon-180.png">
-  <link rel="stylesheet" href="./styles.css?v=83">
+  <link rel="stylesheet" href="./styles.css?v=85">
 </head>
 <body id="top">
   <a class="skip-link" href="#itinerary">Skip to itinerary</a>
@@ -121,6 +121,19 @@
     </section>
 
     <div class="container charter">
+      <section class="charter-section carpool-section" id="carpools" aria-label="Transportation and carpools">
+        <article class="panel carpool-panel">
+          <div>
+            <h3>Transportation to/from Red Wing</h3>
+            <p class="carpool-note" id="carpool-summary-note">Volunteer to drive, claim an open seat from your part of town, and coordinate pickup with fellow Duffs on the 2027 Carpool Board.</p>
+          </div>
+          <div class="carpool-panel-actions">
+            <span class="carpool-live-pill" id="carpool-summary-pill">Carpool Board Open</span>
+            <a class="carpool-open-btn" href="./attendees.html#carpools">Open Carpool Board &rarr;</a>
+          </div>
+        </article>
+      </section>
+
       <section class="charter-section" id="pre-game">
         <div class="section-heading">
           <div>
@@ -626,24 +639,6 @@
           <li>Cold beers / seltzers</li>
           <li>Cigars</li>
         </ul>
-
-        <aside class="panel swag-history-callout charter-swag-callout" aria-label="2027 SWAG and Poll">
-          <div class="swag-history-thumbs" aria-hidden="true">
-            <img src="./images/swag-balls.jpg?v=2" width="160" height="120" alt="" loading="lazy">
-            <img src="./images/swag-tees.jpg?v=2" width="160" height="120" alt="" loading="lazy">
-            <img src="./images/swag-poll-diecut-divot.jpg" width="160" height="120" alt="" loading="lazy">
-            <img src="./images/swag-poll-diecut-marker.jpg" width="160" height="120" alt="" loading="lazy">
-          </div>
-          <div class="swag-history-copy">
-            <p class="eyebrow">Stuff We All Get · 2027 Kit &amp; Skunkworks Poll</p>
-            <h3>The SWAG Has Its Own Wing</h3>
-            <p>Preview the included 2027 commemorative kit (ball, sticker, tees &amp; marker), vote in the 2027 Paid SWAG &amp; Die-Cut Marker Poll, and browse the 2023&ndash;2026 SWAG archive.</p>
-          </div>
-          <div class="swag-history-actions">
-            <a class="swag-history-btn is-primary" href="./swag.html#poll">2027 SWAG Poll &rarr;</a>
-            <a class="swag-history-btn" href="./swag.html">Open The SWAG &rarr;</a>
-          </div>
-        </aside>
       </section>
 
       <section class="charter-section" id="lodging">
@@ -752,17 +747,6 @@
             </div>
           </article>
         </div>
-
-        <article class="panel carpool-panel" id="carpools">
-          <div>
-            <h3>Transportation to/from Red Wing</h3>
-            <p class="carpool-note" id="carpool-summary-note">Volunteer to drive, claim an open seat from your part of town, and coordinate pickup with fellow Duffs on the 2027 Carpool Board.</p>
-          </div>
-          <div class="carpool-panel-actions">
-            <span class="carpool-live-pill" id="carpool-summary-pill">Carpool Board Open</span>
-            <a class="carpool-open-btn" href="./attendees.html#carpools">Open Carpool Board &rarr;</a>
-          </div>
-        </article>
       </section>
     </div>
 
@@ -815,7 +799,7 @@
   <script src="./charter.js?v=17" defer></script>
   <script src="./pwa.js?v=2" defer></script>
   <script src="./search.js?v=32" defer></script>
-  <script src="./nav.js?v=5" defer></script>
+  <script src="./nav.js?v=6" defer></script>
   <script src="./tour.js?v=7" defer></script>
 </body>
 </html>

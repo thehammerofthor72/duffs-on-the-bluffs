@@ -2342,6 +2342,12 @@ a:hover { text-decoration-color: var(--accent); }
 }
 .lodging-links { margin-block-start: auto; padding-block-start: .55rem; }
 
+.carpool-section {
+  padding-block: clamp(1.15rem, 2.4vw, 1.7rem);
+}
+.carpool-section .carpool-panel {
+  margin-block-start: 0;
+}
 .carpool-panel {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.25rem;
   margin-block-start: 1.15rem; padding-block: 1.1rem;
@@ -2832,8 +2838,8 @@ a:hover { text-decoration-color: var(--accent); }
   --subpage-hero-pos: 50% 48%;
 }
 .subpage-hero--swag {
-  --subpage-hero-img: url('./images/swag-poll-diecut-marker.jpg');
-  --subpage-hero-pos: 62% 52%;
+  --subpage-hero-img: url('./images/swag-hero.jpg');
+  --subpage-hero-pos: 68% 54%;
 }
 @media (min-width: 960px) {
   .subpage-hero::after {
@@ -2845,7 +2851,7 @@ a:hover { text-decoration-color: var(--accent); }
   .subpage-hero--field { --subpage-hero-pos: 50% 36%; }
   .subpage-hero--history { --subpage-hero-pos: 58% 60%; }
   .subpage-hero--founders { --subpage-hero-pos: 56% 50%; }
-  .subpage-hero--swag { --subpage-hero-pos: 68% 50%; }
+  .subpage-hero--swag { --subpage-hero-pos: 70% 52%; }
 }
 .subpage-hero-inner {
   position: relative;

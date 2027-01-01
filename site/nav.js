@@ -21,7 +21,7 @@
         },
         { label: 'What’s at Stake', href: './index.html#stakes', desc: 'Lord of the Duffs & Duffle Pig' },
         { label: 'Essentials to Pack', href: './index.html#packing', desc: 'Synced attendee checklist' },
-        { label: 'Lodging & Carpools', href: './index.html#lodging', desc: 'Cabin capacity & ride board' }
+        { label: 'Lodging', href: './index.html#lodging', desc: 'Cabins & overnight headcount' }
       ]
     },
     {
