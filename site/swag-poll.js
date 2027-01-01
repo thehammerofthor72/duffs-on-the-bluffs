@@ -19,7 +19,7 @@
       title: 'Custom Die-Cut Enamel Divot Tool',
       badge: 'GS-JJ Custom Cut · 2 Styles',
       priceTag: '~$18 / ea',
-      desc: 'Metal divot repair tool die-cut to either the full 2027 crest or the stylized “6” icon with hard-enamel detailing and tapered prongs. Hover & click either half above to choose your design (or pick Either below). Designs shown are mockups and subject to change.',
+      desc: 'Metal divot repair tool die-cut to either the full 2027 crest or the stylized “6” icon with hard-enamel detailing and tapered prongs. Hover & click either half above—or tap Either in the center. Designs shown are mockups and subject to change.',
       image: './images/swag-poll-diecut-divot-split-v2.jpg',
       alt: 'Split studio view comparing the Full Crest and Stylized 6 custom die-cut gold hard-enamel 2027 Duffs on the Bluffs divot repair tools on pine turf.',
       splitMedia: {
@@ -859,6 +859,9 @@
                 <img src="${escapeHtml(item.splitMedia.right.image)}" width="800" height="600" alt="${escapeHtml(item.splitMedia.right.alt)}" loading="lazy">
                 <span class="sp-split-pill">${escapeHtml(item.splitMedia.right.label)}${rightSel ? ' &#10003;' : ''}</span>
               </button>
+              <button type="button" class="sp-either-center-pill${eitherSel ? ' is-selected' : ''}" data-sp-divot-style="either" aria-pressed="${eitherSel}" aria-label="Select die-cut divot tool — either Full Crest or Stylized 6 design works"${canEdit ? '' : ' disabled'}>
+                Either${eitherSel ? ' &#10003;' : ''}
+              </button>
               <span class="sp-price-pill">${escapeHtml(item.priceTag)}</span>
               ${isLeading ? '<span class="sp-lead-badge">Leading</span>' : ''}
               <button type="button" class="sp-zoom-chip" data-sp-zoom-contender="${item.id}" aria-label="Zoom ${escapeHtml(item.title)} gallery">${hasMultiAngles ? `Zoom · ${item.gallery.length}` : 'Zoom'}</button>
@@ -866,17 +869,12 @@
             <div class="sp-card-body"${canEdit ? ` data-sp-split-deselect="${item.id}"` : ''}>
               <div class="sp-card-meta">
                 <span class="sp-badge">${escapeHtml(item.badge)}</span>
-                ${chosenLabel ? `<span class="sp-selected-tag">${escapeHtml(chosenLabel)}</span>` : (canEdit ? '<span class="sp-tap-hint">Click a side above</span>' : '')}
+                ${chosenLabel
+                  ? `<span class="sp-meta-right"><span class="sp-selected-tag">${escapeHtml(chosenLabel)}</span>${canEdit ? `<button type="button" class="sp-clear-link" data-sp-paid="${item.id}">Clear</button>` : ''}</span>`
+                  : (canEdit ? '<span class="sp-tap-hint">Click a side or Either</span>' : '')}
               </div>
               <h4>${escapeHtml(item.title)}</h4>
               <p class="sp-card-desc">${escapeHtml(item.desc)}</p>
-
-              <div class="sp-either-row">
-                <button type="button" class="sp-either-btn${eitherSel ? ' is-selected' : ''}" data-sp-divot-style="either" aria-pressed="${eitherSel}"${canEdit ? '' : ' disabled'}>
-                  ${eitherSel ? 'Either Design Works &#10003;' : 'Either Design Works'}
-                </button>
-                ${isSelected && canEdit ? `<button type="button" class="sp-clear-link" data-sp-paid="${item.id}">Deselect</button>` : ''}
-              </div>
               ${styleLeanHtml}
 
               <div class="sp-tally-row">
@@ -935,20 +933,24 @@
     };
     const topMarkerCount = Math.max(markerCountsNorm.no, markerCountsNorm.diecut_full, markerCountsNorm.diecut_six);
     const activeMarkerNorm = draftMarker === 'yes' ? 'diecut_full' : draftMarker;
+    const eitherMarkerCnt = markerCountsNorm.depends || 0;
+    const eitherMarkerPct = markerTotal > 0 ? Math.round((eitherMarkerCnt / markerTotal) * 100) : 0;
+    const eitherMarkerSel = activeMarkerNorm === MARKER_EITHER_OPTION.value;
 
-    const markerCardsHtml = MARKER_CARDS.map((card) => {
+    const renderMarkerCard = (card) => {
       const cnt = markerCountsNorm[card.value] || 0;
       const pct = markerTotal > 0 ? Math.round((cnt / markerTotal) * 100) : 0;
       const isSelected = activeMarkerNorm === card.value;
+      const isEitherPartner = Boolean(card.isUpgrade && eitherMarkerSel);
       const isLeading = topMarkerCount > 0 && cnt === topMarkerCount;
 
       return `
-        <article class="panel sp-contender-card sp-marker-choice-card${card.isUpgrade ? ' is-upgrade-card' : ''}${isSelected ? ' is-selected' : ''}${isLeading ? ' is-leading' : ''}${canEdit ? ' is-clickable' : ''}"${canEdit ? ` data-sp-marker="${card.value}" role="button" tabindex="0" aria-pressed="${isSelected}" aria-label="${escapeHtml(card.title)} — ${isSelected ? 'selected, click to deselect' : 'click to select'}"` : ''}>
+        <article class="panel sp-contender-card sp-marker-choice-card${card.isUpgrade ? ' is-upgrade-card' : ''}${isSelected ? ' is-selected' : ''}${isEitherPartner ? ' is-either-partner' : ''}${isLeading ? ' is-leading' : ''}${canEdit ? ' is-clickable' : ''}"${canEdit ? ` data-sp-marker="${card.value}" role="button" tabindex="0" aria-pressed="${isSelected}" aria-label="${escapeHtml(card.title)} — ${isSelected ? 'selected, click to deselect' : 'click to select'}"` : ''}>
           <div class="sp-media-wrap">
             <img class="sp-card-img" src="${escapeHtml(card.image)}" width="800" height="600" alt="${escapeHtml(card.alt)}" loading="lazy">
             <span class="sp-price-pill${card.isUpgrade ? ' is-gold-pill' : ''}">${escapeHtml(card.priceTag)}</span>
             ${isLeading ? '<span class="sp-lead-badge">Leading</span>' : ''}
-            ${isSelected ? '<span class="sp-check-orb" aria-hidden="true">&#10003;</span>' : ''}
+            ${(isSelected || isEitherPartner) ? '<span class="sp-check-orb" aria-hidden="true">&#10003;</span>' : ''}
             <button type="button" class="sp-zoom-chip" data-sp-zoom-marker="${card.zoomIndex}" aria-label="Inspect ${escapeHtml(card.title)} full size">${card.zoomCount > 1 ? `Zoom · ${card.zoomCount}` : 'Zoom'}</button>
           </div>
           <div class="sp-card-body">
@@ -956,7 +958,9 @@
               <span class="sp-badge">${escapeHtml(card.badge)}</span>
               ${isSelected
                 ? '<span class="sp-selected-tag">Selected &#10003;</span>'
-                : (canEdit ? '<span class="sp-tap-hint">Click to select</span>' : '')}
+                : isEitherPartner
+                  ? '<span class="sp-selected-tag">Either Upgrade &#10003;</span>'
+                  : (canEdit ? '<span class="sp-tap-hint">Click to select</span>' : '')}
             </div>
             <h4>${escapeHtml(card.title)}</h4>
             <p class="sp-card-desc">${escapeHtml(card.desc)}</p>
@@ -971,11 +975,11 @@
           </div>
         </article>
       `;
-    }).join('');
+    };
 
-    const eitherMarkerCnt = markerCountsNorm.depends || 0;
-    const eitherMarkerPct = markerTotal > 0 ? Math.round((eitherMarkerCnt / markerTotal) * 100) : 0;
-    const eitherMarkerSel = activeMarkerNorm === MARKER_EITHER_OPTION.value;
+    const standardMarkerHtml = renderMarkerCard(MARKER_CARDS[0]);
+    const upgradeFullHtml = renderMarkerCard(MARKER_CARDS[1]);
+    const upgradeSixHtml = renderMarkerCard(MARKER_CARDS[2]);
 
     // Save bar
     const saveBarHtml = user
@@ -1111,24 +1115,21 @@
           <span class="sp-part-num is-gold">Poll 2 · Separate Option</span>
           <div>
             <h4>Do you want to upgrade the ball markers to a contoured die-cut custom marker?</h4>
-            <p>Every Duff already gets the standard round metal ball marker (~$4.50/unit) in the included kit. Upgrading to a contoured die-cut marker runs ~$5.48/unit &mdash; only <strong>~$1 extra per person</strong> for either design! Click a card below to cast your pick.</p>
+            <p>Every Duff already gets the standard round metal ball marker (~$4.50/unit) in the included kit. Upgrading to a contoured die-cut marker runs ~$5.48/unit &mdash; only <strong>~$1 extra per person</strong> for either design! Click a card below (or <strong>Either</strong> between the upgrades) to cast your pick.</p>
           </div>
         </div>
 
         <div class="sp-marker-card-grid">
-          ${markerCardsHtml}
+          ${standardMarkerHtml}
+          <div class="sp-marker-upgrades-pair${eitherMarkerSel ? ' is-either-active' : ''}">
+            ${upgradeFullHtml}
+            <button type="button" class="sp-pair-either-pill${eitherMarkerSel ? ' is-selected' : ''}" data-sp-marker="${MARKER_EITHER_OPTION.value}" aria-pressed="${eitherMarkerSel}" aria-label="Either die-cut ball marker works (~+$1/person)"${canEdit ? '' : ' disabled'}>
+              <span>Either${eitherMarkerSel ? ' &#10003;' : ''}</span>
+              ${markerTotal > 0 ? `<small>${eitherMarkerPct}%</small>` : '<small>~+$1</small>'}
+            </button>
+            ${upgradeSixHtml}
+          </div>
         </div>
-
-        <button type="button" class="sp-skip-btn sp-marker-either-bar${eitherMarkerSel ? ' is-selected' : ''}" data-sp-marker="${MARKER_EITHER_OPTION.value}" aria-pressed="${eitherMarkerSel}"${canEdit ? '' : ' disabled'}>
-          <span class="sp-skip-left">
-            <span class="sp-radio-dot" aria-hidden="true"></span>
-            <span>
-              <strong>${escapeHtml(MARKER_EITHER_OPTION.label)}</strong>
-              <small>${escapeHtml(MARKER_EITHER_OPTION.sub)}</small>
-            </span>
-          </span>
-          <span class="sp-skip-tally">${markerTotal > 0 ? `${eitherMarkerPct}% (${eitherMarkerCnt})` : '0%'}</span>
-        </button>
       </article>
 
       ${saveBarHtml}

@@ -6546,12 +6546,15 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   object-position: center;
   transition: transform .34s cubic-bezier(.22, 1, .36, 1), filter .28s ease;
 }
-/* Hovering either half enlarges that half smoothly while the other yields */
+/* Hovering either half gently enlarges that half while the other yields; hovering Either snaps cleanly back to 50/50 */
 .sp-split-stage.is-interactive:hover .sp-split-half {
-  flex-grow: .62;
+  flex-grow: .76;
 }
 .sp-split-stage.is-interactive .sp-split-half:hover {
-  flex-grow: 1.85;
+  flex-grow: 1.44;
+}
+.sp-split-stage.is-interactive:has(.sp-either-center-pill:hover) .sp-split-half {
+  flex-grow: 1;
 }
 .sp-split-stage.is-interactive .sp-split-half:hover img {
   transform: scale(1.06);
@@ -6559,11 +6562,11 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
 /* Selected half stays enlarged & vibrant while the other grays out */
 .sp-split-stage.is-left-picked .sp-split-left,
 .sp-split-stage.is-right-picked .sp-split-right {
-  flex-grow: 1.65;
+  flex-grow: 1.48;
 }
 .sp-split-stage.is-left-picked .sp-split-right,
 .sp-split-stage.is-right-picked .sp-split-left {
-  flex-grow: .7;
+  flex-grow: .74;
 }
 .sp-split-stage.is-left-picked .sp-split-left img,
 .sp-split-stage.is-right-picked .sp-split-right img {
@@ -6609,6 +6612,56 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
 }
 .sp-split-stage .sp-lead-badge {
   inset: 2.35rem auto auto .55rem;
+}
+
+/* Top-center Either pill on the split card — aligned cleanly with price & Zoom pills and completely clear of both tools! */
+.sp-either-center-pill {
+  position: absolute;
+  inset-block-start: .55rem;
+  inset-inline-start: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+  padding: .24rem .74rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold-2);
+  background: rgb(10 30 22 / .92);
+  color: var(--gold);
+  font: 850 .68rem/1.15 var(--sans);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 12px -3px rgb(0 0 0 / .6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: transform .16s ease, background-color .16s ease, color .16s ease, border-color .16s ease;
+}
+.sp-either-center-pill::after {
+  content: '';
+  position: absolute;
+  inset: -.38rem -.5rem;
+  border-radius: 999px;
+}
+.sp-either-center-pill:hover:not(:disabled) {
+  transform: translateX(-50%) scale(1.06);
+  background: var(--gold);
+  border-color: var(--navy);
+  color: var(--navy-2);
+}
+.sp-either-center-pill.is-selected {
+  background: var(--gold);
+  border-color: var(--navy);
+  color: var(--navy-2);
+  box-shadow: 0 4px 14px -3px rgb(0 0 0 / .65), 0 0 0 2px rgb(242 211 147 / .5);
+}
+.sp-either-center-pill:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+.sp-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
 }
 
 .sp-either-row {
@@ -6990,19 +7043,89 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+  align-items: stretch;
+}
+.sp-marker-upgrades-pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
 }
 @media (min-width: 720px) {
   .sp-marker-card-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1rem;
   }
+  .sp-marker-upgrades-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+.sp-pair-either-pill {
+  position: relative;
+  z-index: 4;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  padding: .34rem .82rem;
+  margin-block: -.45rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold-2);
+  background: var(--pine-2);
+  color: var(--gold);
+  font: 850 .72rem/1.1 var(--sans);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -4px rgb(0 0 0 / .45), 0 0 0 3px var(--panel);
+  transition: transform .16s ease, background-color .16s ease, color .16s ease, border-color .16s ease;
+}
+.sp-pair-either-pill small {
+  font-size: .64rem;
+  font-weight: 800;
+  opacity: .85;
+  font-variant-numeric: tabular-nums;
+}
+.sp-pair-either-pill:hover:not(:disabled) {
+  background: var(--gold);
+  border-color: var(--navy);
+  color: var(--navy-2);
+  transform: scale(1.06);
+}
+.sp-pair-either-pill.is-selected {
+  background: var(--gold);
+  border-color: var(--navy);
+  color: var(--navy-2);
+  box-shadow: 0 6px 18px -4px rgb(0 0 0 / .5), 0 0 0 3px rgb(230 189 106 / .45);
+}
+.sp-pair-either-pill:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+@media (min-width: 720px) {
+  .sp-pair-either-pill {
+    position: absolute;
+    inset-block-start: 27%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+    margin-block: 0;
+  }
+  .sp-pair-either-pill:hover:not(:disabled) {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+.sp-marker-choice-card.is-either-partner {
+  border-color: var(--gold-2);
+  border-top: 3px solid var(--gold-2);
+  box-shadow: 0 10px 22px -14px rgb(15 31 56 / .32), 0 0 0 1px rgb(230 189 106 / .7);
 }
 .sp-price-pill.is-gold-pill {
   background: var(--gold);
   border-color: var(--navy);
   color: var(--navy-2);
-}
-.sp-marker-either-bar {
-  width: 100%;
 }
 .sp-compare-strip {
   display: grid;
