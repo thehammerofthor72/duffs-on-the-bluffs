@@ -6411,6 +6411,90 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   max-width: 68ch;
 }
 
+/* Visual break & dedicated flagship header separating Kit Upgrades from Optional Paid SWAG */
+.sp-section-divider {
+  display: flex;
+  align-items: center;
+  gap: .95rem;
+  margin-block: 1.35rem .35rem;
+  color: var(--accent);
+}
+.sp-section-divider::before,
+.sp-section-divider::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+  opacity: .75;
+}
+.sp-section-divider span {
+  flex: 0 0 auto;
+  padding: .22rem .78rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-2);
+  background: var(--paper-2);
+  color: var(--pine);
+  font-size: .68rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.sp-paid-section {
+  scroll-margin-block-start: 7.5rem;
+  gap: 1.05rem;
+}
+.sp-paid-header {
+  padding: 1.15rem 1.3rem 1.2rem;
+  border-top: 4px solid var(--gold-2);
+  border-inline-start: 4px solid var(--pine);
+  background: linear-gradient(140deg, var(--panel) 0%, #f5efe0 100%);
+}
+.sp-paid-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+}
+.sp-paid-header-top h3 {
+  margin: .16rem 0 0;
+  color: var(--pine);
+  font-size: clamp(1.38rem, 2.8vw, 1.72rem);
+  line-height: 1.14;
+}
+.sp-paid-header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+}
+.sp-paid-header-badges .sp-part-num {
+  margin-block-start: 0;
+}
+.sp-paid-count-pill {
+  padding: .24rem .64rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--paper-2);
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.sp-paid-count-pill strong {
+  color: var(--pine);
+}
+.sp-paid-header-desc {
+  margin: .62rem 0 0;
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.5;
+  max-width: 74ch;
+}
+.sp-paid-header-desc strong {
+  color: var(--pine);
+}
+
 .sp-contender-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -7040,10 +7124,25 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   cursor: not-allowed;
 }
 
-/* Part 2: Die-Cut Ball Marker Upgrade Comparison Card */
+/* Part 1 & 2: Included Kit Upgrade Cards (Golf Ball Sleeve + Die-Cut Ball Marker) */
+.sp-ball-card,
 .sp-marker-card {
   border-inline-start: 4px solid var(--navy);
   padding: 1.1rem 1.2rem 1.2rem;
+}
+.sp-ball-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+@media (min-width: 680px) {
+  .sp-ball-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 54rem;
+    margin-inline: auto;
+  }
 }
 .sp-marker-card-grid {
   display: grid;
@@ -7878,7 +7977,14 @@ body.tour-open .search-fab { opacity: 0; pointer-events: none; }
   .sp-skip-tally,
   .sp-ideas-count { background: #13261f; color: var(--gold); border-color: var(--line-2); }
   .sp-idea-input-wrap input { background: #10201a; border-color: var(--line-2); color: var(--ink); }
+  .sp-ball-card,
   .sp-marker-card { border-inline-start-color: var(--navy-soft); }
+  .sp-section-divider span { background: #13261f; border-color: rgb(230 189 106 / .55); color: var(--gold); }
+  .sp-paid-header { border-top-color: var(--gold-2); border-inline-start-color: var(--gold-2); background: linear-gradient(140deg, var(--panel) 0%, #12261e 100%); }
+  .sp-paid-header-top h3,
+  .sp-paid-header-desc strong,
+  .sp-paid-count-pill strong { color: var(--white); }
+  .sp-paid-count-pill { background: #13261f; border-color: var(--line-2); color: var(--muted); }
   .sp-compare-item { background: #13261f; border-color: var(--line-2); }
   .sp-compare-item:hover { border-color: var(--gold); }
   .sp-compare-item.is-upgrade { background: linear-gradient(135deg, rgb(242 211 147 / .14) 0%, #13261f 100%); border-color: var(--gold-2); }

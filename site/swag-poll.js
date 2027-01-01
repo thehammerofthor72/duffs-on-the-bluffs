@@ -148,6 +148,44 @@
     sub: 'The included 2027 kit is plenty for me'
   };
 
+  const BALL_SLEEVE_CARDS = [
+    {
+      value: 'single',
+      title: '1 Included Golf Ball',
+      priceTag: 'Included in $10 Entry',
+      badge: 'Standard Kit',
+      desc: 'One custom-printed 2027 Duffs on the Bluffs 6 commemorative golf ball — already included in your entry fee.',
+      image: './images/swag-poll-ball-single.jpg?v=2',
+      alt: 'Single commemorative white golf ball printed with the 2027 Duffs on the Bluffs 6 crest on pine turf.',
+      zoomIndex: 0,
+      isUpgrade: false
+    },
+    {
+      value: 'sleeve',
+      title: 'Sleeve of 3 Logo Balls',
+      priceTag: 'Upgrade · +$6 / person',
+      badge: '2 Extra Balls · +$6',
+      desc: 'Upgrade your included single ball to a full sleeve of 3 commemorative 2027 logo balls (+$6 added to your 2027 balance).',
+      image: './images/swag-poll-ball-sleeve.jpg?v=2',
+      alt: 'Three commemorative white golf balls printed with the 2027 Duffs on the Bluffs 6 crest arranged on pine turf.',
+      zoomIndex: 1,
+      isUpgrade: true
+    }
+  ];
+
+  const BALL_COMPARE_GALLERY = [
+    {
+      src: './images/swag-poll-ball-single.jpg?v=2',
+      caption: 'Included in $10 Entry · 1 commemorative 2027 Duffs on the Bluffs 6 golf ball.',
+      alt: 'Single commemorative 2027 Duffs on the Bluffs 6 golf ball on pine turf.'
+    },
+    {
+      src: './images/swag-poll-ball-sleeve.jpg?v=2',
+      caption: 'Optional Upgrade (+$6/person) · Full sleeve of 3 commemorative 2027 Duffs on the Bluffs 6 golf balls.',
+      alt: 'Sleeve of three commemorative 2027 Duffs on the Bluffs 6 golf balls on pine turf.'
+    }
+  ];
+
   const MARKER_CARDS = [
     {
       value: 'no',
@@ -237,6 +275,7 @@
   const SAMPLE_LOCAL_VOTES = {
     kurt_bonham: {
       name: 'Kurt Bonham',
+      ballSleeve: 'sleeve',
       paidChoices: ['diecut_divot', 'golf_hat', 'lowball_glass', 'bag_tag_etched'],
       divotStyle: 'six',
       markerUpgrade: 'diecut_six',
@@ -245,6 +284,7 @@
     },
     doug_moll: {
       name: 'Doug Moll',
+      ballSleeve: 'sleeve',
       paidChoices: ['lowball_glass', 'golf_polo'],
       divotStyle: '',
       markerUpgrade: 'diecut_full',
@@ -253,6 +293,7 @@
     },
     josh_o_connor: {
       name: "Josh O'Connor",
+      ballSleeve: 'sleeve',
       paidChoices: ['golf_hat', 'diecut_divot', 'bag_tag_etched'],
       divotStyle: 'six',
       markerUpgrade: 'diecut_six',
@@ -261,6 +302,7 @@
     },
     caleb_kaihoi: {
       name: 'Caleb Kaihoi',
+      ballSleeve: 'single',
       paidChoices: ['golf_polo', 'diecut_divot', 'bag_tag_etched'],
       divotStyle: 'full',
       markerUpgrade: 'depends',
@@ -269,6 +311,7 @@
     },
     peter_griffin: {
       name: 'Peter Griffin',
+      ballSleeve: 'sleeve',
       paidChoices: ['bag_tag_enamel', 'lowball_glass'],
       divotStyle: '',
       markerUpgrade: 'diecut_full',
@@ -277,6 +320,7 @@
     },
     luke_sullivan: {
       name: 'Luke Sullivan',
+      ballSleeve: 'single',
       paidChoices: ['bag_tag_etched'],
       divotStyle: '',
       markerUpgrade: 'no',
@@ -285,8 +329,9 @@
     }
   };
 
-  let votesMap = {};          // { memberKey: { name, paidChoices: [...], divotStyle, markerUpgrade, idea, updatedAt } }
+  let votesMap = {};          // { memberKey: { name, ballSleeve, paidChoices: [...], divotStyle, markerUpgrade, idea, updatedAt } }
   let pollConfig = { locked: false };
+  let draftBall = '';         // 'single' | 'sleeve' | ''
   let draftPaid = [];         // Array of selected paid SWAG IDs (or ['skip'])
   let draftDivotStyle = '';   // 'full' | 'six' | 'either' | ''
   let draftMarker = '';
@@ -378,9 +423,17 @@
     return hit ? hit.label : val;
   }
 
+  function getBallChoiceLabel(val) {
+    if (!val) return '—';
+    if (val === 'sleeve') return 'Sleeve of 3 (+$6)';
+    if (val === 'single') return '1 Included Ball';
+    return val;
+  }
+
   function hydrateDraft() {
     const user = getActiveUser();
     if (!user) {
+      draftBall = '';
       draftPaid = [];
       draftDivotStyle = '';
       draftMarker = '';
@@ -390,6 +443,7 @@
     }
     if (!dirty) {
       const mine = votesMap[user.key];
+      draftBall = (mine && mine.ballSleeve) || '';
       draftPaid = normalizePaidChoices(mine);
       draftDivotStyle = (mine && draftPaid.includes('diecut_divot') && mine.divotStyle) || '';
       draftMarker = (mine && mine.markerUpgrade) || '';
@@ -483,7 +537,7 @@
       render();
       return;
     }
-    if (!draftPaid.length && !draftMarker && !draftIdea.trim()) {
+    if (!draftBall && !draftPaid.length && !draftMarker && !draftIdea.trim()) {
       statusKind = 'err';
       statusMsg = 'Pick at least one option before submitting your vote.';
       render();
@@ -494,6 +548,7 @@
     const cleanDivotStyle = cleanChoices.includes('diecut_divot') ? (draftDivotStyle || '') : '';
     const payload = {
       name: user.name,
+      ballSleeve: draftBall || '',
       paidChoices: cleanChoices,
       paidChoice: cleanChoices.join(','),
       divotStyle: cleanDivotStyle,
@@ -582,6 +637,8 @@
       .filter(([, v]) => v && v.name)
       .map(([key, v]) => ({ key, ...v }));
 
+    const ballCounts = new Map();
+    let ballTotal = 0;
     const paidCounts = new Map();
     let paidTotal = 0;
     const divotStyleCounts = new Map();
@@ -591,6 +648,10 @@
     const ideas = [];
 
     entries.forEach((v) => {
+      if (v.ballSleeve === 'single' || v.ballSleeve === 'sleeve') {
+        ballCounts.set(v.ballSleeve, (ballCounts.get(v.ballSleeve) || 0) + 1);
+        ballTotal++;
+      }
       const choices = normalizePaidChoices(v);
       if (choices.length) {
         paidTotal++;
@@ -627,16 +688,16 @@
     ideas.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     entries.sort((a, b) => a.name.localeCompare(b.name));
 
-    return { entries, paidCounts, paidTotal, divotStyleCounts, divotStyleTotal, markerCounts, markerTotal, leaders, ideas };
+    return { entries, ballCounts, ballTotal, paidCounts, paidTotal, divotStyleCounts, divotStyleTotal, markerCounts, markerTotal, leaders, ideas };
   }
 
   // Lightbox galleries for the Included, Past Kits, and Past Paid sections on swag.html
   const SWAG_STATIC_GALLERIES = {
     '2027': [
       {
-        src: './images/swag-balls.jpg?v=2',
+        src: './images/swag-balls-2027.jpg?v=2',
         caption: '2027 Included SWAG · Commemorative Duffs on the Bluffs 6 golf ball (optional +$6 for a sleeve of 3).',
-        alt: 'Commemorative white golf balls printed with the 2027 Duffs on the Bluffs 6 logo.'
+        alt: 'Commemorative white golf ball printed with the 2027 Duffs on the Bluffs 6 logo.'
       },
       {
         src: './images/swag-sticker.jpg?v=2',
@@ -772,7 +833,48 @@
     const isLocked = Boolean(pollConfig.locked);
     const canEdit = Boolean(user && (!isLocked || chair));
     const hasSavedVote = Boolean(user && votesMap[user.key]);
-    const { entries, paidCounts, paidTotal, divotStyleCounts, divotStyleTotal, markerCounts, markerTotal, leaders, ideas } = computeTallies();
+    const { entries, ballCounts, ballTotal, paidCounts, paidTotal, divotStyleCounts, divotStyleTotal, markerCounts, markerTotal, leaders, ideas } = computeTallies();
+
+    const sleeveCount = ballCounts.get('sleeve') || 0;
+    const singleBallCount = ballCounts.get('single') || 0;
+    const topBallCount = Math.max(sleeveCount, singleBallCount);
+
+    const ballCardsHtml = BALL_SLEEVE_CARDS.map((card) => {
+      const cnt = ballCounts.get(card.value) || 0;
+      const pct = ballTotal > 0 ? Math.round((cnt / ballTotal) * 100) : 0;
+      const isSelected = draftBall === card.value;
+      const isLeading = topBallCount > 0 && cnt === topBallCount;
+
+      return `
+        <article class="panel sp-contender-card sp-ball-choice-card${card.isUpgrade ? ' is-upgrade-card' : ''}${isSelected ? ' is-selected' : ''}${isLeading ? ' is-leading' : ''}${canEdit ? ' is-clickable' : ''}"${canEdit ? ` data-sp-ball="${card.value}" role="button" tabindex="0" aria-pressed="${isSelected}" aria-label="${escapeHtml(card.title)} — ${isSelected ? 'selected, click to deselect' : 'click to select'}"` : ''}>
+          <div class="sp-media-wrap">
+            <img class="sp-card-img" src="${escapeHtml(card.image)}" width="800" height="600" alt="${escapeHtml(card.alt)}" loading="lazy">
+            <span class="sp-price-pill${card.isUpgrade ? ' is-gold-pill' : ''}">${escapeHtml(card.priceTag)}</span>
+            ${isLeading ? '<span class="sp-lead-badge">Leading</span>' : ''}
+            ${isSelected ? '<span class="sp-check-orb" aria-hidden="true">&#10003;</span>' : ''}
+            <button type="button" class="sp-zoom-chip" data-sp-zoom-ball="${card.zoomIndex}" aria-label="Inspect ${escapeHtml(card.title)} full size">Zoom</button>
+          </div>
+          <div class="sp-card-body">
+            <div class="sp-card-meta">
+              <span class="sp-badge">${escapeHtml(card.badge)}</span>
+              ${isSelected
+                ? '<span class="sp-selected-tag">Selected &#10003;</span>'
+                : (canEdit ? '<span class="sp-tap-hint">Click to select</span>' : '')}
+            </div>
+            <h4>${escapeHtml(card.title)}</h4>
+            <p class="sp-card-desc">${escapeHtml(card.desc)}</p>
+
+            <div class="sp-tally-row">
+              <div class="sp-tally-head">
+                <strong>${pct}%</strong>
+                <span>${ballTotal > 0 ? `${cnt} of ${ballTotal} ${ballTotal === 1 ? 'voter' : 'voters'}` : '0 votes'}</span>
+              </div>
+              <div class="sp-bar" aria-hidden="true"><span style="--sp-pct:${pct}%"></span></div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
 
     const fullCount = (markerCounts.get('diecut_full') || 0) + (markerCounts.get('yes') || 0);
     const sixCount = markerCounts.get('diecut_six') || 0;
@@ -988,12 +1090,13 @@
           <div class="book-save-info">
             <strong>${escapeHtml(user.name)}&rsquo;s 2027 SWAG Ballot</strong>
             <span>
-              Paid SWAG: <em>${escapeHtml(formatPaidChoicesSummary(draftPaid, draftDivotStyle))}</em> &middot;
-              Marker Upgrade: <em>${escapeHtml(getMarkerChoiceLabel(draftMarker))}</em>
+              Balls: <em>${escapeHtml(getBallChoiceLabel(draftBall))}</em> &middot;
+              Marker: <em>${escapeHtml(getMarkerChoiceLabel(draftMarker))}</em> &middot;
+              Paid SWAG: <em>${escapeHtml(formatPaidChoicesSummary(draftPaid, draftDivotStyle))}</em>
               ${dirty ? ' &middot; Unsaved changes' : (hasSavedVote ? ' &middot; Saved &#10003;' : ' &middot; Not submitted yet')}
             </span>
           </div>
-          <button type="button" class="book-save-btn" id="sp-save-btn"${(!canEdit || saving || (!draftPaid.length && !draftMarker && !draftIdea.trim())) ? ' disabled' : ''}>
+          <button type="button" class="book-save-btn" id="sp-save-btn"${(!canEdit || saving || (!draftBall && !draftPaid.length && !draftMarker && !draftIdea.trim())) ? ' disabled' : ''}>
             ${saving ? 'Saving…' : (hasSavedVote ? 'Update My Vote' : 'Submit My Vote')}
           </button>
         </div>
@@ -1031,12 +1134,13 @@
                 <strong>${escapeHtml(v.name)}</strong>
                 ${isMe ? '<span class="you-tag">You</span>' : ''}
               </td>
-              <td>${escapeHtml(formatPaidChoicesList(vPaid, v.divotStyle))}</td>
+              <td>${escapeHtml(getBallChoiceLabel(v.ballSleeve))}</td>
               <td>${escapeHtml(getMarkerChoiceLabel(v.markerUpgrade))}</td>
+              <td>${escapeHtml(formatPaidChoicesList(vPaid, v.divotStyle))}</td>
             </tr>
           `;
         }).join('')
-      : '<tr><td colspan="3" class="book-empty-cell">No votes cast yet &mdash; be the first Duff to weigh in!</td></tr>';
+      : '<tr><td colspan="4" class="book-empty-cell">No votes cast yet &mdash; be the first Duff to weigh in!</td></tr>';
 
     const chairmanHtml = chair
       ? `
@@ -1045,6 +1149,7 @@
             <span class="eyebrow">Chairman Skunkworks Controls</span>
             <p>
               <strong>${entries.length}</strong> ${entries.length === 1 ? 'ballot' : 'ballots'} cast &middot;
+              3-Ball Sleeves (+$6): <strong>${sleeveCount} requested</strong> &middot;
               Marker Upgrades (~+$1/ea): <strong>${fullCount} Full Crest</strong> &middot; <strong>${sixCount} &ldquo;6&rdquo; Icon</strong> &middot; <strong>${dependsCount} Either</strong>
               ${markerTotal > 0 ? `(${upgradeInterestPct}% want a contoured marker)` : ''}
             </p>
@@ -1062,29 +1167,76 @@
       <div class="sp-header-card panel">
         <div class="sp-header-top">
           <div>
-            <p class="eyebrow">Skunkworks R&amp;D · 2027 Optional SWAG &amp; Marker Upgrade</p>
-            <h3>Help Pick the 2027 Extra SWAG</h3>
+            <p class="eyebrow">Skunkworks R&amp;D · 2027 Kit Upgrades &amp; Optional Paid SWAG</p>
+            <h3>Customize Your 2027 Kit &amp; Vote on Extra SWAG</h3>
           </div>
           ${statusPillHtml}
         </div>
-        <p class="sp-header-desc">We&rsquo;re narrowing down this year&rsquo;s optional paid SWAG and gauging interest in upgrading the included 2027 ball marker to a custom die-cut crest. Vote below &mdash; more contenders can be added as ideas roll in, and you can update your vote anytime before the poll locks.</p>
+        <p class="sp-header-desc">Request a full sleeve of 3 commemorative golf balls (+$6), weigh in on upgrading the included ball marker (~+$1), and vote for any optional 2027 paid SWAG items you&rsquo;d want to order. You can update your picks anytime before the poll locks.</p>
         <div class="sp-quick-stats">
           <span><strong>${loadedOnce ? entries.length : '&mdash;'}</strong> ${entries.length === 1 ? 'Duff Voted' : 'Duffs Voted'}</span>
-          <span><strong>${PAID_SWAG_CONTENDERS.length}</strong> Paid Contenders</span>
+          <span><strong>${loadedOnce ? sleeveCount : '&mdash;'}</strong> ${sleeveCount === 1 ? 'Sleeve' : 'Sleeves'} Requested (+$6)</span>
           <span><strong>${markerTotal > 0 ? `${upgradeInterestPct}%` : '&mdash;'}</strong> Open to Die-Cut Marker</span>
+          <span><strong>${PAID_SWAG_CONTENDERS.length}</strong> Paid Contenders</span>
         </div>
       </div>
 
       ${authBannerHtml}
       ${statusMsg ? `<p class="book-alert ${statusKind === 'err' ? 'is-err' : 'is-ok'}" role="status">${escapeHtml(statusMsg)}</p>` : ''}
 
-      <div class="sp-part">
+      <article class="panel sp-part sp-ball-card">
         <div class="sp-part-head">
-          <span class="sp-part-num">Poll 1 · Select All That Apply</span>
+          <span class="sp-part-num is-gold">Option 1 · Golf Balls</span>
           <div>
-            <h4>Optional Paid SWAG Contenders</h4>
-            <p>Click <strong>any cards</strong> you&rsquo;d be interested in ordering for 2027 (click again to deselect, or tap <strong>Zoom</strong> to inspect full-size).</p>
+            <h4>Want a full sleeve of 3 logo golf balls instead of 1?</h4>
+            <p>Every Duff gets <strong>1 commemorative 2027 golf ball</strong> in the included kit. You can upgrade to a full <strong>sleeve of 3 balls for +$6</strong> (added to your 2027 balance) &mdash; click a card below to request yours.</p>
           </div>
+        </div>
+
+        <div class="sp-ball-card-grid">
+          ${ballCardsHtml}
+        </div>
+      </article>
+
+      <article class="panel sp-part sp-marker-card">
+        <div class="sp-part-head">
+          <span class="sp-part-num is-gold">Option 2 · Ball Marker Upgrade</span>
+          <div>
+            <h4>Do you want to upgrade the ball markers to a contoured die-cut custom marker?</h4>
+            <p>Every Duff already gets the standard round metal ball marker (~$4.50/unit) in the included kit. Upgrading to a contoured die-cut marker runs ~$5.48/unit &mdash; only <strong>~$1 extra per person</strong> for either design! Click a card below (or <strong>Either</strong> between the upgrades) to cast your pick.</p>
+          </div>
+        </div>
+
+        <div class="sp-marker-card-grid">
+          ${standardMarkerHtml}
+          <div class="sp-marker-upgrades-pair${eitherMarkerSel ? ' is-either-active' : ''}">
+            ${upgradeFullHtml}
+            <button type="button" class="sp-pair-either-pill${eitherMarkerSel ? ' is-selected' : ''}" data-sp-marker="${MARKER_EITHER_OPTION.value}" aria-pressed="${eitherMarkerSel}" aria-label="Either die-cut ball marker works (~+$1/person)"${canEdit ? '' : ' disabled'}>
+              <span>Either${eitherMarkerSel ? ' &#10003;' : ''}</span>
+              ${markerTotal > 0 ? `<small>${eitherMarkerPct}%</small>` : '<small>~+$1</small>'}
+            </button>
+            ${upgradeSixHtml}
+          </div>
+        </div>
+      </article>
+
+      <div class="sp-section-divider" aria-hidden="true">
+        <span>Optional Paid SWAG</span>
+      </div>
+
+      <section class="sp-part sp-paid-section" id="paid-poll" aria-labelledby="sp-paid-heading">
+        <div class="panel sp-paid-header">
+          <div class="sp-paid-header-top">
+            <div>
+              <p class="eyebrow">2027 Extra SWAG · Optional Add-On Poll</p>
+              <h3 id="sp-paid-heading">Optional Paid SWAG Poll</h3>
+            </div>
+            <div class="sp-paid-header-badges">
+              <span class="sp-part-num">Select All That Apply</span>
+              <span class="sp-paid-count-pill"><strong>${loadedOnce ? paidTotal : '&mdash;'}</strong> ${paidTotal === 1 ? 'Voter' : 'Voters'} &middot; ${PAID_SWAG_CONTENDERS.length} Contenders</span>
+            </div>
+          </div>
+          <p class="sp-paid-header-desc">Separate from your included kit upgrades above &mdash; click <strong>any cards</strong> below you&rsquo;d be interested in ordering for 2027 (click again to deselect, or tap <strong>Zoom</strong> to inspect full-size). Pricing is estimated per item and mockups are subject to change.</p>
         </div>
 
         <div class="sp-contender-grid">
@@ -1108,29 +1260,7 @@
             <input type="text" id="sp-idea-input" maxlength="140" placeholder="e.g., magnetic towel, scorecard holder, cooler bag, hat clip…" value="${escapeHtml(draftIdea)}"${canEdit ? '' : ' disabled'}>
           </label>
         </div>
-      </div>
-
-      <article class="panel sp-part sp-marker-card">
-        <div class="sp-part-head">
-          <span class="sp-part-num is-gold">Poll 2 · Separate Option</span>
-          <div>
-            <h4>Do you want to upgrade the ball markers to a contoured die-cut custom marker?</h4>
-            <p>Every Duff already gets the standard round metal ball marker (~$4.50/unit) in the included kit. Upgrading to a contoured die-cut marker runs ~$5.48/unit &mdash; only <strong>~$1 extra per person</strong> for either design! Click a card below (or <strong>Either</strong> between the upgrades) to cast your pick.</p>
-          </div>
-        </div>
-
-        <div class="sp-marker-card-grid">
-          ${standardMarkerHtml}
-          <div class="sp-marker-upgrades-pair${eitherMarkerSel ? ' is-either-active' : ''}">
-            ${upgradeFullHtml}
-            <button type="button" class="sp-pair-either-pill${eitherMarkerSel ? ' is-selected' : ''}" data-sp-marker="${MARKER_EITHER_OPTION.value}" aria-pressed="${eitherMarkerSel}" aria-label="Either die-cut ball marker works (~+$1/person)"${canEdit ? '' : ' disabled'}>
-              <span>Either${eitherMarkerSel ? ' &#10003;' : ''}</span>
-              ${markerTotal > 0 ? `<small>${eitherMarkerPct}%</small>` : '<small>~+$1</small>'}
-            </button>
-            ${upgradeSixHtml}
-          </div>
-        </div>
-      </article>
+      </section>
 
       ${saveBarHtml}
       ${ideasHtml}
@@ -1147,8 +1277,9 @@
                 <thead>
                   <tr>
                     <th scope="col">Duff</th>
-                    <th scope="col">Paid SWAG Pick</th>
-                    <th scope="col">Die-Cut Marker Upgrade</th>
+                    <th scope="col">Golf Balls</th>
+                    <th scope="col">Ball Marker</th>
+                    <th scope="col">Paid SWAG Picks</th>
                   </tr>
                 </thead>
                 <tbody>${votersRowsHtml}</tbody>
@@ -1236,6 +1367,29 @@
       });
     });
 
+    function toggleBallChoice(val) {
+      if (!canEdit) return;
+      draftBall = (draftBall === val) ? '' : val;
+      dirty = true;
+      statusMsg = '';
+      render();
+    }
+
+    // Bind Single Ball vs. 3-Ball Sleeve click-to-select cards
+    root.querySelectorAll('[data-sp-ball]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('button, a, input, select')) return;
+        toggleBallChoice(el.dataset.spBall);
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          if (e.target !== el) return;
+          e.preventDefault();
+          toggleBallChoice(el.dataset.spBall);
+        }
+      });
+    });
+
     function toggleMarkerChoice(val) {
       if (!canEdit) return;
       const cur = draftMarker === 'yes' ? 'diecut_full' : draftMarker;
@@ -1270,7 +1424,7 @@
         dirty = true;
         const saveBtn = root.querySelector('#sp-save-btn');
         if (saveBtn) {
-          saveBtn.disabled = !canEdit || saving || (!draftPaid.length && !draftMarker && !draftIdea.trim());
+          saveBtn.disabled = !canEdit || saving || (!draftBall && !draftPaid.length && !draftMarker && !draftIdea.trim());
         }
       });
     }
@@ -1281,6 +1435,13 @@
         e.stopPropagation();
         const hit = PAID_SWAG_CONTENDERS.find((c) => c.id === btn.dataset.spZoomContender);
         if (hit && hit.gallery) openGallery(hit.gallery, 0);
+      });
+    });
+
+    root.querySelectorAll('[data-sp-zoom-ball]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openGallery(BALL_COMPARE_GALLERY, Number(btn.dataset.spZoomBall || 0));
       });
     });
 
