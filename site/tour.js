@@ -7,14 +7,14 @@
     {
       eyebrow: '6th Annual Invitational',
       title: 'Welcome to Duffs on the Bluffs',
-      intro: 'Your home base for the 2027 Invitational (May 23–24 in Red Wing) — organized into four quick pages:',
+      intro: 'Your home base for the 2027 Invitational (May 23–24 in Red Wing) — organized into five dedicated wings:',
       bodyHtml: `
         <div class="tour-grid">
           <div class="tour-mini-card">
             <span class="tour-mini-badge">01</span>
             <div>
               <strong>The Charter</strong>
-              <p>Itinerary, tabbed course cards (specs, history, photos &amp; scorecards), live weather, synced packing list, 2027 &amp; historical SWAG archive, and lodging.</p>
+              <p>Itinerary, tabbed course cards (specs, history, photos &amp; scorecards), live weather, synced packing list, and lodging.</p>
             </div>
           </div>
           <div class="tour-mini-card">
@@ -27,15 +27,22 @@
           <div class="tour-mini-card">
             <span class="tour-mini-badge">03</span>
             <div>
-              <strong>The History</strong>
-              <p>Past Lords of the Duffs, Booby Prize &amp; Duffle Pig Trophy Case, hole-by-hole scorebooks, Bluffs House of Horrors analytics, and photo albums.</p>
+              <strong>The SWAG</strong>
+              <p>2027 included kit, live Paid SWAG &amp; custom die-cut marker upgrade poll, plus the 2023–2026 SWAG archive.</p>
             </div>
           </div>
           <div class="tour-mini-card">
             <span class="tour-mini-badge">04</span>
             <div>
+              <strong>The History</strong>
+              <p>Past Lords of the Duffs, Booby Prize &amp; Duffle Pig Trophy Case, hole-by-hole scorebooks, House of Horrors, and photos.</p>
+            </div>
+          </div>
+          <div class="tour-mini-card">
+            <span class="tour-mini-badge">05</span>
+            <div>
               <strong>The Founders</strong>
-              <p>The May 23, 2022 origin story from Red Wing Brewery, career records, and the Hall of Founders.</p>
+              <p>The May 23, 2022 origin story, Creed, Great Race to Break 100, Founders Cup, Iron Duffs &amp; Crest Gallery.</p>
             </div>
           </div>
         </div>

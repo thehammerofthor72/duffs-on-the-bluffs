@@ -658,6 +658,7 @@
     }
 
     openCharterLightbox = openPhotoList;
+    window.DUFFS_CHARTER_LIGHTBOX = openPhotoList;
 
     function closeLightbox() {
       if (!dialog) return;
@@ -1075,9 +1076,9 @@
         alt: 'Two-color forest-green wooden golf tees printed with gold Duffs on the Bluffs 27 lettering.'
       },
       {
-        src: './images/swag-marker.jpg?v=2',
-        caption: '2027 Included SWAG · Antique-gold enameled metal ball marker.',
-        alt: 'Round antique-gold enameled metal ball marker featuring the 2027 Duffs on the Bluffs 6 logo.'
+        src: './images/swag-marker-2027.jpg',
+        caption: '2027 Included SWAG · Smooth brushed-silver round metal ball marker.',
+        alt: 'Smooth brushed-silver round metal ball marker featuring the 2027 Duffs on the Bluffs 6 logo.'
       }
     ],
     kits: [

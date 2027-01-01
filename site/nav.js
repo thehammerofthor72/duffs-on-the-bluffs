@@ -21,7 +21,6 @@
         },
         { label: 'What’s at Stake', href: './index.html#stakes', desc: 'Lord of the Duffs & Duffle Pig' },
         { label: 'Essentials to Pack', href: './index.html#packing', desc: 'Synced attendee checklist' },
-        { label: 'SWAG & Archive', href: './index.html#swag', desc: '2027 kit + 2023–2026 vault' },
         { label: 'Lodging & Carpools', href: './index.html#lodging', desc: 'Cabin capacity & ride board' }
       ]
     },
@@ -37,6 +36,20 @@
         { label: 'Payment Tracker', href: './attendees.html#payments', desc: 'Entry, lodging & SWAG balances' },
         { label: '2027 Bluffs Book', href: './attendees.html#picks', desc: 'Bragging-rights props & crowd odds' },
         { label: '2027 Carpool Board', href: './attendees.html#carpools', desc: 'Volunteer drivers & open seats' }
+      ]
+    },
+    {
+      id: 'swag',
+      file: 'swag.html',
+      label: 'The SWAG',
+      shortLabel: 'SWAG',
+      href: './swag.html',
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-10Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M3 6.5h18v3H3v-3Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 6.5v14.5M12 6.5C12 4.3 10.3 3 8.8 3 7.5 3 6.8 3.9 6.8 4.9c0 1.1 1 1.6 2.7 1.6H12Zm0 0c0-2.2 1.7-3.5 3.2-3.5 1.3 0 2 .9 2 1.9 0 1.1-1 1.6-2.7 1.6H12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      items: [
+        { label: '2027 Included Kit', href: './swag.html#included', desc: 'Ball, sticker, tees & metal marker' },
+        { label: '2027 SWAG Poll', href: './swag.html#poll', desc: 'Vote on paid SWAG & marker upgrade' },
+        { label: 'Past Kits (’23–’26)', href: './swag.html#kits', desc: 'Historical complimentary kit vault' },
+        { label: 'Past Paid SWAG', href: './swag.html#paid', desc: 'YETI koozie, golf towel & markers' }
       ]
     },
     {

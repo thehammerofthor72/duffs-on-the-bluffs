@@ -16,6 +16,19 @@
   // Curated site-wide index covering every page, course, fee, meal, trophy, album, and FAQ.
   const STATIC_ITEMS = [
     {
+      id: 'swag-poll-2027',
+      title: '2027 Paid SWAG & Ball Marker Upgrade Poll',
+      category: 'SWAG',
+      pageLabel: 'The SWAG',
+      href: './swag.html#poll',
+      featured: true,
+      summary: 'Vote on 6 optional 2027 paid SWAG contenders (die-cut divot tool, custom golf hat, performance polo, etched lowball glass, personalized ~$6.70 etched bag tag, and ~$20 enamel bag tag) plus the ~$1/person contoured ball marker upgrade.',
+      keywords: 'swag poll vote voting 2027 paid swag divot tool repair tool ball marker upgrade die cut die-cut gs-jj skunkworks hat cap rope polo shirt apparel lowball glass whiskey rocks bag tag personalized etched enamel',
+      actions: [
+        { label: 'Vote in 2027 SWAG Poll', href: './swag.html#poll' }
+      ]
+    },
+    {
       id: 'bluffs-book',
       title: '2027 Bluffs Book · Props & Predictions',
       category: 'Field',
@@ -252,13 +265,16 @@
     },
     {
       id: 'swag',
-      title: 'SWAG (Stuff We All Get) & Historical Archive',
-      category: 'Charter',
-      pageLabel: 'Charter',
-      href: './index.html#swag',
-      summary: '2027 included kit (ball, sticker, tees & metal ball marker) plus the 2023–2026 SWAG archive and past paid add-ons (YETI can koozie, golf towel, pre-DOTB4 ball marker).',
+      title: 'The SWAG · 2027 Kit & Historical Archive',
+      category: 'SWAG',
+      pageLabel: 'The SWAG',
+      href: './swag.html#included',
+      summary: '2027 included kit (ball, sticker, tees & metal ball marker), live 2027 Paid SWAG & Marker Upgrade Poll, plus the 2023–2026 SWAG archive and past paid add-ons (YETI koozie, golf towel, pre-DOTB4 marker).',
       keywords: 'swag merch stuff we all get commemorative golf ball sleeve 3 sticker wooden tees metal ball marker logo skunkworks optional archive historical past 2023 2024 2025 2026 yeti colster koozie coozie towel paid upgrade',
-      actions: []
+      actions: [
+        { label: '2027 Included Kit', href: './swag.html#included' },
+        { label: 'Past Kits (’23–’26)', href: './swag.html#kits' }
+      ]
     },
     {
       id: 'squabbit',
