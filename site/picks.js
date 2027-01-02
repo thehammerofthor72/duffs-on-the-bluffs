@@ -253,6 +253,7 @@
       statusKind = 'ok';
       const count = Object.keys(cleanPicks).length;
       statusMsg = `Ballot saved (${count} of ${PROPS.length} picks locked in)!`;
+      window.dispatchEvent(new CustomEvent('duffs:todo-refresh'));
     } catch (err) {
       saving = false;
       statusKind = 'err';

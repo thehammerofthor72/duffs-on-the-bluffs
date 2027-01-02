@@ -563,6 +563,7 @@
       dirty = false;
       statusKind = 'ok';
       statusMsg = `Vote saved for ${user.name} (local preview sandbox)!`;
+      window.dispatchEvent(new CustomEvent('duffs:todo-refresh'));
       render();
       return;
     }
@@ -586,6 +587,7 @@
       saving = false;
       statusKind = 'ok';
       statusMsg = 'Your 2027 SWAG poll vote is locked in!';
+      window.dispatchEvent(new CustomEvent('duffs:todo-refresh'));
     } catch (err) {
       saving = false;
       statusKind = 'err';

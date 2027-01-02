@@ -55,24 +55,24 @@
       bodyHtml: `
         <div class="tour-extras">
           <div class="tour-extra-row">
-            <span class="tour-extra-icon" aria-hidden="true">★</span>
+            <span class="tour-extra-icon" aria-hidden="true">☑</span>
             <div>
-              <strong>2027 Bluffs Book &amp; Carpool Board</strong>
-              <p>Submit bragging-rights prop picks with live crowd odds, volunteer to drive, claim open seats, and view private driver contact info to coordinate rides.</p>
+              <strong>Your Floating “2027 To-Do” Checklist</strong>
+              <p>Once signed in, tap the <strong>2027 To-Do</strong> button in the bottom-right corner on any page to track your <strong>SWAG votes</strong>, optional <strong>Carpool signup</strong> &amp; <strong>Bluffs Book picks</strong> (plus upcoming Banquet signups) and jump straight to each one.</p>
             </div>
           </div>
           <div class="tour-extra-row">
-            <span class="tour-extra-icon" aria-hidden="true">✓</span>
+            <span class="tour-extra-icon" aria-hidden="true">★</span>
             <div>
-              <strong>Synced Packing List &amp; Highlights</strong>
-              <p>Check off essentials on The Charter across your phone and computer, and spot “You” highlights on rosters, payments, and leaderboards.</p>
+              <strong>SWAG Poll, Carpool Board &amp; Bluffs Book</strong>
+              <p>Vote on the 3-ball sleeve, die-cut ball marker &amp; paid SWAG, claim or offer carpool seats with private driver contact info, and lock in bragging-rights prop picks.</p>
             </div>
           </div>
           <div class="tour-extra-row">
             <span class="tour-extra-icon" aria-hidden="true">⛳</span>
             <div>
-              <strong>Ready for In-App Live Scoring &amp; GPS</strong>
-              <p>Signing in now automatically unlocks built-in live scoring, Golf GPS, tee-time selection, and banquet signups as soon as they launch.</p>
+              <strong>Synced Packing List &amp; Live Scoring Ready</strong>
+              <p>Check off essentials across devices, spot “You” highlights on rosters &amp; leaderboards, and unlock built-in live scoring, GPS, and banquet signups as they launch.</p>
             </div>
           </div>
         </div>
@@ -99,7 +99,7 @@
           </div>
         </div>
         <ul class="tour-tips">
-          <li><strong>On your phone:</strong> use the Search bar in the top menu, or tap the floating <strong>Search</strong> button that appears in the bottom-right as you scroll.</li>
+          <li><strong>On your phone:</strong> tap the <strong>Search</strong> icon in the top bar or open <strong>Menu</strong> from the bottom tab bar.</li>
           <li><strong>On desktop:</strong> click <strong>Search</strong> in the sticky bar or press <kbd>/</kbd> (or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>) anytime.</li>
           <li><strong>One-tap shortcuts:</strong> results include direct Google Maps directions, calendar downloads, and quick jumps straight to tabs and photo albums.</li>
         </ul>
@@ -117,8 +117,8 @@
           <div class="tour-extra-row">
             <span class="tour-extra-icon" aria-hidden="true">✓</span>
             <div>
-              <strong>Calendar, Lodging Meters &amp; Galleries</strong>
-              <p>Tap <strong>Mark Your Calendar</strong> to block out May 23–24, track live overnight headcount against cabin capacity, and tap any SWAG or Trophy Case photo to inspect full-size.</p>
+              <strong>Calendar, Lodging Estimates &amp; Galleries</strong>
+              <p>Tap <strong>Mark Your Calendar</strong> to block out May 23–24, track live overnight headcount &amp; per-person cabin cost estimates, and tap any SWAG or Trophy Case photo to inspect full-size.</p>
             </div>
           </div>
           <div class="tour-extra-row">

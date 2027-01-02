@@ -263,6 +263,7 @@
       busy = false;
       statusKind = 'ok';
       statusMsg = existing ? 'Your carpool listing has been updated!' : 'You’re on the board as a volunteer driver — thanks for hauling fellow Duffs!';
+      window.dispatchEvent(new CustomEvent('duffs:todo-refresh'));
     } catch (err) {
       busy = false;
       statusKind = 'err';
@@ -297,6 +298,7 @@
       busy = false;
       statusKind = 'ok';
       statusMsg = 'Carpool listing removed.';
+      window.dispatchEvent(new CustomEvent('duffs:todo-refresh'));
     } catch (err) {
       busy = false;
       statusKind = 'err';
@@ -380,6 +382,7 @@
       busy = false;
       statusKind = 'ok';
       statusMsg = `Seat claimed in ${car.driverName}’s car! Use the contact buttons on the card to coordinate pickup.`;
+      window.dispatchEvent(new CustomEvent('duffs:todo-refresh'));
     } catch (err) {
       busy = false;
       statusKind = 'err';
@@ -415,6 +418,7 @@
       statusMsg = user.key === riderKey
         ? `You left ${car?.driverName || 'the'} carpool — seat reopened.`
         : `${riderName} removed from the carpool.`;
+      window.dispatchEvent(new CustomEvent('duffs:todo-refresh'));
     } catch (err) {
       busy = false;
       statusKind = 'err';
@@ -474,6 +478,7 @@
       busy = false;
       statusKind = 'ok';
       statusMsg = 'Added to Looking for a Ride! Volunteer drivers can now see your area and reach out.';
+      window.dispatchEvent(new CustomEvent('duffs:todo-refresh'));
     } catch (err) {
       busy = false;
       statusKind = 'err';
@@ -499,6 +504,7 @@
       busy = false;
       statusKind = 'ok';
       statusMsg = 'Removed from Looking for a Ride.';
+      window.dispatchEvent(new CustomEvent('duffs:todo-refresh'));
     } catch (err) {
       busy = false;
       statusKind = 'err';
